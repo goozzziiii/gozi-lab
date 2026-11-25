@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="id" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GOZI LAB | Technical & Market Structure Bootcamp</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #050505;
+      color: #f4f4f5;
+    }
+    .font-mono-code {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .grid-bg {
+      background-image: linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-amber-500 selection:text-black">
+
+  <!-- =====================================================================
+       PANEL KONTROL GOZI LAB (EDIT BAGIAN INI SAJA UNTUK UPDATE WEB)
+  ====================================================================== -->
+  <script>
+    const GOZI_LAB_CONFIG = {
+      brandName: "GOZI LAB",
+      tagline: "TECHNICAL & MARKET STRUCTURE RESEARCH",
+      heroTitle: "Baca Struktur Pasar Tanpa Noise.",
+      heroSubtitle: "Bootcamp teknikal terstruktur untuk memetakan likuiditas, multi-timeframe structure, dan manajemen risiko secara objektif.",
+      
+      // Link Komunitas Gratis (WhatsApp)
+      waCommunityUrl: "https://chat.whatsapp.com/GANTI-DENGAN-LINK-GRUP-WA-KAMU",
+      waCommunityLabel: "Gabung Komunitas Gratis (WA)",
+
+      // Daftar Level Bootcamp (Ubah status: "OPEN", "COMING_SOON", atau "CLOSED")
+      levels: [
+        {
+          id: "lvl-01",
+          code: "LEVEL 01",
+          title: "Market Structure & Multi-Timeframe Foundation",
+          status: "OPEN", // Pilihan: "OPEN" | "COMING_SOON" | "CLOSED"
+          schedule: "Batch 01 • Mulai 12 Desember 2026 (Live Zoom + Rekaman)",
+          quotaInfo: "Tersisa 12 Slot",
+          price: "Rp 499.000",
+          checkoutUrl: "https://mayar.id/GANTI-LINK-CHECKOUT-LEVEL-1",
+          description: "Pondasi membaca arah harga dari timeframe besar ke eksekusi tanpa bergantung pada indikator lag.",
+          curriculum: [
+            "High Timeframe (HTF) Bias & Market Structure Mapping",
+            "Identifikasi Area Likuiditas, Supply & Demand Valid",
+            "Anatomi Candlestick & Candle Range Theory (CRT) Dasar",
+            "Kalkulasi Position Sizing & Risk-to-Reward Strict (1R System)"
+          ]
+        },
+        {
+          id: "lvl-02",
+          code: "LEVEL 02",
+          title: "Institutional Liquidity, CRT & SMT Execution",
+          status: "COMING_SOON",
+          schedule: "Pendaftaran Dibuka Januari 2027",
+          quotaInfo: "Pre-Register via Komunitas WA",
+          price: "Rp 899.000",
+          checkoutUrl: "#",
+          description: "Pendalaman model entri presisi tinggi menggunakan konfirmasi sweep likuiditas dan korelasi antar-aset.",
+          curriculum: [
+            "Advanced CRT V12 Model & Validasi 50% Equilibrium",
+            "SMT Divergence (Korelasi Pair & Indeks)",
+            "Session Killzones & Time-Based Liquidity",
+            "Jurnal Evaluasi R-Multiple & Sistem Konsistensi"
+          ]
+        },
+        {
+          id: "lvl-03",
+          code: "LEVEL 03",
+          title: "Prop Firm Evaluation & Capital Management",
+          status: "CLOSED",
+          schedule: "Khusus Alumni Level 01 & 02",
+          quotaInfo: "Batch Berikutnya Q1 2027",
+          price: "Rp 1.250.000",
+          checkoutUrl: "#",
+          description: "Simulasi manajemen risiko ketat untuk melewati evaluasi akun pendanaan tanpa melanggar batas drawdown.",
+          curriculum: [
+            "Matematika Drawdown Statis & Manajemen Risiko 0.5%–1%",
+            "Psikologi Eksekusi & Protokol Anti-Overtrading",
+            "Live Market Breakdown & Review Portofolio Peserta"
+          ]
+        }
+      ],
+
+      // Mini-Blog / Catatan Riset Teknikal (Bisa ditambah/edit kapan saja)
+      notes: [
+        {
+          id: "note-1",
+          date: "26 NOV 2026",
+          category: "MARKET STRUCTURE",
+          title: "Kenapa Entry di Area 50% Range Mengurangi Risiko Stop Loss",
+          summary: "Membedah probabilitas reaksi harga saat mengambil likuiditas ekstrem sebelum kembali ke equilibrium.",
+          content: `
+            <p class="mb-4">Kesalahan paling umum saat membaca breakout atau sweep adalah mengejar harga di ujung ekstrem candle. Dalam pendekatan Candle Range Theory (CRT), area <strong>50% (Equilibrium)</strong> berfungsi sebagai titik ukur keseimbangan antara tekanan beli dan jual.</p>
+            <p class="mb-4">Ketika candle kedua melakukan sweep di bawah CRTL namun body tetap ditutup di dalam range candle pertama, peluang harga menguji kembali titik 50% hingga CRTH meningkat secara signifikan dengan rasio risk-to-reward yang jauh lebih terukur.</p>
+            <p class="text-zinc-400 text-xs border-l-2 border-amber-500 pl-3">Catatan: Selalu selaraskan bias dengan timeframe 1D atau 4H sebelum mencari konfirmasi di timeframe eksekusi.</p>
+          `
+        },
+        {
+          id: "note-2",
+          date: "20 NOV 2026",
+          category: "RISK SYSTEM",
+          title: "Matematika Win Rate 45% dengan R-Multiple Positif",
+          summary: "Cara menjaga kurva ekuitas tetap bertumbuh meskipun lebih dari separuh transaksi berakhir di batas risiko.",
+          content: `
+            <p class="mb-4">Banyak trader pemula terobsesi mengejar win rate di atas 80%, namun mengabaikan ukuran kerugian saat skenario gagal. Dengan risiko tetap <strong>1R per transaksi</strong> dan target minimum <strong>1:2.5R</strong>, win rate 45% sudah menghasilkan ekspektansi positif bersih.</p>
+            <p>Kunci utamanya bukan menebak ke mana pasar pasti bergerak, melainkan memastikan setiap setup yang dieksekusi memiliki invalidasi yang jelas dan tidak digeser saat harga berlawanan arah.</p>
+          `
+        }
+      ]
+    };
+  </script>
+
+  <!-- =====================================================================
+       NAVBAR MINIMALIS
+  ====================================================================== -->
+  <header class="sticky top-0 z-40 border-b border-zinc-900 bg-[#050505]/85 backdrop-blur-md">
+    <div class="max-w-5xl mx-auto px-5 h-16 flex items-center justify-between">
+      <a href="#" class="flex items-center space-x-2.5">
+        <span class="w-2.5 h-2.5 bg-amber-500 inline-block"></span>
+        <span id="nav-brand" class="font-extrabold tracking-widest text-sm uppercase text-white">GOZI LAB</span>
+      </a>
+
+      <nav class="hidden sm:flex items-center space-x-8 text-xs font-medium text-zinc-400">
+        <a href="#bootcamp" class="hover:text-white transition">Kurikulum & Level</a>
+        <a href="#notes" class="hover:text-white transition">Catatan Riset</a>
+      </nav>
+
+      <a id="nav-wa-btn" href="#" target="_blank" class="px-3.5 py-2 text-xs font-semibold border border-zinc-800 bg-zinc-900/80 hover:border-amber-500/60 text-zinc-200 transition">
+        Komunitas WA
+      </a>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       HERO SECTION (TO THE POINT)
+  ====================================================================== -->
+  <section class="grid-bg border-b border-zinc-900">
+    <div class="max-w-5xl mx-auto px-5 py-20 sm:py-28">
+      <div class="inline-flex items-center space-x-2 px-3 py-1 border border-zinc-800 bg-zinc-950 text-[11px] font-mono-code text-amber-500 mb-6">
+        <span class="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse"></span>
+        <span id="hero-tagline">TECHNICAL & MARKET STRUCTURE RESEARCH</span>
+      </div>
+
+      <h1 id="hero-title" class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white max-w-2xl leading-[1.15]">
+        Baca Struktur Pasar Tanpa Noise.
+      </h1>
+
+      <p id="hero-subtitle" class="mt-5 text-sm sm:text-base text-zinc-400 max-w-xl leading-relaxed">
+        Bootcamp teknikal terstruktur untuk memetakan likuiditas, multi-timeframe structure, dan manajemen risiko secara objektif.
+      </p>
+
+      <div class="mt-8 flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5">
+        <a href="#bootcamp" class="px-6 py-3.5 bg-amber-500 hover:bg-amber-400 text-black font-bold text-xs uppercase tracking-wider text-center transition">
+          Lihat Level Bootcamp
+        </a>
+        <a id="hero-wa-btn" href="#" target="_blank" class="px-6 py-3.5 border border-zinc-800 bg-zinc-950 hover:bg-zinc-900 text-zinc-200 font-semibold text-xs uppercase tracking-wider text-center transition">
+          Gabung Komunitas Gratis (WA)
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       BOOTCAMP LEVELS SECTION
+  ====================================================================== -->
+  <section id="bootcamp" class="max-w-5xl mx-auto px-5 py-20 border-b border-zinc-900">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-12 gap-4">
+      <div>
+        <p class="font-mono-code text-xs text-amber-500 uppercase tracking-widest mb-2">// ROADMAP KELAS</p>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">Tingkatan Bootcamp</h2>
+      </div>
+      <p class="text-xs text-zinc-500 max-w-sm">
+        Materi disusun berjenjang. Pendaftaran hanya dibuka sesuai jadwal batch yang tersedia.
+      </p>
+    </div>
+
+    <div id="levels-container" class="space-y-5"></div>
+  </section>
+
+  <!-- =====================================================================
+       MINI BLOG / CATATAN RISET TEKNIKAL
+  ====================================================================== -->
+  <section id="notes" class="max-w-5xl mx-auto px-5 py-20">
+    <div class="flex items-end justify-between mb-10">
+      <div>
+        <p class="font-mono-code text-xs text-amber-500 uppercase tracking-widest mb-2">// RESEARCH NOTES</p>
+        <h2 class="text-2xl font-bold text-white tracking-tight">Catatan Teknikal</h2>
+      </div>
+    </div>
+
+    <div id="notes-container" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+  </section>
+
+  <!-- =====================================================================
+       FOOTER
+  ====================================================================== -->
+  <footer class="border-t border-zinc-900 py-10">
+    <div class="max-w-5xl mx-auto px-5 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
+      <div>
+        <span class="font-bold text-zinc-300">GOZI LAB</span> — Educational & Technical Research Workspace.
+      </div>
+      <div>
+        Disclaimer: Seluruh materi bersifat edukasi analisis teknikal, bukan ajakan jual/beli aset.
+      </div>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       MODAL BACA ARTIKEL / CATATAN RISET
+  ====================================================================== -->
+  <div id="note-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-zinc-950 border border-zinc-800 max-w-xl w-full p-6 sm:p-8 relative">
+      <button onclick="closeNoteModal()" class="absolute top-5 right-5 text-zinc-500 hover:text-white text-sm font-mono-code">[ESC / ✕]</button>
+      <div id="modal-note-meta" class="font-mono-code text-[11px] text-amber-500 mb-2"></div>
+      <h3 id="modal-note-title" class="text-xl font-bold text-white mb-5 leading-snug"></h3>
+      <div id="modal-note-body" class="text-sm text-zinc-300 leading-relaxed"></div>
+      <div class="mt-8 pt-5 border-t border-zinc-900 flex items-center justify-between">
+        <span class="text-xs text-zinc-500">Diskusi lebih lanjut di komunitas:</span>
+        <a id="modal-wa-link" href="#" target="_blank" class="text-xs font-bold text-amber-500 hover:underline">Masuk Grup WA →</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       RENDER ENGINE
+  ====================================================================== -->
+  <script>
+    function initGoziLab() {
+      const cfg = GOZI_LAB_CONFIG;
+      document.getElementById("nav-brand").textContent = cfg.brandName;
+      document.getElementById("hero-tagline").textContent = cfg.tagline;
+      document.getElementById("hero-title").textContent = cfg.heroTitle;
+      document.getElementById("hero-subtitle").textContent = cfg.heroSubtitle;
+
+      document.getElementById("nav-wa-btn").href = cfg.waCommunityUrl;
+      document.getElementById("hero-wa-btn").href = cfg.waCommunityUrl;
+      document.getElementById("hero-wa-btn").textContent = cfg.waCommunityLabel;
+      document.getElementById("modal-wa-link").href = cfg.waCommunityUrl;
+
+      // Render Levels
+      const levelsEl = document.getElementById("levels-container");
+      levelsEl.innerHTML = cfg.levels.map(lvl => {
+        const isOpen = lvl.status === "OPEN";
+        const isSoon = lvl.status === "COMING_SOON";
+
+        let badgeHtml = "";
+        let btnHtml = "";
+
+        if (isOpen) {
+          badgeHtml = `<span class="px-2.5 py-0.5 text-[10px] font-mono-code font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">OPEN REGISTRATION</span>`;
+          btnHtml = `<a href="${lvl.checkoutUrl}" target="_blank" class="w-full sm:w-auto px-6 py-3 bg-amber-500 hover:bg-amber-400 text-black font-bold text-xs uppercase tracking-wider text-center transition">Daftar Sekarang</a>`;
+        } else if (isSoon) {
+          badgeHtml = `<span class="px-2.5 py-0.5 text-[10px] font-mono-code font-bold bg-amber-500/10 text-amber-400 border border-amber-500/30">COMING SOON</span>`;
+          btnHtml = `<a href="${cfg.waCommunityUrl}" target="_blank" class="w-full sm:w-auto px-5 py-3 border border-zinc-800 hover:border-zinc-600 text-zinc-300 font-semibold text-xs uppercase tracking-wider text-center transition">Info via Grup WA</a>`;
+        } else {
+          badgeHtml = `<span class="px-2.5 py-0.5 text-[10px] font-mono-code font-bold bg-zinc-900 text-zinc-500 border border-zinc-800">CLOSED</span>`;
+          btnHtml = `<button disabled class="w-full sm:w-auto px-6 py-3 bg-zinc-900 text-zinc-600 font-bold text-xs uppercase tracking-wider cursor-not-allowed">Pendaftaran Tutup</button>`;
+        }
+
+        return `
+          <div class="border ${isOpen ? 'border-zinc-700 bg-zinc-950' : 'border-zinc-900 bg-zinc-950/50'} p-6 sm:p-7 transition">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div class="flex items-center space-x-3">
+                <span class="font-mono-code text-xs font-bold text-amber-500">${lvl.code}</span>
+                ${badgeHtml}
+              </div>
+              <span class="font-mono-code text-xs text-zinc-400">${lvl.schedule}</span>
+            </div>
+
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+              <div class="space-y-3 max-w-2xl">
+                <h3 class="text-lg sm:text-xl font-bold text-white">${lvl.title}</h3>
+                <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">${lvl.description}</p>
+                <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-2">
+                  ${lvl.curriculum.map(item => `
+                    <li class="flex items-start space-x-2 text-xs text-zinc-300">
+                      <span class="text-amber-500 font-mono-code mt-0.5">→</span>
+                      <span>${item}</span>
+                    </li>
+                  `).join("")}
+                </ul>
+              </div>
+
+              <div class="flex flex-col sm:flex-row lg:flex-col items-start sm:items-center lg:items-end justify-between border-t lg:border-t-0 lg:border-l border-zinc-900 pt-4 lg:pt-0 lg:pl-6 shrink-0 gap-3">
+                <div class="lg:text-right">
+                  <div class="text-xl font-extrabold text-white">${lvl.price}</div>
+                  <div class="font-mono-code text-[11px] text-zinc-500">${lvl.quotaInfo}</div>
+                </div>
+                ${btnHtml}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      // Render Notes
+      const notesEl = document.getElementById("notes-container");
+      notesEl.innerHTML = cfg.notes.map((n, idx) => `
+        <article onclick="openNoteModal(${idx})" class="border border-zinc-900 hover:border-zinc-700 bg-zinc-950/60 p-6 cursor-pointer transition group">
+          <div class="flex items-center justify-between font-mono-code text-[11px] text-zinc-500 mb-3">
+            <span class="text-amber-500">${n.category}</span>
+            <span>${n.date}</span>
+          </div>
+          <h3 class="text-base font-bold text-white group-hover:text-amber-400 transition mb-2">${n.title}</h3>
+          <p class="text-xs text-zinc-400 leading-relaxed mb-4">${n.summary}</p>
+          <span class="font-mono-code text-[11px] text-zinc-300 group-hover:underline">Baca Catatan →</span>
+        </article>
+      `).join("");
+    }
+
+    function openNoteModal(idx) {
+      const n = GOZI_LAB_CONFIG.notes[idx];
+      if (!n) return;
+      document.getElementById("modal-note-meta").textContent = `${n.category} • ${n.date}`;
+      document.getElementById("modal-note-title").textContent = n.title;
+      document.getElementById("modal-note-body").innerHTML = n.content;
+      document.getElementById("note-modal").classList.remove("hidden");
+    }
+
+    function closeNoteModal() {
+      document.getElementById("note-modal").classList.add("hidden");
+    }
+
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeNoteModal();
+    });
+
+    initGoziLab();
+  </script>
+</body>
+</html>
