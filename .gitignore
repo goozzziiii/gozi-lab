@@ -1,0 +1,20 @@
+# Dokumen & catatan internal (jangan ikut ter-upload)
+*.docx
+*.pdf
+*.xlsx
+*.csv
+*.txt
+!robots.txt
+
+# Environment variables & rahasia
+.env
+.env.*
+*.key
+*.pem
+
+# File sistem & editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+node_modules/
