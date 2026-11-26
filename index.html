@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>GOZI LAB | Technical & Market Structure Bootcamp</title>
+  <title>PURE CHART TRADER | Technical & Market Structure Bootcamp</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
   <style>
@@ -20,101 +20,373 @@
                         linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
       background-size: 40px 40px;
     }
+    /* Custom scrollbar for modal & syllabus */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #09090b;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #27272a;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #f59e0b;
+    }
   </style>
 </head>
 <body class="antialiased selection:bg-amber-500 selection:text-black">
 
   <!-- =====================================================================
-       PANEL KONTROL GOZI LAB (EDIT BAGIAN INI SAJA UNTUK UPDATE WEB)
+       PANEL KONTROL PURE CHART TRADER (EDIT BAGIAN INI UNTUK UPDATE WEB)
   ====================================================================== -->
   <script>
-    const GOZI_LAB_CONFIG = {
-      brandName: "GOZI LAB",
-      tagline: "TECHNICAL & MARKET STRUCTURE RESEARCH",
-      heroTitle: "Baca Struktur Pasar Tanpa Noise.",
-      heroSubtitle: "Bootcamp teknikal terstruktur untuk memetakan likuiditas, multi-timeframe structure, dan manajemen risiko secara objektif.",
+    const PCT_CONFIG = {
+      brandName: "PURE CHART TRADER",
+      tagline: "TECHNICAL AND MARKET STRUCTURE",
+      heroTitle: "Harga itu berbicara, dan tugas kita adalah menerjemahkannya.",
+      heroSubtitle: "Kerangka belajar membaca pergerakan harga langsung dari chart, pembacaan rasio objektif, dan manajemen risiko yang terukur untuk semua kalangan.",
       
       // Link Komunitas Gratis (WhatsApp)
-      waCommunityUrl: "https://chat.whatsapp.com/GANTI-DENGAN-LINK-GRUP-WA-KAMU",
-      waCommunityLabel: "Gabung Komunitas Gratis (WA)",
+      waCommunityUrl: "https://chat.whatsapp.com/K10kZmusPw59zVOJfNLunx?s=cl&p=a&iam=2",
+      waCommunityLabel: "Komunitas Gratis (WA)",
 
-      // Daftar Level Bootcamp (Ubah status: "OPEN", "COMING_SOON", atau "CLOSED")
+      // Link Terminal Login (Cloudflare Worker)
+      terminalUrl: "https://goziterminal.zfllnnnnn.workers.dev/",
+      terminalLabel: "Terminal Login",
+
+      // Footer Disclaimer
+      footerBrand: "PURE CHART TRADER",
+      footerSub: "Educational & Pure Technical Chart Reading.",
+      disclaimer: "Disclaimer: Pure Chart Trader murni wadah edukasi membaca chart dan analisis teknikal, bukan penyedia sinyal, rekomendasi transaksi, maupun ajakan jual/beli aset. Seluruh risiko keputusan pasar berada di tangan masing-masing peserta.",
+
+      // Daftar Level Bootcamp
       levels: [
         {
           id: "lvl-01",
-          code: "LEVEL 01",
-          title: "Market Structure & Multi-Timeframe Foundation",
+          code: "LEVEL 01 • FONDASI",
+          title: "Trading Foundation",
           status: "OPEN", // Pilihan: "OPEN" | "COMING_SOON" | "CLOSED"
-          schedule: "Batch 01 • Mulai 12 Desember 2026 (Live Zoom + Rekaman)",
-          quotaInfo: "Tersisa 12 Slot",
-          price: "Rp 499.000",
-          checkoutUrl: "https://mayar.id/GANTI-LINK-CHECKOUT-LEVEL-1",
-          description: "Pondasi membaca arah harga dari timeframe besar ke eksekusi tanpa bergantung pada indikator lag.",
-          curriculum: [
-            "High Timeframe (HTF) Bias & Market Structure Mapping",
-            "Identifikasi Area Likuiditas, Supply & Demand Valid",
-            "Anatomi Candlestick & Candle Range Theory (CRT) Dasar",
-            "Kalkulasi Position Sizing & Risk-to-Reward Strict (1R System)"
+          schedule: "Mulai 12 Desember 2026 (Live Zoom + Rekaman)",
+          quotaInfo: "Eksklusif 20 Slot • Dibuka 2x per tahun",
+          originalPrice: "Rp 349.000",
+          price: "Rp 299.000",
+          priceNote: "Harga Diskon Batch 01",
+          checkoutUrl: "http://lynk.id/akademii_faa/wqz7y9q4pw43",
+          description: "Membangun kemampuan analisis teknikal dari nol agar peserta mampu membaca tren, mengidentifikasi area penting, memahami perilaku harga, serta menyusun trading plan dengan manajemen risiko yang terukur.",
+          highlights: [
+            "6 Minggu Pembelajaran Terstruktur (Core & Supporting Modules)",
+            "Studi Kasus Utama Saham IDX + Universal Financial Markets",
+            "Live Zoom Interaktif, Rekaman Akses Ulang & Free 1-on-1 Session",
+            "Certificate of Completion + Alumni Privilege Diskon Level Lanjutan"
+          ],
+          syllabus: [
+            {
+              week: "WEEK 01 — Market Fundamentals",
+              tag: "CORE",
+              subtitle: "Understanding the Market & Market Trend",
+              topics: [
+                "Pengenalan financial market: Forex, Gold, Indices, dan Stocks.",
+                "Cara kerja candlestick chart dan price movement.",
+                "Bullish, Bearish, dan Sideways Market.",
+                "Cara menentukan market trend: Higher High (HH), Higher Low (HL), Lower High (LH), dan Lower Low (LL).",
+                "Pengenalan timeframe dan fungsi masing-masing."
+              ],
+              target: "Peserta mampu mengidentifikasi kondisi market dan menentukan arah tren secara objektif."
+            },
+            {
+              week: "WEEK 02 — Support & Resistance",
+              tag: "CORE",
+              subtitle: "Key Levels & Price Reaction",
+              topics: [
+                "Konsep Support dan Resistance.",
+                "Identifikasi swing high dan swing low.",
+                "Horizontal Support & Resistance.",
+                "Supply & Demand (pengenalan dasar).",
+                "Identifikasi area rejection dan breakout.",
+                "Cara menggambar level yang relevan, bukan memenuhi chart dengan garis."
+              ],
+              target: "Peserta mampu menentukan area potensial tempat harga bereaksi."
+            },
+            {
+              week: "WEEK 03 — Price Action",
+              tag: "CORE",
+              subtitle: "Candlestick Anatomy & Price Behavior",
+              topics: [
+                "Anatomi candlestick: Open, High, Low, dan Close.",
+                "Body, wick, dan candle range.",
+                "Bullish dan bearish engulfing.",
+                "Pin bar, rejection candle, dan momentum candle.",
+                "Breakout, pullback, dan retest.",
+                "Membaca reaksi harga di Support & Resistance."
+              ],
+              target: "Peserta mampu membaca informasi yang disampaikan oleh pergerakan candle, bukan sekadar menghafal pola."
+            },
+            {
+              week: "WEEK 04 — Multi-Timeframe Analysis",
+              tag: "CORE",
+              subtitle: "Top-Down Analysis & Market Mapping",
+              topics: [
+                "Perbedaan Higher Timeframe dan Lower Timeframe.",
+                "Fungsi timeframe Daily, H4, H1, dan M15.",
+                "Menentukan arah tren dari timeframe besar.",
+                "Identifikasi key levels pada HTF.",
+                "Sinkronisasi tren antar-timeframe.",
+                "Pengenalan konsep top-down analysis."
+              ],
+              target: "Peserta mampu membangun analisis dari timeframe besar menuju timeframe eksekusi."
+            },
+            {
+              week: "WEEK 05 — Technical Indicators",
+              tag: "SUPPORTING",
+              subtitle: "RSI, Moving Average & Volume",
+              topics: [
+                "Pengenalan indikator teknikal dan fungsinya.",
+                "Relative Strength Index (RSI): Overbought, Oversold, dan RSI Divergence (pengenalan).",
+                "Moving Average (MA 20, 50, dan 200).",
+                "Volume sebagai konfirmasi aktivitas market.",
+                "Keterbatasan indikator dan risiko false signal."
+              ],
+              target: "Peserta mampu menggunakan indikator sebagai alat konfirmasi, bukan sebagai satu-satunya alasan melakukan transaksi."
+            },
+            {
+              week: "WEEK 06 — Trading & Risk Management",
+              tag: "SUPPORTING",
+              subtitle: "Position Sizing, Risk-to-Reward & Trading Plan",
+              topics: [
+                "Konsep risk per trade.",
+                "Perhitungan lot size dan position sizing.",
+                "Stop Loss dan Take Profit.",
+                "Risk-to-Reward Ratio.",
+                "Pengenalan expectancy dan win rate.",
+                "Trading journal dan evaluasi performa.",
+                "Penyusunan trading plan sederhana."
+              ],
+              target: "Peserta mampu membuat rencana transaksi dengan risiko yang sudah dihitung sebelum entry."
+            }
           ]
         },
         {
           id: "lvl-02",
-          code: "LEVEL 02",
-          title: "Institutional Liquidity, CRT & SMT Execution",
+          code: "LEVEL 02 • LANJUTAN",
+          title: "Market Structure and Execution Model",
           status: "COMING_SOON",
-          schedule: "Pendaftaran Dibuka Januari 2027",
-          quotaInfo: "Pre-Register via Komunitas WA",
-          price: "Rp 899.000",
+          schedule: "Jadwal Batch: 12 Desember 2026 (Info di Komunitas WA)",
+          quotaInfo: "Eksklusif 25 Slot • Dibuka 2x per tahun",
+          originalPrice: "Rp 399.000",
+          price: "Rp 349.000",
+          priceNote: "Harga Diskon (Khusus Alumni / Early Info)",
           checkoutUrl: "#",
-          description: "Pendalaman model entri presisi tinggi menggunakan konfirmasi sweep likuiditas dan korelasi antar-aset.",
-          curriculum: [
-            "Advanced CRT V12 Model & Validasi 50% Equilibrium",
-            "SMT Divergence (Korelasi Pair & Indeks)",
-            "Session Killzones & Time-Based Liquidity",
-            "Jurnal Evaluasi R-Multiple & Sistem Konsistensi"
+          description: "Pendalaman struktur pasar modern, pembacaan likuiditas, dinamika candle range, serta penyusunan model eksekusi berprobabilitas tinggi untuk konsistensi jangka panjang.",
+          highlights: [
+            "8 Minggu Program Intensif (50% Market Structure : 50% Execution)",
+            "Pendalaman Internal vs External Structure & Break of Structure (BoS)",
+            "Execution Triggers, Retest vs Momentum Entry & Invalidasi Terukur",
+            "Execution Checklist, Scaling & Audit Jurnal Berbasis R-Multiple"
+          ],
+          syllabus: [
+            {
+              week: "Week 01 – 02: Deepening Market Structure (50% Structure)",
+              tag: "STRUCTURE",
+              subtitle: "Major vs Minor Swing & Liquidity Mapping",
+              topics: [
+                "Membedakan struktur utama (major/external) dan struktur ayunan di dalamnya (minor/internal) pada chart.",
+                "Membaca Break of Structure (BoS) lanjutan, kelanjutan tren, serta titik awal pelemahan/pergeseran arah.",
+                "Memetakan area likuiditas dan reaksi harga di sekitar swing high/low maupun support/resistance kunci."
+              ]
+            },
+            {
+              week: "Week 03 – 04: Execution Triggers & Entry Models (50% Execution)",
+              tag: "EXECUTION",
+              subtitle: "Objective Trigger & Structural Invalidation",
+              topics: [
+                "Memahami konsep pemicu eksekusi (trigger) setelah konfirmasi struktur atau reaksi area penting.",
+                "Model entry berbasis retest/pullback ke area struktur/likuiditas vs. entry berbasis konfirmasi candle/momentum.",
+                "Menentukan titik invalidasi (stop loss) yang masuk akal secara struktur serta target bertahap."
+              ]
+            },
+            {
+              week: "Week 05 – 06: Multi-Timeframe Alignment & Context Filtering",
+              tag: "ALIGNMENT",
+              subtitle: "HTF Bias Synchronization & False Breakout Filter",
+              topics: [
+                "Menyelaraskan bias higher timeframe dengan trigger eksekusi di timeframe yang lebih rendah.",
+                "Memfilter false breakout dan sinyal lemah agar tidak mudah terjebak di area konsolidasi/rawan.",
+                "Menyesuaikan pembacaan eksekusi dengan karakter pergerakan dan waktu aktif pasar/sesi."
+              ]
+            },
+            {
+              week: "Week 07 – 08: Execution Discipline, Scaling & R-Multiple Audit",
+              tag: "DISCIPLINE",
+              subtitle: "Execution Checklist & Performance Review",
+              topics: [
+                "Menyusun execution checklist pribadi sebelum mengambil posisi agar keputusan lebih konsisten.",
+                "Mengelola posisi terbuka, partial take profit / scaling, serta menghadapi drawdown tanpa mengubah aturan di tengah jalan.",
+                "Evaluasi jurnal transaksi menggunakan R-multiple untuk menilai kualitas eksekusi secara objektif."
+              ]
+            }
           ]
         },
         {
           id: "lvl-03",
-          code: "LEVEL 03",
-          title: "Prop Firm Evaluation & Capital Management",
+          code: "LEVEL 03 • ADVANCED",
+          title: "Advanced Geometry, Harmonic & Precision Execution",
           status: "CLOSED",
-          schedule: "Khusus Alumni Level 01 & 02",
-          quotaInfo: "Batch Berikutnya Q1 2027",
-          price: "Rp 1.250.000",
+          schedule: "Dibuka setelah Level 1 & 2 beres • Alumni Lvl 1/2 atau Tes Pemahaman Awal",
+          quotaInfo: "Eksklusif 20 Slot • Dibuka 2x per tahun",
+          originalPrice: "Rp 1.250.000",
+          price: "Rp 599.000",
+          priceNote: "Harga Spesial Alumni / Lolos Tes Awal",
           checkoutUrl: "#",
-          description: "Simulasi manajemen risiko ketat untuk melewati evaluasi akun pendanaan tanpa melanggar batas drawdown.",
-          curriculum: [
-            "Matematika Drawdown Statis & Manajemen Risiko 0.5%–1%",
-            "Psikologi Eksekusi & Protokol Anti-Overtrading",
-            "Live Market Breakdown & Review Portofolio Peserta"
+          description: "Program tingkat lanjut untuk menguasai pemetaan rasio Fibonacci, pola Harmonic, geometri harga, serta model eksekusi presisi tinggi (termasuk Candle Range Theory / CRT) dengan manajemen risiko terukur.",
+          highlights: [
+            "8 Minggu Advanced Mastery Track (Fibonacci, Harmonic & CRT)",
+            "Pemetaan Potential Reversal Zone (PRZ) & Fibonacci Ratio Cluster",
+            "Precision Entry Models dengan Candle Range Theory (CRT)",
+            "Time-Price Harmony, Personal Playbook & Advanced Risk Scaling"
+          ],
+          syllabus: [
+            {
+              week: "Week 01 – 02: Fibonacci Architecture & Ratio Confluence",
+              tag: "GEOMETRY",
+              subtitle: "Retracement, Extension, Projection & Cluster",
+              topics: [
+                "Retracement, Extension & Projection: Membaca level rasio kunci (0.382, 0.5, 0.618, 0.786, 0.886 serta extension/expansion untuk proyeksi target).",
+                "Fibonacci Cluster & Confluence: Menggabungkan beberapa tarikan Fibonacci pada swing berbeda agar menemukan zona reaksi dengan kepadatan rasio tertinggi.",
+                "Integrasi Struktur & Likuiditas: Menyaring level Fibonacci yang valid dengan konteks swing, area liquidity, dan arah tren utama agar tidak asal entry di tiap garis rasio."
+              ]
+            },
+            {
+              week: "Week 03 – 04: Harmonic Patterns & PRZ Mapping",
+              tag: "HARMONIC",
+              subtitle: "Core & Extended Patterns + PRZ Validation",
+              topics: [
+                "Pola Harmonic Inti & Lanjutan: Memahami anatomi dan aturan rasio Gartley, Bat, Butterfly, Crab, Deep Crab, hingga Cypher.",
+                "Potential Reversal Zone (PRZ): Menentukan zona pembalikan potensial dari pertemuan beberapa rasio titik X, A, B, C, D.",
+                "Validasi & Penyaringan Skenario: Membedakan pola Harmonic yang matang secara struktur vs. formasi yang dipaksakan, serta kapan skenario dianggap batal (invalidated)."
+              ]
+            },
+            {
+              week: "Week 05 – 06: Precision Entry Models (CRT & Trigger Mechanics)",
+              tag: "PRECISION",
+              subtitle: "Candle Range Theory & Micro-Structure Confirmation",
+              topics: [
+                "Candle Range Theory (CRT) & Range Precision: Membaca anatomi range candle acuan, sweep di sisi atas/bawah range, serta area keseimbangan (50% equilibrium) untuk mencari titik masuk yang lebih rapat.",
+                "Konfirmasi Eksekusi di Area Kunci: Kombinasi price action / struktur mikro sebagai trigger masuk setelah harga menyentuh zona Fibonacci, PRZ Harmonic, atau area likuiditas.",
+                "Penempatan Stop Loss & Target Bertahap: Menentukan stop loss berbasis invalidasi struktur/geometri serta partial take profit di level rasio/likuiditas berikutnya."
+              ]
+            },
+            {
+              week: "Week 07 – 08: Time-Price Harmony, Playbook & Advanced Risk Scaling",
+              tag: "MASTERY",
+              subtitle: "Time Cycles, Channels, Playbook & Scaling",
+              topics: [
+                "Kawan-Kawan Rasio & Geometri Tambahan: Pengenalan Fibonacci Time Zones / siklus waktu, trend-based channels / pitchfork, serta konteks gelombang/impuls-koreksi sebagai pelengkap pembacaan.",
+                "Personal Precision Playbook: Menyusun aturan main tertulis untuk setup lanjutan—kapan stand aside saat kondisi pasar tidak mendukung.",
+                "Scaling, Drawdown Control & Audit Performa: Mengatur ukuran posisi bertahap (scaling), menjaga stabilitas ekuitas saat drawdown, dan mengevaluasi R-multiple secara objektif."
+              ]
+            }
           ]
         }
       ],
 
-      // Mini-Blog / Catatan Riset Teknikal (Bisa ditambah/edit kapan saja)
+      // Mini-Blog / Catatan Riset Teknikal
       notes: [
         {
           id: "note-1",
           date: "26 NOV 2026",
-          category: "MARKET STRUCTURE",
-          title: "Kenapa Entry di Area 50% Range Mengurangi Risiko Stop Loss",
-          summary: "Membedah probabilitas reaksi harga saat mengambil likuiditas ekstrem sebelum kembali ke equilibrium.",
+          category: "RISK & VOLATILITY",
+          readTime: "5 MIN READ",
+          title: "Kenapa Jarak Stop Loss Harus Berbeda-Beda? Jawabannya Ada di ATR",
+          summary: "Memasang jarak stop loss yang seragam mengabaikan napas volatilitas pasar. Pelajari bagaimana Average True Range (ATR) membantu mengukur ruang gerak harga secara objektif agar posisi tidak mudah tersapu noise.",
           content: `
-            <p class="mb-4">Kesalahan paling umum saat membaca breakout atau sweep adalah mengejar harga di ujung ekstrem candle. Dalam pendekatan Candle Range Theory (CRT), area <strong>50% (Equilibrium)</strong> berfungsi sebagai titik ukur keseimbangan antara tekanan beli dan jual.</p>
-            <p class="mb-4">Ketika candle kedua melakukan sweep di bawah CRTL namun body tetap ditutup di dalam range candle pertama, peluang harga menguji kembali titik 50% hingga CRTH meningkat secara signifikan dengan rasio risk-to-reward yang jauh lebih terukur.</p>
-            <p class="text-zinc-400 text-xs border-l-2 border-amber-500 pl-3">Catatan: Selalu selaraskan bias dengan timeframe 1D atau 4H sebelum mencari konfirmasi di timeframe eksekusi.</p>
-          `
-        },
-        {
-          id: "note-2",
-          date: "20 NOV 2026",
-          category: "RISK SYSTEM",
-          title: "Matematika Win Rate 45% dengan R-Multiple Positif",
-          summary: "Cara menjaga kurva ekuitas tetap bertumbuh meskipun lebih dari separuh transaksi berakhir di batas risiko.",
-          content: `
-            <p class="mb-4">Banyak trader pemula terobsesi mengejar win rate di atas 80%, namun mengabaikan ukuran kerugian saat skenario gagal. Dengan risiko tetap <strong>1R per transaksi</strong> dan target minimum <strong>1:2.5R</strong>, win rate 45% sudah menghasilkan ekspektansi positif bersih.</p>
-            <p>Kunci utamanya bukan menebak ke mana pasar pasti bergerak, melainkan memastikan setiap setup yang dieksekusi memiliki invalidasi yang jelas dan tidak digeser saat harga berlawanan arah.</p>
+            <div class="space-y-5 text-zinc-300 leading-relaxed">
+              <div class="p-3.5 border-l-2 border-amber-500 bg-zinc-900/70 text-xs text-zinc-400">
+                <strong class="text-zinc-200">Catatan Edukasi:</strong> Artikel ini membahas konsep manajemen risiko dan pengukuran volatilitas secara objektif untuk keperluan membaca chart dan menyusun rencana transaksi. Seluruh penjelasan bersifat edukatif dan bukan ajakan, rekomendasi, maupun sinyal untuk membeli atau menjual aset tertentu.
+              </div>
+
+              <div>
+                <h4 class="text-base font-bold text-white mb-2">Pendahuluan: Jebakan "Satu Ukuran untuk Semua"</h4>
+                <p class="mb-3">Salah satu kesalahan paling umum yang sering dilakukan banyak trader—terutama saat baru menyusun aturan transaksi—adalah memasang jarak <em>stop loss</em> yang seragam. Ada yang mematok jarak tetap dalam satuan poin, persentase kaku, atau sekadar menaruh batas tipis di bawah satu <em>candle</em> karena ingin terlihat "rapi" dan "disiplin".</p>
+                <p class="mb-3">Masalahnya, pasar tidak bergerak dengan napas yang selalu sama. Harga saham di Bursa Efek Indonesia (IDX), pasangan mata uang, emas, maupun indeks punya karakter fluktuasi yang berubah-ubah dari waktu ke waktu. Ketika volatilitas pasar sedang melebar, batas risiko yang terlalu sempit sangat mudah tersentuh oleh ayunan harga normal (<em>noise</em>). Sebaliknya, ketika volatilitas sedang menyempit, batas risiko yang terlalu lebar justru membuat ukuran posisi mengecil secara tidak seimbang atau merusak proporsi risiko terhadap potensi pergerakan yang wajar.</p>
+                <p>Di sinilah <strong class="text-white">Average True Range (ATR)</strong> berperan sebagai alat ukur objektif. Bukan untuk menebak arah harga berikutnya, melainkan untuk membantu kita memahami seberapa jauh harga rata-rata bergerak dalam periode tertentu sebelum memutuskan di mana batas invalidasi yang masuk akal dan seberapa besar porsi posisi yang sesuai dengan profil risiko masing-masing.</p>
+              </div>
+
+              <div>
+                <h4 class="text-base font-bold text-white mb-2">Memahami Karakter Napas Pasar dan Volatilitas</h4>
+                <p class="mb-3">Dalam membaca chart, pergerakan harga bukan sekadar garis naik dan turun. Di balik setiap <em>candlestick</em>, ada tarik-menarik antara pembeli dan penjual, ketersediaan likuiditas, serta reaksi pelaku pasar terhadap informasi atau momentum tertentu.</p>
+                <p class="mb-3">Ada fase ketika pasar bergerak lambat dan sempit, misalnya saat saham berada dalam konsolidasi tenang atau likuiditas sedang tipis. Pada fase seperti ini, rentang pergerakan harian cenderung kecil. Jika seseorang memasang batas <em>stop loss</em> terlalu jauh hanya karena terbiasa memakai angka besar, ia berisiko menanggung eksposur yang tidak sepadan dengan dinamika gerak saat itu.</p>
+                <p class="mb-3">Sebaliknya, ada fase ketika volatilitas meningkat tajam, misalnya saat rilis sentimen, perubahan momentum sektor, atau pergeseran struktur yang mendorong ayunan harga lebih lebar. Pada kondisi ini, ayunan wajar pasar bisa menyentuh level yang pada hari tenang tidak pernah tersentuh. Memasang <em>stop loss</em> terlalu mepet di tengah volatilitas yang melebar sering kali membuat posisi keluar lebih dulu sebelum skenario struktur sempat berkembang.</p>
+                <p>Memahami perbedaan fase ini membantu kita berhenti menyamakan perlakuan antar-kondisi pasar. Membaca chart secara murni menuntut kita melihat konteks gerak aktual, bukan memaksakan angka yang sama ke setiap situasi.</p>
+              </div>
+
+              <div>
+                <h4 class="text-base font-bold text-white mb-2">Apa Itu Average True Range (ATR) dan Cara Kerjanya?</h4>
+                <p class="mb-3"><strong class="text-white">Average True Range (ATR)</strong> adalah indikator volatilitas yang mengukur rata-rata rentang pergerakan harga dalam periode tertentu (umumnya periode 14 pada <em>timeframe</em> yang digunakan). Berbeda dengan indikator momentum atau tren yang menunjukkan arah atau kejenuhan, ATR fokus pada besaran rentang gerak itu sendiri.</p>
+                <p class="mb-2">Untuk memahami cara kerjanya, kita perlu melihat konsep <em>True Range</em> terlebih dahulu. Rentang satu <em>candle</em> saja (<em>High</em> dikurangi <em>Low</em>) terkadang belum cukup menggambarkan lonjakan harga apabila terjadi celah harga (<em>gap</em>) dari penutupan periode sebelumnya. Karena itu, <em>True Range</em> mengambil nilai terbesar dari tiga perbandingan berikut:</p>
+                <ul class="list-disc pl-5 space-y-1.5 mb-3 text-zinc-300">
+                  <li>Selisih antara <em>High</em> saat ini dan <em>Low</em> saat ini.</li>
+                  <li>Nilai absolut dari selisih antara <em>High</em> saat ini dan <em>Close</em> periode sebelumnya.</li>
+                  <li>Nilai absolut dari selisih antara <em>Low</em> saat ini dan <em>Close</em> periode sebelumnya.</li>
+                </ul>
+                <p class="mb-3">Setelah nilai <em>True Range</em> dihitung untuk tiap periode, ATR merata-ratakannya selama jumlah periode yang dipilih. Hasilnya berupa nilai rentang pergerakan rata-rata yang bisa dibaca langsung pada chart.</p>
+                <p><strong class="text-amber-400">Hal penting yang perlu dicatat:</strong> ATR tidak memberi tahu harga akan naik atau turun. Nilai ATR yang naik berarti rentang pergerakan rata-rata sedang membesar (volatilitas meningkat); nilai ATR yang turun berarti rentang pergerakan rata-rata sedang mengecil (volatilitas mereda).</p>
+              </div>
+
+              <div>
+                <h4 class="text-base font-bold text-white mb-2">Kenapa Jarak Stop Loss Wajib Berbeda-Beda?</h4>
+                <p class="mb-3">Jika jarak <em>stop loss</em> dibuat seragam tanpa melihat ATR, ada dua ketimpangan yang sering muncul:</p>
+                <div class="space-y-2.5 mb-3">
+                  <div class="p-3 border border-zinc-800 bg-zinc-900/40">
+                    <div class="font-semibold text-white text-xs uppercase tracking-wider mb-1">1. Risiko Tersapu Noise Saat Volatilitas Melebar</div>
+                    <p class="text-xs text-zinc-300">Bayangkan sebuah instrumen memiliki rata-rata pergerakan harian (ATR) yang sedang membesar. Jika Anda memasang <em>stop loss</em> yang jauh lebih kecil daripada rentang gerak normalnya hanya karena ingin mengejar rasio tertentu di atas kertas, fluktuasi wajar di dalam struktur bisa dengan mudah menyentuh batas tersebut. Akibatnya, posisi terhenti lebih awal meski struktur besarnya belum tentu rusak.</p>
+                  </div>
+                  <div class="p-3 border border-zinc-800 bg-zinc-900/40">
+                    <div class="font-semibold text-white text-xs uppercase tracking-wider mb-1">2. Ketidaksesuaian Proporsi Saat Volatilitas Menyempit</div>
+                    <p class="text-xs text-zinc-300">Sebaliknya, ketika pasar sedang bergerak lambat dan ATR relatif kecil, memasang <em>stop loss</em> yang terlalu lebar bisa membuat jarak risiko tidak proporsional dengan ruang gerak realistis pada fase tersebut. Selain itu, banyak trader yang akhirnya mengorbankan ketepatan titik invalidasi demi mengejar angka <em>stop loss</em> favoritnya.</p>
+                  </div>
+                </div>
+                <p><strong class="text-white">Struktur Tetap Menjadi Acuan Utama:</strong> Dalam pendekatan <em>Pure Chart Trader (PCT)</em>, ATR bukan pengganti pembacaan struktur harga, <em>support and resistance</em>, atau area invalidasi teknikal. Struktur tetap menjadi kerangka utama untuk menentukan di mana sebuah skenario analisis dinyatakan tidak lagi valid. ATR berfungsi sebagai cermin volatilitas untuk menilai apakah jarak invalidasi tersebut masih berada dalam napas gerak wajar atau justru terlalu sempit/terlalu lebar terhadap kondisi pasar terkini.</p>
+              </div>
+
+              <div>
+                <h4 class="text-base font-bold text-white mb-2">Hubungan ATR dengan Position Sizing dan Manajemen Risiko</h4>
+                <p class="mb-3">Banyak pemula mengira bahwa menyesuaikan jarak <em>stop loss</em> dengan ATR berarti memperbesar risiko kerugian. Padahal, dalam manajemen risiko yang terukur, jarak <em>stop loss</em> dan ukuran posisi (<em>position sizing</em>) bekerja beriringan.</p>
+                <p class="mb-2">Prinsip dasarnya sederhana: <strong class="text-white">batas risiko uang per transaksi (misalnya persentase tertentu dari modal atau nominal risiko yang sudah ditentukan) dijaga tetap terkendali, sementara ukuran posisi menyesuaikan jarak stop loss.</strong></p>
+                <ul class="list-disc pl-5 space-y-1.5 mb-3 text-zinc-300">
+                  <li>Jika jarak <em>stop loss</em> lebih lebar karena volatilitas sedang tinggi, ukuran posisi (<em>lot</em> atau unit) diperkecil agar total kerugian saat <em>stop loss</em> tersentuh tetap berada dalam batas risiko yang telah ditetapkan.</li>
+                  <li>Jika jarak <em>stop loss</em> lebih rapat pada kondisi yang terukur, ukuran posisi dapat disesuaikan secara proporsional tanpa melampaui batas risiko maksimal per transaksi.</li>
+                </ul>
+                <p>Dengan cara ini, volatilitas yang berubah tidak otomatis mengubah batas toleransi risiko Anda. Anda tetap memegang kendali atas seberapa besar dampak satu transaksi yang tidak sesuai rencana terhadap keseluruhan ekuitas.</p>
+              </div>
+
+              <div>
+                <h4 class="text-base font-bold text-white mb-2">Langkah Praktis Menerapkan ATR dalam Rutinitas Analisis</h4>
+                <ol class="list-decimal pl-5 space-y-2 text-zinc-300">
+                  <li><strong class="text-white">Samakan Timeframe dengan Gaya Analisis:</strong> Perhatikan nilai ATR pada <em>timeframe</em> acuan analisis atau eksekusi Anda (misalnya harian untuk <em>swing</em>/posisi yang lebih panjang, atau <em>intraday</em> sesuai rencana masing-masing).</li>
+                  <li><strong class="text-white">Bandingkan Nilai ATR Saat Ini dengan Riwayat Terdekat:</strong> Lihat apakah nilai ATR sedang berada di level tinggi, rata-rata, atau rendah dibanding beberapa periode sebelumnya untuk membaca perubahan ritme pasar secara objektif.</li>
+                  <li><strong class="text-white">Uji Kesesuaian Jarak Invalidasi:</strong> Bandingkan jarak antara titik rencana masuk dan titik invalidasi struktur dengan nilai ATR yang berjalan—apakah memberi ruang napas yang wajar, atau terlalu sempit sehingga rawan tersentuh fluktuasi kecil.</li>
+                  <li><strong class="text-white">Hitung Ukuran Posisi Sebelum Menentukan Rencana:</strong> Sesuaikan kalkulasi ukuran posisi berdasarkan jarak <em>stop loss</em> dan batas risiko per transaksi sebelum membuat keputusan apa pun.</li>
+                  <li><strong class="text-white">Catat di Jurnal Evaluasi:</strong> Saat meninjau hasil transaksi, perhatikan apakah posisi terkena <em>stop loss</em> karena struktur memang gagal atau karena jarak pengaman tidak menyesuaikan volatilitas yang sedang berjalan.</li>
+                </ol>
+              </div>
+
+              <div>
+                <h4 class="text-base font-bold text-white mb-2">Kesalahan Umum yang Perlu Dihindari</h4>
+                <ul class="list-disc pl-5 space-y-1.5 text-zinc-300">
+                  <li><strong class="text-white">Menganggap ATR sebagai Sinyal Arah:</strong> ATR hanya mengukur besarnya rentang gerak, bukan arah <em>bullish</em> atau <em>bearish</em>.</li>
+                  <li><strong class="text-white">Mengabaikan Konteks Struktur:</strong> Menaruh <em>stop loss</em> hanya berdasarkan perkalian angka ATR tanpa melihat level penting pada chart bisa menempatkan batas risiko di area yang tidak relevan secara teknikal.</li>
+                  <li><strong class="text-white">Mengubah Aturan di Tengah Jalan:</strong> Menggeser <em>stop loss</em> menjauh saat harga mendekati batas risiko karena tidak ingin rugi justru merusak disiplin manajemen risiko.</li>
+                  <li><strong class="text-white">Memaksakan Satu Pengaturan untuk Semua Kondisi:</strong> Pasar yang dinamis menuntut cara membaca yang adaptif terhadap volatilitas, bukan formula kaku yang mengabaikan realitas pergerakannya.</li>
+                </ul>
+              </div>
+
+              <div class="pt-3 border-t border-zinc-800">
+                <h4 class="text-base font-bold text-white mb-2">Penutup</h4>
+                <p class="mb-2">Memahami kenapa jarak <em>stop loss</em> harus berbeda-beda adalah bagian penting dari proses belajar membaca chart secara dewasa dan terukur. Setiap fase pasar membawa tingkat volatilitas yang tidak selalu sama, dan <em>Average True Range (ATR)</em> membantu kita menerjemahkan dinamika rentang gerak tersebut menjadi pertimbangan yang lebih objektif.</p>
+                <p>Dengan menjadikan struktur harga sebagai pijakan utama, memanfaatkan ATR untuk membaca napas volatilitas, serta menghitung <em>position sizing</em> secara disiplin, setiap rencana analisis dapat disusun dengan lebih tenang, konsisten, dan bertanggung jawab.</p>
+              </div>
+            </div>
           `
         }
       ]
@@ -124,48 +396,50 @@
   <!-- =====================================================================
        NAVBAR MINIMALIS
   ====================================================================== -->
-  <header class="sticky top-0 z-40 border-b border-zinc-900 bg-[#050505]/85 backdrop-blur-md">
-    <div class="max-w-5xl mx-auto px-5 h-16 flex items-center justify-between">
-      <a href="#" class="flex items-center space-x-2.5">
+  <header class="sticky top-0 z-40 border-b border-zinc-900 bg-[#050505]/90 backdrop-blur-md">
+    <div class="max-w-5xl mx-auto px-5 h-16 flex items-center justify-between gap-3">
+      <a href="#" class="flex items-center space-x-2.5 shrink-0">
         <span class="w-2.5 h-2.5 bg-amber-500 inline-block"></span>
-        <span id="nav-brand" class="font-extrabold tracking-widest text-sm uppercase text-white">GOZI LAB</span>
+        <span id="nav-brand" class="font-extrabold tracking-widest text-xs sm:text-sm uppercase text-white">PURE CHART TRADER</span>
       </a>
 
-      <nav class="hidden sm:flex items-center space-x-8 text-xs font-medium text-zinc-400">
+      <nav class="hidden md:flex items-center space-x-7 text-xs font-medium text-zinc-400">
         <a href="#bootcamp" class="hover:text-white transition">Kurikulum & Level</a>
         <a href="#notes" class="hover:text-white transition">Catatan Riset</a>
       </nav>
 
-      <a id="nav-wa-btn" href="#" target="_blank" class="px-3.5 py-2 text-xs font-semibold border border-zinc-800 bg-zinc-900/80 hover:border-amber-500/60 text-zinc-200 transition">
-        Komunitas WA
-      </a>
+      <div class="flex items-center space-x-2 sm:space-x-2.5">
+        <a id="nav-terminal-btn" href="#" target="_blank" rel="noopener noreferrer" class="px-3 py-2 text-[11px] sm:text-xs font-mono-code font-semibold border border-amber-500/40 bg-amber-500/10 hover:bg-amber-500 hover:text-black text-amber-400 transition">
+          Terminal Login
+        </a>
+        <a id="nav-wa-btn" href="#" target="_blank" rel="noopener noreferrer" class="px-3 py-2 text-[11px] sm:text-xs font-semibold border border-zinc-800 bg-zinc-900/80 hover:border-zinc-600 text-zinc-200 transition">
+          Komunitas WA
+        </a>
+      </div>
     </div>
   </header>
 
   <!-- =====================================================================
-       HERO SECTION (TO THE POINT)
+       HERO SECTION (SATU TOMBOL UTAMA GRUP FREE)
   ====================================================================== -->
   <section class="grid-bg border-b border-zinc-900">
     <div class="max-w-5xl mx-auto px-5 py-20 sm:py-28">
       <div class="inline-flex items-center space-x-2 px-3 py-1 border border-zinc-800 bg-zinc-950 text-[11px] font-mono-code text-amber-500 mb-6">
         <span class="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse"></span>
-        <span id="hero-tagline">TECHNICAL & MARKET STRUCTURE RESEARCH</span>
+        <span id="hero-tagline">TECHNICAL AND MARKET STRUCTURE</span>
       </div>
 
-      <h1 id="hero-title" class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white max-w-2xl leading-[1.15]">
-        Baca Struktur Pasar Tanpa Noise.
+      <h1 id="hero-title" class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white max-w-3xl leading-[1.15]">
+        Harga itu berbicara, dan tugas kita adalah menerjemahkannya.
       </h1>
 
-      <p id="hero-subtitle" class="mt-5 text-sm sm:text-base text-zinc-400 max-w-xl leading-relaxed">
-        Bootcamp teknikal terstruktur untuk memetakan likuiditas, multi-timeframe structure, dan manajemen risiko secara objektif.
+      <p id="hero-subtitle" class="mt-5 text-sm sm:text-base text-zinc-400 max-w-2xl leading-relaxed">
+        Kerangka belajar membaca pergerakan harga langsung dari chart, pembacaan rasio objektif, dan manajemen risiko yang terukur untuk semua kalangan.
       </p>
 
       <div class="mt-8 flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5">
-        <a href="#bootcamp" class="px-6 py-3.5 bg-amber-500 hover:bg-amber-400 text-black font-bold text-xs uppercase tracking-wider text-center transition">
-          Lihat Level Bootcamp
-        </a>
-        <a id="hero-wa-btn" href="#" target="_blank" class="px-6 py-3.5 border border-zinc-800 bg-zinc-950 hover:bg-zinc-900 text-zinc-200 font-semibold text-xs uppercase tracking-wider text-center transition">
-          Gabung Komunitas Gratis (WA)
+        <a id="hero-wa-btn" href="#" target="_blank" rel="noopener noreferrer" class="px-7 py-3.5 bg-amber-500 hover:bg-amber-400 text-black font-bold text-xs uppercase tracking-wider text-center transition">
+          Komunitas Gratis (WA)
         </a>
       </div>
     </div>
@@ -181,11 +455,11 @@
         <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">Tingkatan Bootcamp</h2>
       </div>
       <p class="text-xs text-zinc-500 max-w-sm">
-        Materi disusun berjenjang. Pendaftaran hanya dibuka sesuai jadwal batch yang tersedia.
+        Materi disusun berjenjang. Lulusan berhak memperoleh Certificate of Completion & diskon khusus ke level berikutnya.
       </p>
     </div>
 
-    <div id="levels-container" class="space-y-5"></div>
+    <div id="levels-container" class="space-y-6"></div>
   </section>
 
   <!-- =====================================================================
@@ -199,35 +473,47 @@
       </div>
     </div>
 
-    <div id="notes-container" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+    <div id="notes-container" class="grid grid-cols-1 gap-5"></div>
   </section>
 
   <!-- =====================================================================
        FOOTER
   ====================================================================== -->
   <footer class="border-t border-zinc-900 py-10">
-    <div class="max-w-5xl mx-auto px-5 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
-      <div>
-        <span class="font-bold text-zinc-300">GOZI LAB</span> — Educational & Technical Research Workspace.
+    <div class="max-w-5xl mx-auto px-5 flex flex-col gap-4 text-xs text-zinc-500">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div>
+          <span id="footer-brand" class="font-bold text-zinc-300">PURE CHART TRADER</span> — <span id="footer-sub">Educational & Pure Technical Chart Reading.</span>
+        </div>
+        <div class="flex items-center space-x-4 font-mono-code text-[11px]">
+          <a id="footer-terminal-link" href="#" target="_blank" rel="noopener noreferrer" class="text-amber-500 hover:underline">GOZI IDX Terminal →</a>
+          <a id="footer-wa-link" href="#" target="_blank" rel="noopener noreferrer" class="text-zinc-400 hover:text-white transition">Komunitas WA →</a>
+        </div>
       </div>
-      <div>
-        Disclaimer: Seluruh materi bersifat edukasi analisis teknikal, bukan ajakan jual/beli aset.
-      </div>
+      <p id="footer-disclaimer" class="text-[11px] text-zinc-500 leading-relaxed border-t border-zinc-900/80 pt-4">
+        Disclaimer: Pure Chart Trader murni wadah edukasi membaca chart dan analisis teknikal, bukan penyedia sinyal, rekomendasi transaksi, maupun ajakan jual/beli aset. Seluruh risiko keputusan pasar berada di tangan masing-masing peserta.
+      </p>
     </div>
   </footer>
 
   <!-- =====================================================================
        MODAL BACA ARTIKEL / CATATAN RISET
   ====================================================================== -->
-  <div id="note-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-zinc-950 border border-zinc-800 max-w-xl w-full p-6 sm:p-8 relative">
-      <button onclick="closeNoteModal()" class="absolute top-5 right-5 text-zinc-500 hover:text-white text-sm font-mono-code">[ESC / ✕]</button>
-      <div id="modal-note-meta" class="font-mono-code text-[11px] text-amber-500 mb-2"></div>
-      <h3 id="modal-note-title" class="text-xl font-bold text-white mb-5 leading-snug"></h3>
-      <div id="modal-note-body" class="text-sm text-zinc-300 leading-relaxed"></div>
-      <div class="mt-8 pt-5 border-t border-zinc-900 flex items-center justify-between">
-        <span class="text-xs text-zinc-500">Diskusi lebih lanjut di komunitas:</span>
-        <a id="modal-wa-link" href="#" target="_blank" class="text-xs font-bold text-amber-500 hover:underline">Masuk Grup WA →</a>
+  <div id="note-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-zinc-950 border border-zinc-800 max-w-2xl w-full max-h-[88vh] flex flex-col relative">
+      <div class="p-6 sm:p-7 border-b border-zinc-900 flex items-start justify-between gap-4 shrink-0">
+        <div>
+          <div id="modal-note-meta" class="font-mono-code text-[11px] text-amber-500 mb-1.5"></div>
+          <h3 id="modal-note-title" class="text-lg sm:text-xl font-bold text-white leading-snug"></h3>
+        </div>
+        <button onclick="closeNoteModal()" class="text-zinc-500 hover:text-white text-xs font-mono-code shrink-0 px-2 py-1 border border-zinc-800">[ESC / ✕]</button>
+      </div>
+
+      <div id="modal-note-body" class="p-6 sm:p-7 overflow-y-auto text-sm text-zinc-300 leading-relaxed"></div>
+
+      <div class="px-6 sm:px-7 py-4 border-t border-zinc-900 bg-zinc-950 flex items-center justify-between shrink-0">
+        <span class="text-xs text-zinc-500">Diskusi pembacaan chart di komunitas:</span>
+        <a id="modal-wa-link" href="#" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-amber-500 hover:underline">Masuk Grup WA →</a>
       </div>
     </div>
   </div>
@@ -236,8 +522,25 @@
        RENDER ENGINE
   ====================================================================== -->
   <script>
-    function initGoziLab() {
-      const cfg = GOZI_LAB_CONFIG;
+    function toggleSyllabus(id) {
+      const panel = document.getElementById(`syllabus-${id}`);
+      const icon = document.getElementById(`syllabus-icon-${id}`);
+      const label = document.getElementById(`syllabus-label-${id}`);
+      if (!panel) return;
+      const isHidden = panel.classList.contains("hidden");
+      if (isHidden) {
+        panel.classList.remove("hidden");
+        if (icon) icon.textContent = "−";
+        if (label) label.textContent = "Tutup Rincian Silabus & Modul";
+      } else {
+        panel.classList.add("hidden");
+        if (icon) icon.textContent = "+";
+        if (label) label.textContent = "Lihat Rincian Silabus & Modul";
+      }
+    }
+
+    function initPCT() {
+      const cfg = PCT_CONFIG;
       document.getElementById("nav-brand").textContent = cfg.brandName;
       document.getElementById("hero-tagline").textContent = cfg.tagline;
       document.getElementById("hero-title").textContent = cfg.heroTitle;
@@ -247,6 +550,15 @@
       document.getElementById("hero-wa-btn").href = cfg.waCommunityUrl;
       document.getElementById("hero-wa-btn").textContent = cfg.waCommunityLabel;
       document.getElementById("modal-wa-link").href = cfg.waCommunityUrl;
+      document.getElementById("footer-wa-link").href = cfg.waCommunityUrl;
+
+      document.getElementById("nav-terminal-btn").href = cfg.terminalUrl;
+      document.getElementById("nav-terminal-btn").textContent = cfg.terminalLabel;
+      document.getElementById("footer-terminal-link").href = cfg.terminalUrl;
+
+      document.getElementById("footer-brand").textContent = cfg.footerBrand;
+      document.getElementById("footer-sub").textContent = cfg.footerSub;
+      document.getElementById("footer-disclaimer").textContent = cfg.disclaimer;
 
       // Render Levels
       const levelsEl = document.getElementById("levels-container");
@@ -259,14 +571,39 @@
 
         if (isOpen) {
           badgeHtml = `<span class="px-2.5 py-0.5 text-[10px] font-mono-code font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">OPEN REGISTRATION</span>`;
-          btnHtml = `<a href="${lvl.checkoutUrl}" target="_blank" class="w-full sm:w-auto px-6 py-3 bg-amber-500 hover:bg-amber-400 text-black font-bold text-xs uppercase tracking-wider text-center transition">Daftar Sekarang</a>`;
+          btnHtml = `<a href="${lvl.checkoutUrl}" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-6 py-3 bg-amber-500 hover:bg-amber-400 text-black font-bold text-xs uppercase tracking-wider text-center transition">Daftar Sekarang</a>`;
         } else if (isSoon) {
           badgeHtml = `<span class="px-2.5 py-0.5 text-[10px] font-mono-code font-bold bg-amber-500/10 text-amber-400 border border-amber-500/30">COMING SOON</span>`;
-          btnHtml = `<a href="${cfg.waCommunityUrl}" target="_blank" class="w-full sm:w-auto px-5 py-3 border border-zinc-800 hover:border-zinc-600 text-zinc-300 font-semibold text-xs uppercase tracking-wider text-center transition">Info via Grup WA</a>`;
+          btnHtml = `<a href="${cfg.waCommunityUrl}" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-5 py-3 border border-zinc-800 hover:border-zinc-600 text-zinc-300 font-semibold text-xs uppercase tracking-wider text-center transition">Info via Grup WA</a>`;
         } else {
           badgeHtml = `<span class="px-2.5 py-0.5 text-[10px] font-mono-code font-bold bg-zinc-900 text-zinc-500 border border-zinc-800">CLOSED</span>`;
-          btnHtml = `<button disabled class="w-full sm:w-auto px-6 py-3 bg-zinc-900 text-zinc-600 font-bold text-xs uppercase tracking-wider cursor-not-allowed">Pendaftaran Tutup</button>`;
+          btnHtml = `<a href="${cfg.waCommunityUrl}" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-5 py-3 border border-zinc-800 bg-zinc-900/60 hover:border-zinc-700 text-zinc-400 font-semibold text-xs uppercase tracking-wider text-center transition">Syarat & Info di WA</a>`;
         }
+
+        const priceHtml = lvl.originalPrice
+          ? `<div class="text-xs font-mono-code text-zinc-500 line-through">${lvl.originalPrice}</div>
+             <div class="text-xl sm:text-2xl font-extrabold text-white">${lvl.price}</div>
+             <div class="font-mono-code text-[10px] text-amber-400 mt-0.5">${lvl.priceNote || ""}</div>`
+          : `<div class="text-xl sm:text-2xl font-extrabold text-white">${lvl.price}</div>`;
+
+        const syllabusHtml = lvl.syllabus.map(mod => `
+          <div class="border border-zinc-900 bg-black/50 p-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+              <span class="font-mono-code text-xs font-bold text-amber-500">${mod.week}</span>
+              <span class="font-mono-code text-[10px] px-2 py-0.5 border border-zinc-800 text-zinc-400">${mod.tag}</span>
+            </div>
+            <div class="text-xs font-semibold text-white mb-2">${mod.subtitle}</div>
+            <ul class="space-y-1 text-xs text-zinc-300 mb-2">
+              ${mod.topics.map(t => `
+                <li class="flex items-start space-x-2">
+                  <span class="text-zinc-500 font-mono-code">•</span>
+                  <span>${t}</span>
+                </li>
+              `).join("")}
+            </ul>
+            ${mod.target ? `<div class="text-[11px] text-zinc-400 border-t border-zinc-900 pt-2 mt-2"><strong class="text-zinc-200">Target:</strong> ${mod.target}</div>` : ""}
+          </div>
+        `).join("");
 
         return `
           <div class="border ${isOpen ? 'border-zinc-700 bg-zinc-950' : 'border-zinc-900 bg-zinc-950/50'} p-6 sm:p-7 transition">
@@ -278,27 +615,38 @@
               <span class="font-mono-code text-xs text-zinc-400">${lvl.schedule}</span>
             </div>
 
-            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-6">
               <div class="space-y-3 max-w-2xl">
                 <h3 class="text-lg sm:text-xl font-bold text-white">${lvl.title}</h3>
                 <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">${lvl.description}</p>
                 <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-2">
-                  ${lvl.curriculum.map(item => `
+                  ${lvl.highlights.map(item => `
                     <li class="flex items-start space-x-2 text-xs text-zinc-300">
                       <span class="text-amber-500 font-mono-code mt-0.5">→</span>
                       <span>${item}</span>
                     </li>
                   `).join("")}
                 </ul>
+
+                <div class="pt-2">
+                  <button type="button" onclick="toggleSyllabus('${lvl.id}')" class="inline-flex items-center space-x-2 text-xs font-mono-code text-amber-400 hover:text-amber-300 transition">
+                    <span id="syllabus-icon-${lvl.id}" class="w-4 h-4 inline-flex items-center justify-center border border-amber-500/40 text-[11px]">+</span>
+                    <span id="syllabus-label-${lvl.id}">Lihat Rincian Silabus & Modul</span>
+                  </button>
+                </div>
               </div>
 
               <div class="flex flex-col sm:flex-row lg:flex-col items-start sm:items-center lg:items-end justify-between border-t lg:border-t-0 lg:border-l border-zinc-900 pt-4 lg:pt-0 lg:pl-6 shrink-0 gap-3">
                 <div class="lg:text-right">
-                  <div class="text-xl font-extrabold text-white">${lvl.price}</div>
-                  <div class="font-mono-code text-[11px] text-zinc-500">${lvl.quotaInfo}</div>
+                  ${priceHtml}
+                  <div class="font-mono-code text-[11px] text-zinc-500 mt-1">${lvl.quotaInfo}</div>
                 </div>
                 ${btnHtml}
               </div>
+            </div>
+
+            <div id="syllabus-${lvl.id}" class="hidden mt-6 pt-6 border-t border-zinc-900 grid grid-cols-1 md:grid-cols-2 gap-3.5">
+              ${syllabusHtml}
             </div>
           </div>
         `;
@@ -307,36 +655,42 @@
       // Render Notes
       const notesEl = document.getElementById("notes-container");
       notesEl.innerHTML = cfg.notes.map((n, idx) => `
-        <article onclick="openNoteModal(${idx})" class="border border-zinc-900 hover:border-zinc-700 bg-zinc-950/60 p-6 cursor-pointer transition group">
+        <article onclick="openNoteModal(${idx})" class="border border-zinc-900 hover:border-zinc-700 bg-zinc-950/60 p-6 sm:p-7 cursor-pointer transition group">
           <div class="flex items-center justify-between font-mono-code text-[11px] text-zinc-500 mb-3">
             <span class="text-amber-500">${n.category}</span>
-            <span>${n.date}</span>
+            <span>${n.date} • ${n.readTime || ""}</span>
           </div>
-          <h3 class="text-base font-bold text-white group-hover:text-amber-400 transition mb-2">${n.title}</h3>
-          <p class="text-xs text-zinc-400 leading-relaxed mb-4">${n.summary}</p>
-          <span class="font-mono-code text-[11px] text-zinc-300 group-hover:underline">Baca Catatan →</span>
+          <h3 class="text-base sm:text-lg font-bold text-white group-hover:text-amber-400 transition mb-2.5">${n.title}</h3>
+          <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed mb-4">${n.summary}</p>
+          <span class="font-mono-code text-[11px] text-amber-400 group-hover:underline">Baca Artikel Lengkap →</span>
         </article>
       `).join("");
     }
 
     function openNoteModal(idx) {
-      const n = GOZI_LAB_CONFIG.notes[idx];
+      const n = PCT_CONFIG.notes[idx];
       if (!n) return;
       document.getElementById("modal-note-meta").textContent = `${n.category} • ${n.date}`;
       document.getElementById("modal-note-title").textContent = n.title;
       document.getElementById("modal-note-body").innerHTML = n.content;
       document.getElementById("note-modal").classList.remove("hidden");
+      document.body.classList.add("overflow-hidden");
     }
 
     function closeNoteModal() {
       document.getElementById("note-modal").classList.add("hidden");
+      document.body.classList.remove("overflow-hidden");
     }
 
     window.addEventListener("keydown", (e) => {
       if (e.key === "Escape") closeNoteModal();
     });
 
-    initGoziLab();
+    document.getElementById("note-modal").addEventListener("click", (e) => {
+      if (e.target.id === "note-modal") closeNoteModal();
+    });
+
+    initPCT();
   </script>
 </body>
 </html>
