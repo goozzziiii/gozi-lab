@@ -20,7 +20,6 @@
                         linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
       background-size: 40px 40px;
     }
-    /* Custom scrollbar for modal & syllabus */
     ::-webkit-scrollbar {
       width: 6px;
     }
@@ -59,6 +58,98 @@
       footerBrand: "PURE CHART TRADER",
       footerSub: "Educational & Pure Technical Chart Reading.",
       disclaimer: "Disclaimer: Pure Chart Trader murni wadah edukasi membaca chart dan analisis teknikal, bukan penyedia sinyal, rekomendasi transaksi, maupun ajakan jual/beli aset. Seluruh risiko keputusan pasar berada di tangan masing-masing peserta.",
+
+      // ===================================================================
+      // WORKSPACE & ANALYTICS TOOLS (MULTI-FILE SUB-PAGES)
+      // status: "LIVE" | "DEV" (Jika "DEV", klik akan info bahwa modul sedang dibangun)
+      // ===================================================================
+      workspaceTools: [
+        {
+          code: "01 • LIVE TERMINAL",
+          title: "GOZI Terminal",
+          description: "Charting & screener real-time dengan indikator modular (EMA, RSI, CRT, Volume Profile).",
+          url: "https://goziterminal.gozii.workers.dev/",
+          external: true,
+          status: "LIVE",
+          highlight: true
+        },
+        {
+          code: "02 • MACRO & PULSE",
+          title: "Market Overview",
+          description: "Ringkasan IHSG harian, sentimen sektor, kurs USD/IDR, serta komoditas acuan (XAUUSD, Coal, Nickel).",
+          url: "market-overview.html",
+          external: false,
+          status: "DEV"
+        },
+        {
+          code: "03 • SECTOR RRG",
+          title: "Market Rotation",
+          description: "Peta Relative Rotation Graph (Leading, Weakening, Lagging, Improving) tiap sektor terhadap IHSG.",
+          url: "market-rotation.html",
+          external: false,
+          status: "DEV"
+        },
+        {
+          code: "04 • VOLUME & LIQUIDITY",
+          title: "Pro Charting",
+          description: "Analisis candlestick dengan Volume Profile (POC, VAH, VAL), FVG, Swing Liquidity, dan RSI Divergence.",
+          url: "pro-charting.html",
+          external: false,
+          status: "DEV"
+        },
+        {
+          code: "05 • QUANT FILTER",
+          title: "Stock Screener",
+          description: "Penyaringan emiten IDX berbasis Volume Spike, breakout POC/VAH, RSI Divergence, dan Negative Beta.",
+          url: "screener.html",
+          external: false,
+          status: "DEV"
+        },
+        {
+          code: "06 • VALUATION",
+          title: "Fundamental Matrix",
+          description: "Komparasi rasio inti emiten satu sektor secara berdampingan (PER, PBV, ROE, DER, Net Margin, FCF).",
+          url: "fundamentals.html",
+          external: false,
+          status: "DEV"
+        },
+        {
+          code: "07 • YIELD TRACKER",
+          title: "Dividend Calendar",
+          description: "Jadwal Cum Date, Ex Date, Payment Date, estimasi Dividend Yield, dan riwayat payout emiten IDX.",
+          url: "dividend-calendar.html",
+          external: false,
+          status: "DEV"
+        },
+        {
+          code: "08 • SIMULATION",
+          title: "Strategy Backtester",
+          description: "Uji aturan entry/exit historis lengkap dengan Win Rate, Profit Factor, Max Drawdown, dan Equity Curve.",
+          url: "backtester.html",
+          external: false,
+          status: "DEV"
+        }
+      ],
+
+      // ===================================================================
+      // DIGITAL LIBRARY / E-BOOK VAULT (LIFETIME ACCESS)
+      // status: "OPEN" | "COMING_SOON"
+      // ===================================================================
+      ebookVault: {
+        code: "DIGITAL LIBRARY • LIFETIME PASS",
+        title: "All-Access PDF Trading & Market Vault",
+        status: "COMING_SOON",
+        price: "Rp 49.999",
+        priceNote: "Sekali Bayar • Akses Seumur Hidup + Gratis Update Buku Baru",
+        checkoutUrl: "#", // Isi link Lynk.id di sini saat sudah siap, lalu ubah status ke "OPEN"
+        description: "Koleksi lengkap e-book pilihan seputar Price Action, Market Structure, Smart Money Concepts, Risk Management, dan Psikologi Trading dalam format PDF rapi siap baca di HP maupun laptop.",
+        perks: [
+          "Akses penuh ke seluruh folder koleksi PDF buku (tanpa batas waktu)",
+          "Gratis setiap penambahan judul buku & ringkasan riset baru ke depannya",
+          "Format PDF ringan, terstruktur, dan nyaman dibaca di HP/Tablet/PC",
+          "Sekali bayar Rp 49.999 tanpa biaya langganan bulanan"
+        ]
+      },
 
       // Daftar Level Bootcamp
       levels: [
@@ -403,8 +494,10 @@
         <span id="nav-brand" class="font-extrabold tracking-widest text-xs sm:text-sm uppercase text-white">PURE CHART TRADER</span>
       </a>
 
-      <nav class="hidden md:flex items-center space-x-7 text-xs font-medium text-zinc-400">
-        <a href="#bootcamp" class="hover:text-white transition">Kurikulum & Level</a>
+      <nav class="hidden md:flex items-center space-x-6 text-xs font-medium text-zinc-400">
+        <a href="#workspace" class="hover:text-white transition">Workspace & Tools</a>
+        <a href="#bootcamp" class="hover:text-white transition">Bootcamp</a>
+        <a href="#library" class="hover:text-white transition">PDF Vault</a>
         <a href="#notes" class="hover:text-white transition">Catatan Riset</a>
       </nav>
 
@@ -420,10 +513,10 @@
   </header>
 
   <!-- =====================================================================
-       HERO SECTION (SATU TOMBOL UTAMA GRUP FREE)
+       HERO SECTION
   ====================================================================== -->
   <section class="grid-bg border-b border-zinc-900">
-    <div class="max-w-5xl mx-auto px-5 py-20 sm:py-28">
+    <div class="max-w-5xl mx-auto px-5 py-20 sm:py-24">
       <div class="inline-flex items-center space-x-2 px-3 py-1 border border-zinc-800 bg-zinc-950 text-[11px] font-mono-code text-amber-500 mb-6">
         <span class="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse"></span>
         <span id="hero-tagline">TECHNICAL AND MARKET STRUCTURE</span>
@@ -441,14 +534,34 @@
         <a id="hero-wa-btn" href="#" target="_blank" rel="noopener noreferrer" class="px-7 py-3.5 bg-amber-500 hover:bg-amber-400 text-black font-bold text-xs uppercase tracking-wider text-center transition">
           Komunitas Gratis (WA)
         </a>
+        <a href="#workspace" class="px-7 py-3.5 border border-zinc-800 hover:border-zinc-600 bg-zinc-950 text-zinc-200 font-semibold text-xs uppercase tracking-wider text-center transition">
+          Buka Workspace & Tools ↓
+        </a>
       </div>
     </div>
   </section>
 
   <!-- =====================================================================
+       WORKSPACE & ANALYTICS TOOLS GRID
+  ====================================================================== -->
+  <section id="workspace" class="max-w-5xl mx-auto px-5 py-16 sm:py-20 border-b border-zinc-900">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-4">
+      <div>
+        <p class="font-mono-code text-xs text-amber-500 uppercase tracking-widest mb-2">// MARKET WORKSPACE</p>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">Terminal & Analytics Suite</h2>
+      </div>
+      <p class="text-xs text-zinc-500 max-w-sm">
+        Ekosistem analisis pasar terpisah per modul agar ringan diakses baik dari desktop maupun mobile.
+      </p>
+    </div>
+
+    <div id="workspace-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+  </section>
+
+  <!-- =====================================================================
        BOOTCAMP LEVELS SECTION
   ====================================================================== -->
-  <section id="bootcamp" class="max-w-5xl mx-auto px-5 py-20 border-b border-zinc-900">
+  <section id="bootcamp" class="max-w-5xl mx-auto px-5 py-16 sm:py-20 border-b border-zinc-900">
     <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-12 gap-4">
       <div>
         <p class="font-mono-code text-xs text-amber-500 uppercase tracking-widest mb-2">// ROADMAP KELAS</p>
@@ -463,9 +576,21 @@
   </section>
 
   <!-- =====================================================================
+       DIGITAL LIBRARY / PDF VAULT SECTION
+  ====================================================================== -->
+  <section id="library" class="max-w-5xl mx-auto px-5 py-16 sm:py-20 border-b border-zinc-900">
+    <div class="mb-10">
+      <p class="font-mono-code text-xs text-amber-500 uppercase tracking-widest mb-2">// E-BOOK VAULT</p>
+      <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">Koleksi PDF Buku Trading</h2>
+    </div>
+
+    <div id="ebook-container"></div>
+  </section>
+
+  <!-- =====================================================================
        MINI BLOG / CATATAN RISET TEKNIKAL
   ====================================================================== -->
-  <section id="notes" class="max-w-5xl mx-auto px-5 py-20">
+  <section id="notes" class="max-w-5xl mx-auto px-5 py-16 sm:py-20">
     <div class="flex items-end justify-between mb-10">
       <div>
         <p class="font-mono-code text-xs text-amber-500 uppercase tracking-widest mb-2">// RESEARCH NOTES</p>
@@ -486,7 +611,7 @@
           <span id="footer-brand" class="font-bold text-zinc-300">PURE CHART TRADER</span> — <span id="footer-sub">Educational & Pure Technical Chart Reading.</span>
         </div>
         <div class="flex items-center space-x-4 font-mono-code text-[11px]">
-          <a id="footer-terminal-link" href="#" target="_blank" rel="noopener noreferrer" class="text-amber-500 hover:underline">GOZI IDX Terminal →</a>
+          <a id="footer-terminal-link" href="#" target="_blank" rel="noopener noreferrer" class="text-amber-500 hover:underline">GOZI Terminal →</a>
           <a id="footer-wa-link" href="#" target="_blank" rel="noopener noreferrer" class="text-zinc-400 hover:text-white transition">Komunitas WA →</a>
         </div>
       </div>
@@ -559,6 +684,84 @@
       document.getElementById("footer-brand").textContent = cfg.footerBrand;
       document.getElementById("footer-sub").textContent = cfg.footerSub;
       document.getElementById("footer-disclaimer").textContent = cfg.disclaimer;
+
+      // Render Workspace Tools Grid
+      const workspaceEl = document.getElementById("workspace-grid");
+      workspaceEl.innerHTML = cfg.workspaceTools.map(tool => {
+        const isLive = tool.status === "LIVE";
+        const badge = isLive
+          ? `<span class="px-2 py-0.5 text-[9px] font-mono-code font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">LIVE</span>`
+          : `<span class="px-2 py-0.5 text-[9px] font-mono-code font-bold bg-zinc-900 text-zinc-400 border border-zinc-800">SOON</span>`;
+
+        const borderClass = tool.highlight
+          ? "border-amber-500/50 bg-zinc-950 hover:border-amber-400"
+          : "border-zinc-900 bg-zinc-950/60 hover:border-zinc-700";
+
+        const targetAttr = tool.external ? `target="_blank" rel="noopener noreferrer"` : "";
+
+        return `
+          <a href="${tool.url}" ${targetAttr} class="group border ${borderClass} p-5 flex flex-col justify-between transition">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="font-mono-code text-[10px] text-amber-500">${tool.code}</span>
+                ${badge}
+              </div>
+              <h3 class="text-base font-bold text-white group-hover:text-amber-400 transition mb-2">${tool.title}</h3>
+              <p class="text-xs text-zinc-400 leading-relaxed mb-4">${tool.description}</p>
+            </div>
+            <div class="pt-3 border-t border-zinc-900 flex items-center justify-between font-mono-code text-[11px]">
+              <span class="${isLive ? 'text-amber-400' : 'text-zinc-500 group-hover:text-zinc-300'} transition">
+                ${isLive ? 'Buka Modul →' : 'Lihat Pratinjau →'}
+              </span>
+            </div>
+          </a>
+        `;
+      }).join("");
+
+      // Render E-Book Vault
+      const ebook = cfg.ebookVault;
+      const ebookEl = document.getElementById("ebook-container");
+      const isEbookOpen = ebook.status === "OPEN";
+      ebookEl.innerHTML = `
+        <div class="border border-zinc-800 bg-zinc-950 p-6 sm:p-7">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="flex items-center space-x-3">
+              <span class="font-mono-code text-xs font-bold text-amber-500">${ebook.code}</span>
+              ${isEbookOpen
+                ? `<span class="px-2.5 py-0.5 text-[10px] font-mono-code font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">AVAILABLE NOW</span>`
+                : `<span class="px-2.5 py-0.5 text-[10px] font-mono-code font-bold bg-amber-500/10 text-amber-400 border border-amber-500/30">COMING SOON</span>`
+              }
+            </div>
+            <span class="font-mono-code text-xs text-zinc-400">Instant Digital Access</span>
+          </div>
+
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            <div class="space-y-3 max-w-2xl">
+              <h3 class="text-lg sm:text-xl font-bold text-white">${ebook.title}</h3>
+              <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">${ebook.description}</p>
+              <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-2">
+                ${ebook.perks.map(p => `
+                  <li class="flex items-start space-x-2 text-xs text-zinc-300">
+                    <span class="text-amber-500 font-mono-code mt-0.5">→</span>
+                    <span>${p}</span>
+                  </li>
+                `).join("")}
+              </ul>
+            </div>
+
+            <div class="flex flex-col sm:flex-row lg:flex-col items-start sm:items-center lg:items-end justify-between border-t lg:border-t-0 lg:border-l border-zinc-900 pt-4 lg:pt-0 lg:pl-6 shrink-0 gap-3">
+              <div class="lg:text-right">
+                <div class="text-2xl sm:text-3xl font-extrabold text-white">${ebook.price}</div>
+                <div class="font-mono-code text-[10px] text-amber-400 mt-1">${ebook.priceNote}</div>
+              </div>
+              ${isEbookOpen
+                ? `<a href="${ebook.checkoutUrl}" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-6 py-3 bg-amber-500 hover:bg-amber-400 text-black font-bold text-xs uppercase tracking-wider text-center transition">Dapatkan Akses PDF</a>`
+                : `<a href="${cfg.waCommunityUrl}" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-5 py-3 border border-zinc-800 hover:border-zinc-600 text-zinc-300 font-semibold text-xs uppercase tracking-wider text-center transition">Info Rilis di Grup WA</a>`
+              }
+            </div>
+          </div>
+        </div>
+      `;
 
       // Render Levels
       const levelsEl = document.getElementById("levels-container");
