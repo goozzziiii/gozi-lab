@@ -38,7 +38,7 @@
 
       <div class="flex items-center space-x-2">
         <a href="market-rotation.html" class="px-3 py-1.5 text-[11px] font-mono-code border border-zinc-800 bg-zinc-900/80 hover:border-zinc-600 text-zinc-200 transition">
-          Peta Rotasi (RRG) →
+          Sector RRG →
         </a>
         <a href="https://goziterminal.gozii.workers.dev/" target="_blank" class="px-3 py-1.5 text-[11px] font-mono-code font-semibold border border-amber-500/40 bg-amber-500/10 hover:bg-amber-500 hover:text-black text-amber-400 transition">
           GOZI Terminal
@@ -52,173 +52,65 @@
     <div class="max-w-6xl mx-auto px-5 py-10">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
-          <p class="font-mono-code text-xs text-amber-500 uppercase tracking-widest mb-1.5">// 02 • MACRO & PULSE</p>
-          <h1 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">Market Overview & Pulse IHSG</h1>
+          <p class="font-mono-code text-xs text-amber-500 uppercase tracking-widest mb-1.5">// 02 • MACRO & IDX PULSE</p>
+          <h1 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">Ringkasan Pasar & Sentimen Makro</h1>
         </div>
-        <div class="font-mono-code text-[11px] text-zinc-400 border border-zinc-800 bg-zinc-950 px-3 py-1.5">
-          SESI PASAR: LIVE DATA FEED
+        <div id="last-updated" class="font-mono-code text-[11px] text-zinc-400 border border-zinc-800 bg-zinc-950 px-3 py-1.5">
+          Memuat data live dari GitHub...
         </div>
       </div>
     </div>
   </section>
 
   <!-- MAIN CONTENT -->
-  <main class="max-w-6xl mx-auto px-5 py-10 space-y-8">
+  <main class="max-w-6xl mx-auto px-5 py-10 space-y-10">
 
-    <!-- MACRO STATS CARDS -->
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-      <div class="border border-zinc-800 bg-zinc-950 p-5">
-        <div class="flex items-center justify-between text-zinc-500 font-mono-code text-[11px] mb-2">
-          <span>IHSG (COMPOSITE)</span>
-          <span class="text-emerald-400 font-bold">+0.48%</span>
-        </div>
-        <div class="text-2xl font-extrabold text-white font-mono-code">7,342.10</div>
-        <div class="mt-2 text-[11px] text-zinc-400 flex justify-between font-mono-code border-t border-zinc-900 pt-2">
-          <span>Range: 7,310 - 7,358</span>
-          <span>Vol: 18.4B</span>
-        </div>
-      </div>
+    <!-- 1. MACRO & COMMODITIES CARDS -->
+    <section>
+      <h2 class="font-mono-code text-xs text-zinc-400 uppercase tracking-wider mb-4">01. Indeks Acuan, Kurs & Komoditas</h2>
+      <div id="macro-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3.5"></div>
+    </section>
 
-      <div class="border border-zinc-800 bg-zinc-950 p-5">
-        <div class="flex items-center justify-between text-zinc-500 font-mono-code text-[11px] mb-2">
-          <span>USD / IDR</span>
-          <span class="text-emerald-400 font-bold">-0.18% (Menguat)</span>
-        </div>
-        <div class="text-2xl font-extrabold text-white font-mono-code">Rp 15,820</div>
-        <div class="mt-2 text-[11px] text-zinc-400 flex justify-between font-mono-code border-t border-zinc-900 pt-2">
-          <span>Kurs Acuan BI JISDOR</span>
-          <span>Stabilitas Terjaga</span>
-        </div>
-      </div>
-
-      <div class="border border-zinc-800 bg-zinc-950 p-5">
-        <div class="flex items-center justify-between text-zinc-500 font-mono-code text-[11px] mb-2">
-          <span>NET FOREIGN FLOW</span>
-          <span class="text-emerald-400 font-bold">NET BUY</span>
-        </div>
-        <div class="text-2xl font-extrabold text-white font-mono-code">+Rp 412.5 M</div>
-        <div class="mt-2 text-[11px] text-zinc-400 flex justify-between font-mono-code border-t border-zinc-900 pt-2">
-          <span>Pasar Reguler IDX</span>
-          <span>Akumulasi Big Caps</span>
-        </div>
-      </div>
-
-      <div class="border border-zinc-800 bg-zinc-950 p-5">
-        <div class="flex items-center justify-between text-zinc-500 font-mono-code text-[11px] mb-2">
-          <span>INDONESIA 10Y BOND</span>
-          <span class="text-zinc-400">YIELD</span>
-        </div>
-        <div class="text-2xl font-extrabold text-white font-mono-code">6.78%</div>
-        <div class="mt-2 text-[11px] text-zinc-400 flex justify-between font-mono-code border-t border-zinc-900 pt-2">
-          <span>BI-Rate: 6.00%</span>
-          <span>Spread Rasio Stabil</span>
-        </div>
-      </div>
-    </div>
-
-    <!-- COMMODITY BENCHMARKS -->
-    <div class="border border-zinc-900 bg-zinc-950 p-6">
-      <div class="flex items-center justify-between mb-5">
+    <!-- 2. IDX MARKET BREADTH -->
+    <section class="border border-zinc-900 bg-zinc-950 p-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
         <div>
-          <p class="font-mono-code text-xs text-amber-500 uppercase tracking-widest">// GLOBAL COMMODITIES</p>
-          <h2 class="text-lg font-bold text-white">Komoditas Acuan Penggerak Sektor IDX</h2>
+          <h2 class="font-mono-code text-xs text-amber-500 uppercase tracking-wider">02. IDX Market Breadth (Internal Strength)</h2>
+          <p class="text-xs text-zinc-400 mt-1">Distribusi saham naik/turun serta persentase emiten di atas MA20 & MA50.</p>
         </div>
-        <span class="text-xs font-mono-code text-zinc-500">Benchmark Prices</span>
+        <div id="breadth-summary" class="font-mono-code text-xs text-zinc-300"></div>
       </div>
 
-      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 font-mono-code text-xs">
-        <div class="border border-zinc-900 bg-black/60 p-3.5">
-          <div class="text-zinc-400 text-[11px] mb-1">XAU/USD (Gold)</div>
-          <div class="text-white font-bold text-base">$2,684.50</div>
-          <div class="text-emerald-400 text-[10px] mt-1">+0.42% • Safe Haven</div>
-        </div>
-        <div class="border border-zinc-900 bg-black/60 p-3.5">
-          <div class="text-zinc-400 text-[11px] mb-1">Newcastle Coal</div>
-          <div class="text-white font-bold text-base">$142.20</div>
-          <div class="text-emerald-400 text-[10px] mt-1">+1.15% • Energy Support</div>
-        </div>
-        <div class="border border-zinc-900 bg-black/60 p-3.5">
-          <div class="text-zinc-400 text-[11px] mb-1">LME Nickel</div>
-          <div class="text-white font-bold text-base">$15,920</div>
-          <div class="text-rose-400 text-[10px] mt-1">-0.35% • Consolidation</div>
-        </div>
-        <div class="border border-zinc-900 bg-black/60 p-3.5">
-          <div class="text-zinc-400 text-[11px] mb-1">Brent Crude Oil</div>
-          <div class="text-white font-bold text-base">$73.90</div>
-          <div class="text-emerald-400 text-[10px] mt-1">+0.68% • Global Supply</div>
-        </div>
-        <div class="border border-zinc-900 bg-black/60 p-3.5">
-          <div class="text-zinc-400 text-[11px] mb-1">CPO Malaysia</div>
-          <div class="text-white font-bold text-base">MYR 4,890</div>
-          <div class="text-emerald-400 text-[10px] mt-1">+0.85% • Agri Demand</div>
-        </div>
-      </div>
-    </div>
+      <!-- Progress Bar Naik / Flat / Turun -->
+      <div class="w-full h-3 bg-zinc-900 overflow-hidden flex mb-4" id="breadth-bar"></div>
 
-    <!-- SECTOR PERFORMANCE SUMMARY -->
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-      <div class="lg:col-span-8 border border-zinc-900 bg-zinc-950 p-6">
-        <h2 class="font-mono-code text-xs text-amber-500 uppercase tracking-widest mb-4">// SECTOR PERFORMANCE</h2>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs font-mono-code">
-          <div class="flex items-center justify-between p-3 border border-zinc-900 bg-black/40">
-            <span class="text-white font-bold">IDXENERGY (Energi)</span>
-            <span class="text-emerald-400 font-bold">+1.84% ↑</span>
-          </div>
-          <div class="flex items-center justify-between p-3 border border-zinc-900 bg-black/40">
-            <span class="text-white font-bold">IDXBASIC (Bahan Baku)</span>
-            <span class="text-emerald-400 font-bold">+1.22% ↑</span>
-          </div>
-          <div class="flex items-center justify-between p-3 border border-zinc-900 bg-black/40">
-            <span class="text-white font-bold">IDXTECHNO (Teknologi)</span>
-            <span class="text-emerald-400 font-bold">+0.95% ↑</span>
-          </div>
-          <div class="flex items-center justify-between p-3 border border-zinc-900 bg-black/40">
-            <span class="text-white font-bold">IDXHEALTH (Kesehatan)</span>
-            <span class="text-emerald-400 font-bold">+0.68% ↑</span>
-          </div>
-          <div class="flex items-center justify-between p-3 border border-zinc-900 bg-black/40">
-            <span class="text-white font-bold">IDXFINANCE (Keuangan)</span>
-            <span class="text-emerald-400 font-bold">+0.42% ↑</span>
-          </div>
-          <div class="flex items-center justify-between p-3 border border-zinc-900 bg-black/40">
-            <span class="text-white font-bold">IDXINDUST (Perindustrian)</span>
-            <span class="text-emerald-400 font-bold">+0.35% ↑</span>
-          </div>
-          <div class="flex items-center justify-between p-3 border border-zinc-900 bg-black/40">
-            <span class="text-white font-bold">IDXINFRA (Infrastruktur)</span>
-            <span class="text-rose-400 font-bold">-0.14% ↓</span>
-          </div>
-          <div class="flex items-center justify-between p-3 border border-zinc-900 bg-black/40">
-            <span class="text-white font-bold">IDXNONCYC (Konsumsi Non-Siklikal)</span>
-            <span class="text-rose-400 font-bold">-0.28% ↓</span>
-          </div>
-          <div class="flex items-center justify-between p-3 border border-zinc-900 bg-black/40">
-            <span class="text-white font-bold">IDXTRANS (Transportasi)</span>
-            <span class="text-emerald-400 font-bold">+0.18% ↑</span>
-          </div>
-          <div class="flex items-center justify-between p-3 border border-zinc-900 bg-black/40">
-            <span class="text-white font-bold">IDXCYCLIC (Konsumsi Siklikal)</span>
-            <span class="text-rose-400 font-bold">-0.45% ↓</span>
-          </div>
-        </div>
-      </div>
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-2 border-t border-zinc-900" id="breadth-metrics"></div>
+    </section>
 
-      <div class="lg:col-span-4 border border-zinc-900 bg-zinc-950 p-6 flex flex-col justify-between">
-        <div>
-          <h2 class="font-mono-code text-xs text-amber-500 uppercase tracking-widest mb-3">// CATATAN STRUKTUR PASAR</h2>
-          <div class="space-y-3 text-xs text-zinc-300 leading-relaxed">
-            <p><strong class="text-white">IHSG Bertahan di Key Level:</strong> IHSG menguji area konsolidasi 7,300-7,350 dengan arus masuk asing terfokus pada sektor perbankan dan komoditas energi.</p>
-            <p><strong class="text-white">Rotasi Sektor:</strong> Sektor Energi dan Bahan Baku memimpin dorongan momentum seiring penguatan harga komoditas global.</p>
-          </div>
-        </div>
-
-        <div class="pt-4 border-t border-zinc-900 mt-4">
-          <a href="market-rotation.html" class="block w-full py-3 text-center bg-amber-500 hover:bg-amber-400 text-black font-bold text-xs uppercase tracking-wider font-mono-code transition">
-            Lihat Peta Rotasi (RRG) →
-          </a>
-        </div>
+    <!-- 3. SECTOR PERFORMANCE -->
+    <section>
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="font-mono-code text-xs text-zinc-400 uppercase tracking-wider">03. Performa 11 Sektor IDX</h2>
+        <a href="market-rotation.html" class="font-mono-code text-[11px] text-amber-400 hover:underline">Lihat Peta Rotasi RRG →</a>
       </div>
-    </div>
+      <div id="sector-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3"></div>
+    </section>
+
+    <!-- 4. TOP MOVERS IDX (VALUE, GAINERS, VOLUME SPIKE) -->
+    <section class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+      <div class="border border-zinc-900 bg-zinc-950 p-5">
+        <h3 class="font-mono-code text-xs text-amber-500 uppercase mb-4">Top Transaction Value (Rp M)</h3>
+        <div id="top-value-list" class="space-y-2.5 text-xs"></div>
+      </div>
+      <div class="border border-zinc-900 bg-zinc-950 p-5">
+        <h3 class="font-mono-code text-xs text-emerald-400 uppercase mb-4">Top Gainers (Likuid > 5M)</h3>
+        <div id="top-gainers-list" class="space-y-2.5 text-xs"></div>
+      </div>
+      <div class="border border-zinc-900 bg-zinc-950 p-5">
+        <h3 class="font-mono-code text-xs text-sky-400 uppercase mb-4">Top Volume Spike (vs MA20)</h3>
+        <div id="top-vol-list" class="space-y-2.5 text-xs"></div>
+      </div>
+    </section>
 
   </main>
 
@@ -242,11 +134,187 @@
   </footer>
 
   <script>
+    const RAW_BASE = "https://raw.githubusercontent.com/goozzziiii/idx-screener-gozi/main/data";
+
+    function fmtNum(n) {
+      return Number(n).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function fmtChg(pct) {
+      const val = Number(pct || 0);
+      const sign = val > 0 ? "+" : "";
+      const cls = val > 0 ? "text-emerald-400" : (val < 0 ? "text-rose-400" : "text-zinc-400");
+      return `<span class="font-mono-code font-bold ${cls}">${sign}${val.toFixed(2)}%</span>`;
+    }
+
+    async function loadOverview() {
+      try {
+        const [macroRes, idxRes] = await Promise.all([
+          fetch(`${RAW_BASE}/market_macro.json?t=${Date.now()}`),
+          fetch(`${RAW_BASE}/screener_idx.json?t=${Date.now()}`)
+        ]);
+
+        const idxData = idxRes.ok ? await idxRes.json() : null;
+        const macroData = macroRes.ok ? await macroRes.json() : null;
+
+        const updatedText = (macroData && macroData.last_updated) || (idxData && idxData.last_updated) || "Data Ready";
+        document.getElementById("last-updated").textContent = `UPDATE: ${updatedText}`;
+
+        // 1. Render Macro Cards
+        const macroLabels = [
+          { key: "IHSG", title: "IHSG (IDX)" },
+          { key: "USDIDR", title: "USD / IDR" },
+          { key: "GOLD", title: "GOLD (XAU)" },
+          { key: "SILVER", title: "SILVER (XAG)" },
+          { key: "OIL", title: "CRUDE OIL" },
+          { key: "BTC", title: "BITCOIN" }
+        ];
+
+        const macroObj = (macroData && macroData.macro) || {};
+        document.getElementById("macro-grid").innerHTML = macroLabels.map(m => {
+          const item = macroObj[m.key];
+          if (!item) {
+            return `
+              <div class="border border-zinc-900 bg-zinc-950/60 p-4">
+                <div class="font-mono-code text-[10px] text-zinc-500 mb-1">${m.title}</div>
+                <div class="text-sm font-bold text-zinc-600">Menunggu Sync</div>
+              </div>
+            `;
+          }
+          return `
+            <div class="border border-zinc-900 hover:border-zinc-700 bg-zinc-950 p-4 transition">
+              <div class="flex items-center justify-between mb-1.5">
+                <span class="font-mono-code text-[10px] text-zinc-400">${m.title}</span>
+                ${fmtChg(item.change_pct)}
+              </div>
+              <div class="text-base sm:text-lg font-extrabold font-mono-code text-white">${fmtNum(item.close)}</div>
+            </div>
+          `;
+        }).join("");
+
+        // 2. Render Breadth
+        const b = (macroData && macroData.breadth) || (idxData && idxData.breadth);
+        if (b) {
+          const total = (b.up || 0) + (b.down || 0) + (b.flat || 0) || 1;
+          const upPct = ((b.up / total) * 100).toFixed(1);
+          const flatPct = ((b.flat / total) * 100).toFixed(1);
+          const downPct = ((b.down / total) * 100).toFixed(1);
+
+          document.getElementById("breadth-summary").textContent = `Total Emiten Dipindai: ${total}`;
+          document.getElementById("breadth-bar").innerHTML = `
+            <div style="width:${upPct}%" class="bg-emerald-500 h-full" title="Naik: ${b.up}"></div>
+            <div style="width:${flatPct}%" class="bg-zinc-600 h-full" title="Flat: ${b.flat}"></div>
+            <div style="width:${downPct}%" class="bg-rose-500 h-full" title="Turun: ${b.down}"></div>
+          `;
+
+          document.getElementById("breadth-metrics").innerHTML = `
+            <div>
+              <div class="text-[11px] text-zinc-500">Naik / Turun / Flat</div>
+              <div class="font-mono-code text-sm font-bold mt-0.5">
+                <span class="text-emerald-400">${b.up}</span> / <span class="text-rose-400">${b.down}</span> / <span class="text-zinc-400">${b.flat}</span>
+              </div>
+            </div>
+            <div>
+              <div class="text-[11px] text-zinc-500">Emiten > MA20</div>
+              <div class="font-mono-code text-sm font-bold text-white mt-0.5">${b.above_ma20_pct}%</div>
+            </div>
+            <div>
+              <div class="text-[11px] text-zinc-500">Emiten > MA50</div>
+              <div class="font-mono-code text-sm font-bold text-white mt-0.5">${b.above_ma50_pct}%</div>
+            </div>
+            <div>
+              <div class="text-[11px] text-zinc-500">Active Bear CRT</div>
+              <div class="font-mono-code text-sm font-bold text-amber-400 mt-0.5">${b.bear_crt_count} Emiten</div>
+            </div>
+          `;
+        }
+
+        // 3. Render Sectors
+        const sectors = (macroData && macroData.rrg) || [];
+        const sectorEl = document.getElementById("sector-grid");
+        if (sectors.length > 0) {
+          const sortedSec = [...sectors].sort((a, b) => b.change_pct - a.change_pct);
+          sectorEl.innerHTML = sortedSec.map(s => {
+            const qColor = s.quadrant === "LEADING" ? "text-emerald-400 border-emerald-500/30 bg-emerald-500/10"
+              : s.quadrant === "IMPROVING" ? "text-sky-400 border-sky-500/30 bg-sky-500/10"
+              : s.quadrant === "WEAKENING" ? "text-amber-400 border-amber-500/30 bg-amber-500/10"
+              : "text-rose-400 border-rose-500/30 bg-rose-500/10";
+
+            return `
+              <div class="border border-zinc-900 bg-zinc-950 p-4 flex flex-col justify-between">
+                <div class="flex items-center justify-between gap-2 mb-2">
+                  <span class="font-mono-code text-xs font-bold text-white">${s.sector}</span>
+                  <span class="px-1.5 py-0.5 text-[9px] font-mono-code border ${qColor}">${s.quadrant}</span>
+                </div>
+                <div class="flex items-baseline justify-between">
+                  <span class="font-mono-code text-xs text-zinc-400">${fmtNum(s.close)}</span>
+                  ${fmtChg(s.change_pct)}
+                </div>
+              </div>
+            `;
+          }).join("");
+        } else {
+          sectorEl.innerHTML = `<div class="col-span-full text-xs text-zinc-500 border border-zinc-900 p-4">Menunggu data 11 sektor IDX dari market_macro.json...</div>`;
+        }
+
+        // 4. Render Top Movers dari screener_idx.json
+        if (idxData && idxData["1d"] && idxData["1d"].all_data) {
+          const stocks = Object.values(idxData["1d"].all_data);
+
+          const topVal = [...stocks].sort((a, b) => b.tx_miliar - a.tx_miliar).slice(0, 7);
+          const topGain = stocks.filter(s => s.tx_miliar >= 5).sort((a, b) => b.change_pct - a.change_pct).slice(0, 7);
+          const topVol = stocks.filter(s => s.tx_miliar >= 2).sort((a, b) => b.vol_ratio - a.vol_ratio).slice(0, 7);
+
+          document.getElementById("top-value-list").innerHTML = topVal.map(s => `
+            <div class="flex items-center justify-between border-b border-zinc-900/80 pb-2">
+              <div>
+                <span class="font-mono-code font-bold text-white">${s.ticker}</span>
+                <span class="font-mono-code text-zinc-500 ml-2">${s.close}</span>
+              </div>
+              <div class="text-right font-mono-code">
+                <span class="text-amber-400 font-semibold">${s.tx_miliar} M</span>
+                <span class="ml-2">${fmtChg(s.change_pct)}</span>
+              </div>
+            </div>
+          `).join("");
+
+          document.getElementById("top-gainers-list").innerHTML = topGain.map(s => `
+            <div class="flex items-center justify-between border-b border-zinc-900/80 pb-2">
+              <div>
+                <span class="font-mono-code font-bold text-white">${s.ticker}</span>
+                <span class="font-mono-code text-zinc-500 ml-2">${s.close}</span>
+              </div>
+              <div class="text-right font-mono-code">
+                <span class="text-zinc-500 mr-2">${s.tx_miliar}M</span>
+                ${fmtChg(s.change_pct)}
+              </div>
+            </div>
+          `).join("");
+
+          document.getElementById("top-vol-list").innerHTML = topVol.map(s => `
+            <div class="flex items-center justify-between border-b border-zinc-900/80 pb-2">
+              <div>
+                <span class="font-mono-code font-bold text-white">${s.ticker}</span>
+                <span class="font-mono-code text-zinc-500 ml-2">${s.close}</span>
+              </div>
+              <div class="text-right font-mono-code">
+                <span class="text-sky-400 font-bold">${s.vol_ratio}x</span>
+                <span class="ml-2">${fmtChg(s.change_pct)}</span>
+              </div>
+            </div>
+          `).join("");
+        }
+      } catch (err) {
+        document.getElementById("last-updated").textContent = "Gagal memuat JSON";
+        console.error(err);
+      }
+    }
+
+    loadOverview();
+
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./service-worker.js')
-          .then((reg) => console.log('[PWA] Service Worker registered:', reg.scope))
-          .catch((err) => console.warn('[PWA] Service Worker registration failed:', err));
+        navigator.serviceWorker.register('./service-worker.js').catch(() => {});
       });
     }
   </script>
