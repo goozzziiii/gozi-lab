@@ -1,0 +1,67 @@
+{
+  "name": "PURE CHART TRADER | Technical & Market Structure",
+  "short_name": "PureChart",
+  "description": "Kerangka belajar membaca pergerakan harga langsung dari chart, pembacaan rasio objektif, dan manajemen risiko yang terukur.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#050505",
+  "theme_color": "#050505",
+  "orientation": "any",
+  "lang": "id",
+  "dir": "ltr",
+  "categories": [
+    "finance",
+    "education",
+    "productivity"
+  ],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Buka GOZI Terminal",
+      "short_name": "Terminal",
+      "description": "Pusat charting dan analisis kuantitatif modular",
+      "url": "./terminal.html",
+      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Peta Rotasi Sektor (RRG)",
+      "short_name": "Sector RRG",
+      "description": "Relative Rotation Graph 11 Sektor IDX",
+      "url": "./market-rotation.html",
+      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Market Overview & Pulse",
+      "short_name": "Overview",
+      "description": "Ringkasan IHSG & Komoditas Acuan",
+      "url": "./market-overview.html",
+      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }]
+    }
+  ]
+}

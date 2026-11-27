@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Market Overview & Macro Pulse | PURE CHART TRADER</title>
+  <meta name="theme-color" content="#050505" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="PureChart" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="icons/icon.svg" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; background-color: #050505; color: #f4f4f5; }
+    .font-mono-code { font-family: 'JetBrains Mono', monospace; }
+    .grid-bg {
+      background-image: linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-amber-500 selection:text-black">
+
+  <!-- NAVBAR -->
+  <header class="sticky top-0 z-40 border-b border-zinc-900 bg-[#050505]/90 backdrop-blur-md">
+    <div class="max-w-6xl mx-auto px-5 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center space-x-3">
+        <a href="index.html" class="flex items-center space-x-2 text-zinc-400 hover:text-white transition text-xs font-mono-code">
+          <span>← HOME</span>
+        </a>
+        <span class="text-zinc-800">|</span>
+        <span class="font-extrabold tracking-widest text-xs sm:text-sm uppercase text-white">MARKET OVERVIEW</span>
+      </div>
+
+      <div class="flex items-center space-x-2">
+        <a href="market-rotation.html" class="px-3 py-1.5 text-[11px] font-mono-code border border-zinc-800 bg-zinc-900/80 hover:border-zinc-600 text-zinc-200 transition">
+          Peta Rotasi (RRG) →
+        </a>
+        <a href="https://goziterminal.gozii.workers.dev/" target="_blank" class="px-3 py-1.5 text-[11px] font-mono-code font-semibold border border-amber-500/40 bg-amber-500/10 hover:bg-amber-500 hover:text-black text-amber-400 transition">
+          GOZI Terminal
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HEADER -->
+  <section class="grid-bg border-b border-zinc-900">
+    <div class="max-w-6xl mx-auto px-5 py-10">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <p class="font-mono-code text-xs text-amber-500 uppercase tracking-widest mb-1.5">// 02 • MACRO & PULSE</p>
+          <h1 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">Market Overview & Pulse IHSG</h1>
+        </div>
+        <div class="font-mono-code text-[11px] text-zinc-400 border border-zinc-800 bg-zinc-950 px-3 py-1.5">
+          SESI PASAR: LIVE DATA FEED
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN CONTENT -->
+  <main class="max-w-6xl mx-auto px-5 py-10 space-y-8">
+
+    <!-- MACRO STATS CARDS -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="border border-zinc-800 bg-zinc-950 p-5">
+        <div class="flex items-center justify-between text-zinc-500 font-mono-code text-[11px] mb-2">
+          <span>IHSG (COMPOSITE)</span>
+          <span class="text-emerald-400 font-bold">+0.48%</span>
+        </div>
+        <div class="text-2xl font-extrabold text-white font-mono-code">7,342.10</div>
+        <div class="mt-2 text-[11px] text-zinc-400 flex justify-between font-mono-code border-t border-zinc-900 pt-2">
+          <span>Range: 7,310 - 7,358</span>
+          <span>Vol: 18.4B</span>
+        </div>
+      </div>
+
+      <div class="border border-zinc-800 bg-zinc-950 p-5">
+        <div class="flex items-center justify-between text-zinc-500 font-mono-code text-[11px] mb-2">
+          <span>USD / IDR</span>
+          <span class="text-emerald-400 font-bold">-0.18% (Menguat)</span>
+        </div>
+        <div class="text-2xl font-extrabold text-white font-mono-code">Rp 15,820</div>
+        <div class="mt-2 text-[11px] text-zinc-400 flex justify-between font-mono-code border-t border-zinc-900 pt-2">
+          <span>Kurs Acuan BI JISDOR</span>
+          <span>Stabilitas Terjaga</span>
+        </div>
+      </div>
+
+      <div class="border border-zinc-800 bg-zinc-950 p-5">
+        <div class="flex items-center justify-between text-zinc-500 font-mono-code text-[11px] mb-2">
+          <span>NET FOREIGN FLOW</span>
+          <span class="text-emerald-400 font-bold">NET BUY</span>
+        </div>
+        <div class="text-2xl font-extrabold text-white font-mono-code">+Rp 412.5 M</div>
+        <div class="mt-2 text-[11px] text-zinc-400 flex justify-between font-mono-code border-t border-zinc-900 pt-2">
+          <span>Pasar Reguler IDX</span>
+          <span>Akumulasi Big Caps</span>
+        </div>
+      </div>
+
+      <div class="border border-zinc-800 bg-zinc-950 p-5">
+        <div class="flex items-center justify-between text-zinc-500 font-mono-code text-[11px] mb-2">
+          <span>INDONESIA 10Y BOND</span>
+          <span class="text-zinc-400">YIELD</span>
+        </div>
+        <div class="text-2xl font-extrabold text-white font-mono-code">6.78%</div>
+        <div class="mt-2 text-[11px] text-zinc-400 flex justify-between font-mono-code border-t border-zinc-900 pt-2">
+          <span>BI-Rate: 6.00%</span>
+          <span>Spread Rasio Stabil</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- COMMODITY BENCHMARKS -->
+    <div class="border border-zinc-900 bg-zinc-950 p-6">
+      <div class="flex items-center justify-between mb-5">
+        <div>
+          <p class="font-mono-code text-xs text-amber-500 uppercase tracking-widest">// GLOBAL COMMODITIES</p>
+          <h2 class="text-lg font-bold text-white">Komoditas Acuan Penggerak Sektor IDX</h2>
+        </div>
+        <span class="text-xs font-mono-code text-zinc-500">Benchmark Prices</span>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 font-mono-code text-xs">
+        <div class="border border-zinc-900 bg-black/60 p-3.5">
+          <div class="text-zinc-400 text-[11px] mb-1">XAU/USD (Gold)</div>
+          <div class="text-white font-bold text-base">$2,684.50</div>
+          <div class="text-emerald-400 text-[10px] mt-1">+0.42% • Safe Haven</div>
+        </div>
+        <div class="border border-zinc-900 bg-black/60 p-3.5">
+          <div class="text-zinc-400 text-[11px] mb-1">Newcastle Coal</div>
+          <div class="text-white font-bold text-base">$142.20</div>
+          <div class="text-emerald-400 text-[10px] mt-1">+1.15% • Energy Support</div>
+        </div>
+        <div class="border border-zinc-900 bg-black/60 p-3.5">
+          <div class="text-zinc-400 text-[11px] mb-1">LME Nickel</div>
+          <div class="text-white font-bold text-base">$15,920</div>
+          <div class="text-rose-400 text-[10px] mt-1">-0.35% • Consolidation</div>
+        </div>
+        <div class="border border-zinc-900 bg-black/60 p-3.5">
+          <div class="text-zinc-400 text-[11px] mb-1">Brent Crude Oil</div>
+          <div class="text-white font-bold text-base">$73.90</div>
+          <div class="text-emerald-400 text-[10px] mt-1">+0.68% • Global Supply</div>
+        </div>
+        <div class="border border-zinc-900 bg-black/60 p-3.5">
+          <div class="text-zinc-400 text-[11px] mb-1">CPO Malaysia</div>
+          <div class="text-white font-bold text-base">MYR 4,890</div>
+          <div class="text-emerald-400 text-[10px] mt-1">+0.85% • Agri Demand</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTOR PERFORMANCE SUMMARY -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <div class="lg:col-span-8 border border-zinc-900 bg-zinc-950 p-6">
+        <h2 class="font-mono-code text-xs text-amber-500 uppercase tracking-widest mb-4">// SECTOR PERFORMANCE</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs font-mono-code">
+          <div class="flex items-center justify-between p-3 border border-zinc-900 bg-black/40">
+            <span class="text-white font-bold">IDXENERGY (Energi)</span>
+            <span class="text-emerald-400 font-bold">+1.84% ↑</span>
+          </div>
+          <div class="flex items-center justify-between p-3 border border-zinc-900 bg-black/40">
+            <span class="text-white font-bold">IDXBASIC (Bahan Baku)</span>
+            <span class="text-emerald-400 font-bold">+1.22% ↑</span>
+          </div>
+          <div class="flex items-center justify-between p-3 border border-zinc-900 bg-black/40">
+            <span class="text-white font-bold">IDXTECHNO (Teknologi)</span>
+            <span class="text-emerald-400 font-bold">+0.95% ↑</span>
+          </div>
+          <div class="flex items-center justify-between p-3 border border-zinc-900 bg-black/40">
+            <span class="text-white font-bold">IDXHEALTH (Kesehatan)</span>
+            <span class="text-emerald-400 font-bold">+0.68% ↑</span>
+          </div>
+          <div class="flex items-center justify-between p-3 border border-zinc-900 bg-black/40">
+            <span class="text-white font-bold">IDXFINANCE (Keuangan)</span>
+            <span class="text-emerald-400 font-bold">+0.42% ↑</span>
+          </div>
+          <div class="flex items-center justify-between p-3 border border-zinc-900 bg-black/40">
+            <span class="text-white font-bold">IDXINDUST (Perindustrian)</span>
+            <span class="text-emerald-400 font-bold">+0.35% ↑</span>
+          </div>
+          <div class="flex items-center justify-between p-3 border border-zinc-900 bg-black/40">
+            <span class="text-white font-bold">IDXINFRA (Infrastruktur)</span>
+            <span class="text-rose-400 font-bold">-0.14% ↓</span>
+          </div>
+          <div class="flex items-center justify-between p-3 border border-zinc-900 bg-black/40">
+            <span class="text-white font-bold">IDXNONCYC (Konsumsi Non-Siklikal)</span>
+            <span class="text-rose-400 font-bold">-0.28% ↓</span>
+          </div>
+          <div class="flex items-center justify-between p-3 border border-zinc-900 bg-black/40">
+            <span class="text-white font-bold">IDXTRANS (Transportasi)</span>
+            <span class="text-emerald-400 font-bold">+0.18% ↑</span>
+          </div>
+          <div class="flex items-center justify-between p-3 border border-zinc-900 bg-black/40">
+            <span class="text-white font-bold">IDXCYCLIC (Konsumsi Siklikal)</span>
+            <span class="text-rose-400 font-bold">-0.45% ↓</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-4 border border-zinc-900 bg-zinc-950 p-6 flex flex-col justify-between">
+        <div>
+          <h2 class="font-mono-code text-xs text-amber-500 uppercase tracking-widest mb-3">// CATATAN STRUKTUR PASAR</h2>
+          <div class="space-y-3 text-xs text-zinc-300 leading-relaxed">
+            <p><strong class="text-white">IHSG Bertahan di Key Level:</strong> IHSG menguji area konsolidasi 7,300-7,350 dengan arus masuk asing terfokus pada sektor perbankan dan komoditas energi.</p>
+            <p><strong class="text-white">Rotasi Sektor:</strong> Sektor Energi dan Bahan Baku memimpin dorongan momentum seiring penguatan harga komoditas global.</p>
+          </div>
+        </div>
+
+        <div class="pt-4 border-t border-zinc-900 mt-4">
+          <a href="market-rotation.html" class="block w-full py-3 text-center bg-amber-500 hover:bg-amber-400 text-black font-bold text-xs uppercase tracking-wider font-mono-code transition">
+            Lihat Peta Rotasi (RRG) →
+          </a>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-zinc-900 py-10 mt-12">
+    <div class="max-w-6xl mx-auto px-5 flex flex-col gap-4 text-xs text-zinc-500">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div>
+          <span class="font-bold text-zinc-300">PURE CHART TRADER</span> — Macro Pulse & Overview Suite
+        </div>
+        <div class="flex items-center space-x-4 font-mono-code text-[11px]">
+          <a href="index.html" class="text-zinc-400 hover:text-white transition">← Home</a>
+          <a href="market-rotation.html" class="text-zinc-400 hover:text-white transition">Peta Rotasi</a>
+          <a href="https://goziterminal.gozii.workers.dev/" target="_blank" class="text-amber-500 hover:underline">GOZI Terminal →</a>
+        </div>
+      </div>
+      <p class="text-[11px] text-zinc-500 leading-relaxed border-t border-zinc-900/80 pt-4">
+        Disclaimer: Pure Chart Trader murni wadah edukasi membaca chart dan analisis teknikal, bukan penyedia sinyal, rekomendasi transaksi, maupun ajakan jual/beli aset. Seluruh risiko keputusan pasar berada di tangan masing-masing peserta.
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./service-worker.js')
+          .then((reg) => console.log('[PWA] Service Worker registered:', reg.scope))
+          .catch((err) => console.warn('[PWA] Service Worker registration failed:', err));
+      });
+    }
+  </script>
+</body>
+</html>

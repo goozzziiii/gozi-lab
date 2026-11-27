@@ -1,0 +1,1957 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GOZI TERMINAL | IDX Institutional Workspace</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://unpkg.com/lightweight-charts@4.1.1/dist/lightweight-charts.standalone.production.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-main: #000000;
+    --bg-panel: #090b0f;
+    --bg-sub: #10141c;
+    --bg-hover: #19202c;
+    --border-main: #1f2633;
+    --text-main: #f0f4f8;
+    --text-muted: #8892a0;
+    --accent: #fb8b1e;
+    --blue: #0068ff;
+    --bull: #4af6c3;
+    --bear: #ff433d;
+    --accent-soft: rgba(251, 139, 30, 0.14);
+  }
+  html.light {
+    --bg-main: #f5f7fa;
+    --bg-panel: #ffffff;
+    --bg-sub: #ebeef3;
+    --bg-hover: #dfe5ee;
+    --border-main: #cbd5e1;
+    --text-main: #0f172a;
+    --text-muted: #475569;
+    --accent: #e07000;
+    --blue: #0055d4;
+    --bull: #059669;
+    --bear: #dc2626;
+    --accent-soft: rgba(224, 112, 0, 0.12);
+  }
+  body {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    overflow: hidden;
+    user-select: none;
+  }
+  .t-bg-main { background-color: var(--bg-main); }
+  .t-bg-panel { background-color: var(--bg-panel); }
+  .t-bg-sub { background-color: var(--bg-sub); }
+  .t-border { border-color: var(--border-main); }
+  .t-text-main { color: var(--text-main); }
+  .t-text-muted { color: var(--text-muted); }
+  .t-accent-bg { background-color: var(--accent); color: #000000; }
+  .t-accent-text { color: var(--accent); }
+  .t-blue-bg { background-color: var(--blue); color: #ffffff; }
+  .t-blue-text { color: var(--blue); }
+  .t-row:hover { background-color: var(--bg-hover); }
+  .t-row-active { background-color: var(--accent-soft); border-left: 2px solid var(--accent); }
+  .tabular-nums { font-variant-numeric: tabular-nums; }
+
+  ::-webkit-scrollbar { width: 5px; height: 5px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--border-main); border-radius: 2px; }
+  input, select {
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    border: 1px solid var(--border-main);
+  }
+  input:focus, select:focus { outline: none; border-color: var(--accent); }
+  input[type=number]::-webkit-inner-spin-button, input[type=number]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+
+  .tool-btn {
+    width: 30px; height: 30px; display: flex; align-items: center; justify-content: center;
+    border-radius: 3px; color: var(--text-muted); transition: all 0.12s;
+  }
+  .tool-btn:hover { background-color: var(--bg-hover); color: var(--text-main); }
+  .tool-btn.active { background-color: var(--accent); color: #000000; }
+  .tool-btn.blue-active { background-color: var(--blue); color: #ffffff; }
+</style>
+</head>
+<body class="h-screen flex flex-col">
+
+<!-- TOP BLOOMBERG HEADER -->
+<header class="h-10 t-bg-panel border-b t-border px-2.5 flex items-center justify-between shrink-0 gap-2 overflow-x-auto">
+  <div class="flex items-center space-x-2 shrink-0">
+    <div class="flex items-center space-x-1.5 pr-1">
+      <span class="px-1.5 py-0.5 text-[10px] font-bold tracking-wider t-accent-bg rounded-xs">IDX</span>
+      <span class="font-bold text-xs tracking-widest t-text-main uppercase">GOZI TERMINAL</span>
+    </div>
+    <span class="t-text-muted opacity-30">|</span>
+
+    <!-- Ticker Search -->
+    <div class="relative flex items-center">
+      <svg class="w-3.5 h-3.5 t-text-muted absolute left-2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+      <input type="text" id="top-ticker-input" value="BBCA" maxlength="6" class="w-24 font-bold text-xs uppercase pl-7 pr-2 py-0.5 rounded-xs tracking-wider" title="Ketik kode saham lalu Enter">
+    </div>
+
+    <!-- Timeframe -->
+    <div class="flex items-center t-bg-main p-0.5 rounded-xs border t-border">
+      <button onclick="selectTimeframe('1d')" id="btn-tf-1d" class="tf-btn px-2 py-0.5 text-[11px] font-bold rounded-xs t-accent-bg">1D</button>
+      <button onclick="selectTimeframe('1w')" id="btn-tf-1w" class="tf-btn px-2 py-0.5 text-[11px] font-semibold rounded-xs t-text-muted">1W</button>
+      <button onclick="selectTimeframe('1m')" id="btn-tf-1m" class="tf-btn px-2 py-0.5 text-[11px] font-semibold rounded-xs t-text-muted">1M</button>
+    </div>
+
+    <!-- Split Multi-Timeframe Toggle -->
+    <button onclick="toggleSplitView()" id="btn-split-view" class="px-2 py-0.5 text-[10px] font-bold rounded-xs border t-border t-bg-sub t-text-main t-row flex items-center space-x-1" title="Bandingkan HTF (1W) & LTF (1D) berdampingan">
+      <svg class="w-3 h-3 t-blue-text" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="1"/><path d="M12 4v16"/></svg>
+      <span id="lbl-split-view">Split 1W/1D</span>
+    </button>
+
+    <div class="hidden lg:flex items-center space-x-1">
+      <button onclick="zoomChart(85)" class="px-1.5 py-0.5 text-[10px] font-medium t-text-muted rounded-xs t-row">Focus</button>
+      <button onclick="fitAllChart()" class="px-1.5 py-0.5 text-[10px] font-medium t-text-muted rounded-xs t-row">Fit</button>
+    </div>
+  </div>
+
+  <!-- Right Controls: Lot Size Input, Screenshot, Style, Theme, Screener -->
+  <div class="flex items-center space-x-1.5 shrink-0">
+    <!-- Lot Size Input for Long R:R Calculator -->
+    <div class="flex items-center space-x-1.5 px-2 py-0.5 rounded-xs t-bg-sub border t-border text-[10px]" title="Jumlah Lot untuk Kalkulator Long R:R (1 Lot = 100 Lembar)">
+      <span class="t-text-muted font-semibold">Size (Lot):</span>
+      <input type="number" id="inp-trade-lot" value="100" min="1" step="1" onchange="saveLotPrefs()" oninput="saveLotPrefs()" class="w-16 px-1.5 py-0 text-right font-bold t-accent-text tabular-nums rounded-xs">
+    </div>
+
+    <!-- Instant Screenshot to Clipboard -->
+    <button onclick="captureChartScreenshot()" class="px-2 py-1 text-[11px] font-medium rounded-xs border t-border t-bg-sub t-text-main t-row flex items-center space-x-1" title="Salin Gambar Chart ke Clipboard (Siap Ctrl+V)">
+      <svg class="w-3.5 h-3.5 t-blue-text" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
+      <span class="hidden md:inline">Snap</span>
+    </button>
+
+    <button onclick="toggleAppearanceModal()" class="px-2 py-1 text-[11px] font-medium rounded-xs border t-border t-bg-sub t-text-main t-row flex items-center space-x-1">
+      <svg class="w-3.5 h-3.5 t-accent-text" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="13.5" cy="6.5" r=".5"/><circle cx="17.5" cy="10.5" r=".5"/><circle cx="8.5" cy="7.5" r=".5"/><circle cx="6.5" cy="12.5" r=".5"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
+      <span class="hidden sm:inline">Style</span>
+    </button>
+
+    <button onclick="toggleTheme()" class="px-2 py-1 text-[11px] font-medium rounded-xs border t-border t-bg-sub t-text-main t-row flex items-center space-x-1">
+      <svg class="w-3.5 h-3.5 t-accent-text" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2m-7.07-17.07 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2m-17.07 7.07 1.41-1.41m11.32-11.32 1.41-1.41"/></svg>
+      <span id="theme-lbl">Light</span>
+    </button>
+
+    <button onclick="toggleScreenerDrawer()" class="px-2.5 py-1 text-[11px] font-bold rounded-xs t-accent-bg flex items-center space-x-1.5">
+      <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 6h18M7 12h10m-7 6h4"/></svg>
+      <span>Screener</span>
+      <span id="top-scr-count" class="px-1.5 py-0.2 rounded-xs bg-black/20 text-[10px] tabular-nums">0</span>
+    </button>
+  </div>
+</header>
+
+<!-- MARKET BREADTH & RADAR STRIP -->
+<div class="h-6 t-bg-sub border-b t-border px-3 flex items-center justify-between text-[10px] shrink-0 overflow-x-auto gap-4">
+  <div class="flex items-center space-x-3 shrink-0 tabular-nums">
+    <span class="font-bold t-text-muted uppercase">IDX Breadth (1D):</span>
+    <span><b id="brd-up" style="color:var(--bull)">0</b> Naik</span>
+    <span><b id="brd-down" style="color:var(--bear)">0</b> Turun</span>
+    <span><b id="brd-flat" class="t-text-muted">0</b> Stagnan</span>
+    <span class="t-text-muted opacity-30">|</span>
+    <span>&gt;MA20: <b id="brd-ma20" class="t-text-main">0%</b></span>
+    <span>&gt;MA50: <b id="brd-ma50" class="t-text-main">0%</b></span>
+  </div>
+  <div class="flex items-center space-x-2 shrink-0">
+    <button onclick="quickOpenFilter('BEAR_CRT')" class="px-1.5 py-0.2 rounded-xs font-bold text-[9.5px] flex items-center space-x-1 hover:opacity-80" style="background:rgba(255,67,61,0.18); color:var(--bear)" title="Klik untuk melihat daftar saham Bearish CRT yang sebaiknya dihindari">
+      <span>⚠️ Bearish CRT (Hindari):</span>
+      <b id="brd-bear-crt" class="tabular-nums">0</b>
+    </button>
+  </div>
+</div>
+
+<!-- TOAST NOTIFICATION -->
+<div id="toast-banner" class="hidden fixed bottom-4 right-4 z-50 px-3 py-2 rounded-xs text-xs font-bold shadow-2xl border t-border t-bg-panel t-accent-text"></div>
+
+<!-- MAIN WORKSPACE -->
+<div class="flex-1 flex relative overflow-hidden">
+
+  <!-- LEFT DRAWING TOOLBAR -->
+  <aside class="w-10 t-bg-panel border-r t-border flex flex-col items-center py-1.5 space-y-1 shrink-0 z-20 overflow-y-auto">
+    <button onclick="setDrawTool('cursor')" id="tool-cursor" class="tool-btn active" title="Select / Crosshair (Esc)"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><path d="M12 2v20M2 12h20"/></svg></button>
+    <button onclick="setDrawTool('measure')" id="tool-measure" class="tool-btn" title="Penggaris Ukur % & Bars (Atau tahan Shift + Klik)"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z"/><path d="m14.5 12.5 2-2M11.5 9.5l2-2M8.5 6.5l2-2M17.5 15.5l2-2"/></svg></button>
+    <button onclick="setDrawTool('trendline')" id="tool-trendline" class="tool-btn" title="Trendline"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><circle cx="5" cy="19" r="2"/><circle cx="19" cy="5" r="2"/><path d="M6.5 17.5 17.5 6.5"/></svg></button>
+    <button onclick="setDrawTool('extline')" id="tool-extline" class="tool-btn" title="Extended Ray"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><path d="M3 21 21 3"/><circle cx="8" cy="16" r="1.5"/><circle cx="14" cy="10" r="1.5"/></svg></button>
+    <button onclick="setDrawTool('hline')" id="tool-hline" class="tool-btn" title="Horizontal Line (Auto Fraksi BEI)"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><path d="M3 12h18"/><circle cx="12" cy="12" r="2"/></svg></button>
+    <button onclick="setDrawTool('vline')" id="tool-vline" class="tool-btn" title="Vertical Line"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><path d="M12 3v18"/><circle cx="12" cy="12" r="2"/></svg></button>
+    <button onclick="setDrawTool('rect')" id="tool-rect" class="tool-btn" title="Supply / Demand Zone"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><rect x="4" y="6" width="16" height="12" rx="1"/></svg></button>
+    <button onclick="setDrawTool('fib')" id="tool-fib" class="tool-btn" title="Fibonacci Retracement"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><path d="M4 5h16M4 10h16M4 15h16M4 19h16"/></svg></button>
+    <button onclick="setDrawTool('rr')" id="tool-rr" class="tool-btn" title="Long Position R:R & Lot Calculator (TP, Entry, SL bebas geser)"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><path d="M4 5h16v7H4z"/><path d="M4 12h16v7H4z" stroke-dasharray="2 2"/></svg></button>
+    <button onclick="setDrawTool('text')" id="tool-text" class="tool-btn" title="Text Note"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><path d="M4 7V4h16v3M9 20h6M12 4v16"/></svg></button>
+    <div class="w-5 border-t t-border my-0.5"></div>
+    <!-- Magnet OHLC Toggle -->
+    <button onclick="toggleMagnetMode()" id="tool-magnet" class="tool-btn" title="Magnet Mode (Snap ke OHLC Candle)"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><path d="m6 15-4-4 6.75-6.77a7.79 7.79 0 0 1 11 11L13 22l-4-4 6.39-6.36a2.14 2.14 0 0 0-3-3L6 15"/><path d="m5 8 4 4"/><path d="m12 15 4 4"/></svg></button>
+    <label class="tool-btn cursor-pointer" title="Default Stroke Color"><span id="draw-color-dot" class="w-3.5 h-3.5 rounded-full border border-white/40" style="background-color:#fb8b1e"></span><input type="color" id="draw-color-input" value="#fb8b1e" class="hidden" onchange="updateDefaultDrawColor(this.value)"></label>
+    <button onclick="toggleHideDrawings()" id="tool-hide-draw" class="tool-btn" title="Hide/Show All Drawings"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></button>
+    <button onclick="deleteSelectedDrawing()" id="tool-del-selected" class="tool-btn hidden text-red-500" title="Delete Selected (Del)"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    <button onclick="clearAllDrawings()" class="tool-btn hover:text-red-500" title="Clear All Drawings"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><path d="M3 6h18M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg></button>
+  </aside>
+
+  <!-- CENTER WORKSPACE (PRIMARY + OPTIONAL SPLIT CHART) -->
+  <div id="chart-section" class="flex-1 flex flex-col relative overflow-hidden">
+    <!-- Legend & Indicator Bar -->
+    <div class="px-3 py-1 border-b t-border t-bg-main flex flex-wrap items-center justify-between gap-2 text-xs shrink-0">
+      <div class="flex items-center space-x-2">
+        <span id="chart-ticker-lbl" class="font-bold text-sm t-accent-text tracking-wider">BBCA</span>
+        <span id="chart-tf-lbl" class="px-1.5 py-0.5 rounded-xs t-bg-sub text-[10px] font-bold t-text-muted">1D</span>
+        <span id="chart-price-lbl" class="font-bold t-text-main tabular-nums">-</span>
+        <span id="chart-chg-lbl" class="font-semibold tabular-nums">-</span>
+        <span id="chart-tick-lbl" class="px-1.5 py-0.5 rounded-xs t-bg-sub text-[9px] t-text-muted tabular-nums" title="Fraksi Harga Reguler BEI">Tick: -</span>
+        <span id="chart-beta-lbl" class="px-1.5 py-0.5 rounded-xs t-bg-sub text-[9px] t-text-muted tabular-nums" title="Beta 1Y terhadap IHSG">β: -</span>
+        <span id="chart-crt-status" class="hidden px-2 py-0.5 rounded-xs text-[10px] font-bold tracking-wide">-</span>
+        <span id="chart-smc-status" class="hidden px-1.5 py-0.5 rounded-xs text-[9.5px] font-bold t-bg-sub t-blue-text border t-border">-</span>
+        <div class="hidden xl:flex items-center space-x-2 text-[11px] t-text-muted pl-2 border-l t-border tabular-nums">
+          <span>O <b id="leg-o" class="font-normal t-text-main">-</b></span>
+          <span>H <b id="leg-h" class="font-normal t-text-main">-</b></span>
+          <span>L <b id="leg-l" class="font-normal t-text-main">-</b></span>
+          <span>C <b id="leg-c" class="font-normal t-text-main">-</b></span>
+        </div>
+      </div>
+
+      <div class="flex items-center flex-wrap gap-1.5 text-[11px]">
+        <div ondblclick="openIndModal('ma1')" class="flex items-center space-x-1 px-2 py-0.5 rounded-xs t-bg-panel border t-border cursor-pointer" title="Double-click to configure">
+          <span id="dot-ma1" class="w-2 h-2 rounded-full" style="background-color:#fb8b1e"></span>
+          <span id="lbl-ma1" class="font-medium t-text-main">SMA 20</span>
+          <b id="val-ma1" class="font-normal t-text-muted tabular-nums">-</b>
+          <button onclick="event.stopPropagation(); toggleInd('ma1')" class="ml-1 t-text-muted"><svg id="eye-ma1" class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></button>
+        </div>
+        <div ondblclick="openIndModal('ma2')" class="flex items-center space-x-1 px-2 py-0.5 rounded-xs t-bg-panel border t-border cursor-pointer" title="Double-click to configure">
+          <span id="dot-ma2" class="w-2 h-2 rounded-full" style="background-color:#0068ff"></span>
+          <span id="lbl-ma2" class="font-medium t-text-main">SMA 50</span>
+          <b id="val-ma2" class="font-normal t-text-muted tabular-nums">-</b>
+          <button onclick="event.stopPropagation(); toggleInd('ma2')" class="ml-1 t-text-muted"><svg id="eye-ma2" class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></button>
+        </div>
+        <div class="flex items-center space-x-1 px-2 py-0.5 rounded-xs t-bg-panel border t-border">
+          <span class="w-2 h-2 rounded-full" style="background-color:#4af6c3"></span>
+          <span class="font-medium t-text-main">CRT</span>
+          <button onclick="toggleInd('crt')" class="ml-1 t-text-muted"><svg id="eye-crt" class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></button>
+        </div>
+        <div ondblclick="openIndModal('rsi')" class="flex items-center space-x-1 px-2 py-0.5 rounded-xs t-bg-panel border t-border cursor-pointer" title="Double-click to configure">
+          <span id="lbl-rsi" class="font-medium t-text-muted">RSI 14</span>
+          <button onclick="event.stopPropagation(); toggleSubPane('rsi')" class="ml-1 t-text-muted"><svg id="eye-rsi" class="w-3 h-3 opacity-40" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></button>
+        </div>
+        <div ondblclick="openIndModal('stoch')" class="flex items-center space-x-1 px-2 py-0.5 rounded-xs t-bg-panel border t-border cursor-pointer" title="Double-click to configure">
+          <span id="lbl-stoch" class="font-medium t-text-muted">StochRSI 10,10,5,5</span>
+          <button onclick="event.stopPropagation(); toggleSubPane('stoch')" class="ml-1 t-text-muted"><svg id="eye-stoch" class="w-3 h-3 opacity-40" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Draw / Measure Status Hint -->
+    <div id="draw-hint-bar" class="hidden t-bg-sub border-b t-border px-3 py-1 text-[11px] t-accent-text flex items-center justify-between shrink-0">
+      <span id="draw-hint-text">Klik titik pertama pada area chart...</span>
+      <button onclick="setDrawTool('cursor')" class="text-[10px] underline">Selesai / Batal (Esc)</button>
+    </div>
+
+    <!-- TRADINGVIEW FLOATING OBJECT TOOLBAR -->
+    <div id="floating-draw-toolbar" class="hidden absolute top-14 left-1/2 -translate-x-1/2 z-30 t-bg-panel border t-border rounded-xs shadow-2xl px-2.5 py-1.5 flex items-center space-x-2 text-[11px]">
+      <span id="flt-obj-type" class="font-bold t-accent-text uppercase text-[10px] pr-1 border-r t-border">OBJECT</span>
+      <label class="flex items-center cursor-pointer" title="Warna Objek">
+        <input type="color" id="sel-obj-color" onchange="updateSelectedObjProp('color', this.value)" class="w-5 h-5 border-0 p-0 bg-transparent cursor-pointer">
+      </label>
+      <select id="sel-obj-width" onchange="updateSelectedObjProp('width', parseFloat(this.value))" class="px-1.5 py-0.5 rounded-xs text-[10px]" title="Ketebalan">
+        <option value="1">1px</option>
+        <option value="1.5">1.5px</option>
+        <option value="2">2px</option>
+        <option value="3">3px</option>
+      </select>
+      <select id="sel-obj-dash" onchange="updateSelectedObjProp('dash', this.value)" class="px-1.5 py-0.5 rounded-xs text-[10px]" title="Tipe Garis">
+        <option value="">Solid</option>
+        <option value="6 4">Dashed</option>
+        <option value="2 3">Dotted</option>
+      </select>
+      <button id="sel-obj-edit-text" onclick="editSelectedObjText()" class="hidden px-2 py-0.5 rounded-xs t-bg-sub border t-border hover:opacity-80">Edit Teks</button>
+      <button onclick="deleteSelectedDrawing()" class="px-2 py-0.5 rounded-xs bg-red-600/20 text-red-500 font-bold hover:bg-red-600/30" title="Hapus (Del)">Hapus</button>
+      <button onclick="deselectDrawing()" class="t-text-muted hover:opacity-100 px-1">✕</button>
+    </div>
+
+    <!-- DUAL / SINGLE CHART CONTAINER -->
+    <div class="flex-1 flex w-full relative overflow-hidden">
+      <!-- LEFT SPLIT PANE (HTF 1W - HIDDEN BY DEFAULT) -->
+      <div id="split-left-wrap" class="hidden w-1/2 h-full border-r t-border relative overflow-hidden">
+        <div class="absolute top-2 left-2.5 z-10 px-2 py-0.5 rounded-xs t-bg-panel/90 border t-border text-[10px] font-bold flex items-center space-x-1.5">
+          <span class="t-blue-text">HTF STRUCTURE</span>
+          <span id="split-left-lbl" class="t-text-main">1W</span>
+        </div>
+        <div id="split-left-container" class="w-full h-full"></div>
+      </div>
+
+      <!-- PRIMARY CHART + INTERACTIVE SVG CANVAS (SUPPORTS RIGHT EMPTY FUTURE SPACE) -->
+      <div id="chart-wrapper" class="flex-1 h-full relative overflow-hidden">
+        <div id="htf-chart-container" class="w-full h-full"></div>
+        <svg id="drawing-svg" class="absolute inset-0 w-full h-full z-10"></svg>
+      </div>
+    </div>
+
+    <!-- RSI Pane -->
+    <div id="pane-rsi-wrap" class="hidden h-24 border-t t-border relative t-bg-main shrink-0">
+      <div ondblclick="openIndModal('rsi')" class="absolute top-1 left-3 z-10 text-[10px] font-bold t-text-muted cursor-pointer">RSI (<span id="pane-rsi-len">14</span>): <span id="pane-rsi-val" class="t-text-main tabular-nums">-</span></div>
+      <div id="rsi-chart-container" class="w-full h-full"></div>
+    </div>
+
+    <!-- StochRSI Pane -->
+    <div id="pane-stoch-wrap" class="hidden h-24 border-t t-border relative t-bg-main shrink-0">
+      <div ondblclick="openIndModal('stoch')" class="absolute top-1 left-3 z-10 text-[10px] font-bold t-text-muted cursor-pointer">StochRSI (<span id="pane-stoch-params">10,10,5,5</span>): <span id="pane-stoch-val" class="t-text-main tabular-nums">-</span></div>
+      <div id="stoch-chart-container" class="w-full h-full"></div>
+    </div>
+  </div>
+
+  <!-- RIGHT SCREENER DRAWER (2 TABS + PIN + FULL SCREEN) -->
+  <aside id="screener-drawer" class="hidden w-full sm:w-[510px] t-bg-panel border-l t-border flex flex-col h-full z-30 shadow-2xl">
+    <!-- Drawer Header -->
+    <div class="px-3.5 py-2 border-b t-border flex items-center justify-between shrink-0">
+      <div>
+        <div class="flex items-center space-x-2">
+          <h2 class="text-xs font-bold t-accent-text uppercase tracking-wider">Screener</h2>
+          <span class="text-[9px] t-text-muted hidden sm:inline">[↑/↓ Nav]</span>
+        </div>
+        <p id="last-updated" class="text-[10px] t-text-muted tabular-nums">Update: -</p>
+      </div>
+      <div class="flex items-center space-x-1.5">
+        <button onclick="setScreenerTF('1d')" id="scr-tf-1d" class="px-2 py-0.5 text-[11px] font-bold rounded-xs t-accent-bg">1D</button>
+        <button onclick="setScreenerTF('1w')" id="scr-tf-1w" class="px-2 py-0.5 text-[11px] font-semibold rounded-xs t-bg-sub t-text-muted">1W</button>
+        <button onclick="setScreenerTF('1m')" id="scr-tf-1m" class="px-2 py-0.5 text-[11px] font-semibold rounded-xs t-bg-sub t-text-muted">1M</button>
+        <span class="t-text-muted opacity-30">|</span>
+        <button onclick="toggleScreenerFullscreen()" class="px-2 py-0.5 text-[10px] font-semibold rounded-xs border t-border t-bg-sub t-text-main t-row flex items-center space-x-1" title="Full Screen Tabel">
+          <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+          <span id="lbl-scr-full">Full Screen</span>
+        </button>
+        <button onclick="toggleScreenerDrawer()" class="p-1 t-text-muted hover:opacity-100"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+      </div>
+    </div>
+
+    <!-- 2 TABS: SEMUA SAHAM & SCREENER -->
+    <div class="flex border-b t-border text-[11px] font-bold t-bg-sub shrink-0">
+      <button onclick="switchScreenerTab('all')" id="tab-all" class="flex-1 py-2 text-center border-b-2" style="border-color:var(--accent); color:var(--accent)">
+        Semua Saham (<span id="count-all" class="tabular-nums">0</span>)
+      </button>
+      <button onclick="switchScreenerTab('screener')" id="tab-screener" class="flex-1 py-2 text-center t-text-muted border-b-2 border-transparent">
+        Screener (<span id="count-filtered" class="tabular-nums">0</span>)
+      </button>
+    </div>
+
+    <!-- Quick Search for "Semua Saham" -->
+    <div id="panel-all-search" class="p-2 border-b t-border t-bg-panel flex items-center justify-between gap-2 text-[11px] shrink-0">
+      <input type="text" id="all-quick-search" oninput="renderStockList()" placeholder="Cari kode saham..." class="flex-1 px-2.5 py-1 rounded-xs text-xs uppercase">
+      <select id="all-sort" onchange="renderStockList()" class="px-2 py-1 rounded-xs text-[11px]">
+        <option value="TICKER_ASC">Kode A-Z</option>
+        <option value="TX_DESC">Tx Value Desc</option>
+        <option value="VOL_DESC">Vol Spike Desc</option>
+        <option value="CHG_DESC">% Change Desc</option>
+        <option value="BETA_ASC">Beta Terendah</option>
+        <option value="PRICE_ASC">Harga Termurah</option>
+        <option value="PRICE_DESC">Harga Termahal</option>
+      </select>
+    </div>
+
+    <!-- Editable Filter Panel for "Screener" -->
+    <div id="panel-screener-filters" class="hidden p-2.5 border-b t-border t-bg-panel space-y-2 text-[11px] shrink-0">
+      <div class="grid grid-cols-12 gap-1.5">
+        <div class="col-span-3"><label class="block text-[9px] t-text-muted uppercase mb-0.5">Ticker</label><input type="text" id="flt-ticker" oninput="renderStockList()" placeholder="ALL" class="w-full px-2 py-1 rounded-xs uppercase"></div>
+        <div class="col-span-3"><label class="block text-[9px] t-text-muted uppercase mb-0.5">Min Price</label><input type="number" id="flt-min-price" oninput="renderStockList()" placeholder="50" class="w-full px-2 py-1 rounded-xs tabular-nums"></div>
+        <div class="col-span-3"><label class="block text-[9px] t-text-muted uppercase mb-0.5">Max Price</label><input type="number" id="flt-max-price" oninput="renderStockList()" placeholder="Any" class="w-full px-2 py-1 rounded-xs tabular-nums"></div>
+        <div class="col-span-3"><label class="block text-[9px] t-text-muted uppercase mb-0.5">Min Tx (M)</label><input type="number" id="flt-min-tx" oninput="renderStockList()" placeholder="0" class="w-full px-2 py-1 rounded-xs tabular-nums"></div>
+      </div>
+
+      <div class="grid grid-cols-4 gap-1.5">
+        <div>
+          <label class="block text-[9px] t-text-muted uppercase mb-0.5">CRT Setup</label>
+          <select id="flt-crt" onchange="renderStockList()" class="w-full px-1.5 py-1 rounded-xs">
+            <option value="ALL">All</option>
+            <option value="BULL_ALL">Bullish (All)</option>
+            <option value="CONFIRMED">Bull Confirmed</option>
+            <option value="POTENTIAL">Bull Potential</option>
+            <option value="BEAR_CRT">⚠️ Bearish (Avoid)</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-[9px] t-text-muted uppercase mb-0.5">Moving Avg</label>
+          <select id="flt-ma" onchange="renderStockList()" class="w-full px-1.5 py-1 rounded-xs">
+            <option value="ALL">All</option>
+            <option value="ABOVE_20">&gt; MA20</option>
+            <option value="ABOVE_50">&gt; MA50</option>
+            <option value="ABOVE_BOTH">&gt; MA20 &amp; 50</option>
+            <option value="NEAR_MA20">Near MA20</option>
+            <option value="BELOW_20">&lt; MA20</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-[9px] t-text-muted uppercase mb-0.5">StochRSI</label>
+          <select id="flt-stoch" onchange="renderStockList()" class="w-full px-1.5 py-1 rounded-xs">
+            <option value="ALL">All</option>
+            <option value="OS_CROSS">OS Cross</option>
+            <option value="OS_ZONE">K &le; 20</option>
+            <option value="OB_ZONE">K &ge; 80</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-[9px] t-text-muted uppercase mb-0.5">RSI (14)</label>
+          <select id="flt-rsi" onchange="renderStockList()" class="w-full px-1.5 py-1 rounded-xs">
+            <option value="ALL">All</option>
+            <option value="OS">&le; 30 (OS)</option>
+            <option value="MID">40 - 60</option>
+            <option value="OB">&ge; 70 (OB)</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Row 3: Volume Spike, Beta vs IHSG, SMC/ICT Detector -->
+      <div class="grid grid-cols-3 gap-1.5">
+        <div>
+          <label class="block text-[9px] t-text-muted uppercase mb-0.5">Vol Spike</label>
+          <select id="flt-vol" onchange="renderStockList()" class="w-full px-1.5 py-1 rounded-xs">
+            <option value="ALL">All</option>
+            <option value="2X">&ge; 2.0x MA20</option>
+            <option value="3X">&ge; 3.0x MA20</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-[9px] t-text-muted uppercase mb-0.5">Beta IHSG</label>
+          <select id="flt-beta" onchange="renderStockList()" class="w-full px-1.5 py-1 rounded-xs">
+            <option value="ALL">All</option>
+            <option value="NEG">Negatif (&lt; 0)</option>
+            <option value="LOW">Defensif (&lt; 0.5)</option>
+            <option value="HIGH">Agresif (&gt; 1.2)</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-[9px] t-text-muted uppercase mb-0.5">SMC / ICT</label>
+          <select id="flt-smc" onchange="renderStockList()" class="w-full px-1.5 py-1 rounded-xs">
+            <option value="ALL">All</option>
+            <option value="BULL_FVG">Bullish FVG</option>
+            <option value="BEAR_FVG">Bearish FVG</option>
+            <option value="SSL_SWEEP">SSL Sweep (Low)</option>
+            <option value="BSL_SWEEP">BSL Sweep (High)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between pt-0.5">
+        <div class="flex items-center space-x-1.5">
+          <span class="text-[10px] t-text-muted">Sort:</span>
+          <select id="flt-sort" onchange="renderStockList()" class="text-[10px] px-1.5 py-0.5 rounded-xs">
+            <option value="TICKER_ASC">Kode A-Z</option>
+            <option value="TX_DESC">Tx Value Desc</option>
+            <option value="VOL_DESC">Vol Spike Desc</option>
+            <option value="BETA_ASC">Beta Terendah</option>
+            <option value="PRICE_ASC">Price Asc</option>
+            <option value="PRICE_DESC">Price Desc</option>
+            <option value="CHG_DESC">% Change Desc</option>
+            <option value="STOCH_ASC">StochRSI Asc</option>
+          </select>
+          <label class="flex items-center space-x-1 text-[10px] t-text-muted cursor-pointer ml-1" title="Sembunyikan otomatis saham yang sedang Bearish CRT">
+            <input type="checkbox" id="chk-hide-bear-crt" onchange="renderStockList()">
+            <span>Hide Bear CRT</span>
+          </label>
+        </div>
+        <button onclick="resetFilters()" class="text-[10px] t-accent-text hover:underline font-bold">Reset Filter</button>
+      </div>
+    </div>
+
+    <!-- Dynamic Table Header -->
+    <div id="table-header-row" class="grid grid-cols-12 px-3 py-1.5 text-[10px] font-bold t-text-muted border-b t-border t-bg-sub shrink-0 uppercase"></div>
+
+    <!-- Stock Rows -->
+    <div id="stock-list" class="flex-1 overflow-y-auto divide-y" style="border-color:var(--border-main)">
+      <div class="p-8 text-center text-xs t-text-muted">Loading market feed...</div>
+    </div>
+  </aside>
+</div>
+
+<!-- STYLE & APPEARANCE MODAL -->
+<div id="appearance-modal" class="hidden fixed inset-0 bg-black/70 z-50 flex items-center justify-center p-4">
+  <div class="t-bg-panel border t-border rounded-xs w-full max-w-md p-4 text-xs space-y-3 shadow-2xl">
+    <div class="flex items-center justify-between border-b t-border pb-2">
+      <h3 class="font-bold text-sm t-accent-text uppercase">Bloomberg Terminal Chart Style</h3>
+      <button onclick="toggleAppearanceModal()" class="t-text-muted">✕</button>
+    </div>
+    <div class="grid grid-cols-2 gap-2">
+      <label class="flex items-center justify-between t-bg-sub px-2.5 py-1.5 rounded-xs border t-border"><span>Bullish Body</span><input type="color" id="col-body-up" onchange="applyAppearance()"></label>
+      <label class="flex items-center justify-between t-bg-sub px-2.5 py-1.5 rounded-xs border t-border"><span>Bearish Body</span><input type="color" id="col-body-down" onchange="applyAppearance()"></label>
+      <label class="flex items-center justify-between t-bg-sub px-2.5 py-1.5 rounded-xs border t-border"><span>Bullish Wick</span><input type="color" id="col-wick-up" onchange="applyAppearance()"></label>
+      <label class="flex items-center justify-between t-bg-sub px-2.5 py-1.5 rounded-xs border t-border"><span>Bearish Wick</span><input type="color" id="col-wick-down" onchange="applyAppearance()"></label>
+      <label class="flex items-center justify-between t-bg-sub px-2.5 py-1.5 rounded-xs border t-border"><span>Bullish Border</span><input type="color" id="col-bdr-up" onchange="applyAppearance()"></label>
+      <label class="flex items-center justify-between t-bg-sub px-2.5 py-1.5 rounded-xs border t-border"><span>Bearish Border</span><input type="color" id="col-bdr-down" onchange="applyAppearance()"></label>
+      <label class="flex items-center justify-between t-bg-sub px-2.5 py-1.5 rounded-xs border t-border"><span>CRT Confirmed</span><input type="color" id="col-crt-conf" onchange="applyAppearance()"></label>
+      <label class="flex items-center justify-between t-bg-sub px-2.5 py-1.5 rounded-xs border t-border"><span>CRT Potential</span><input type="color" id="col-crt-pot" onchange="applyAppearance()"></label>
+    </div>
+    <div class="flex items-center justify-between pt-2 border-t t-border">
+      <label class="flex items-center space-x-2 cursor-pointer"><input type="checkbox" id="chk-candle-border" onchange="applyAppearance()" checked><span>Candle Border</span></label>
+      <div class="space-x-2">
+        <button onclick="resetAppearance()" class="px-3 py-1 rounded-xs t-bg-sub border t-border">Bloomberg Default</button>
+        <button onclick="toggleAppearanceModal()" class="px-4 py-1 rounded-xs t-accent-bg font-bold">Done</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- INDICATOR SETTINGS MODAL -->
+<div id="indicator-modal" class="hidden fixed inset-0 bg-black/70 z-50 flex items-center justify-center p-4">
+  <div class="t-bg-panel border t-border rounded-xs w-full max-w-xs p-4 text-xs space-y-3 shadow-2xl">
+    <div class="flex items-center justify-between border-b t-border pb-2">
+      <h3 id="ind-modal-title" class="font-bold text-sm t-accent-text">Indicator Config</h3>
+      <button onclick="closeIndModal()" class="t-text-muted">✕</button>
+    </div>
+    <div id="ind-modal-body" class="space-y-2.5"></div>
+    <div class="flex justify-end space-x-2 pt-2 border-t t-border">
+      <button onclick="closeIndModal()" class="px-3 py-1 rounded-xs t-bg-sub border t-border">Cancel</button>
+      <button onclick="saveIndModal()" class="px-4 py-1 rounded-xs t-accent-bg font-bold">Apply</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ==========================================
+// 0. STATE & BLOOMBERG PALETTE CONFIG
+// ==========================================
+let screenerData = null, fullTickerJson = null, currentChartData = null;
+let currentTicker = 'BBCA', activeChartTF = '1d', screenerTF = '1d';
+let activeScreenerTab = 'all', isScreenerFullscreen = false, isSplitView = false, isDarkMode = true;
+let renderedTickersList = [];
+
+let mainChart, candleSeries, volumeSeries, ma1Series, ma2Series;
+let splitChart, splitCandleSeries, splitMa1Series, splitMa2Series, splitCrtLines = [];
+let rsiChart, rsiSeries, stochChart, stochKSeries, stochDSeries, crtPriceLines = [];
+let isSyncingCrosshair = false;
+
+const bloombergPalette = {
+  bodyUp: '#4af6c3',
+  bodyDown: '#ff433d',
+  wickUp: '#4af6c3',
+  wickDown: '#ff433d',
+  bdrUp: '#4af6c3',
+  bdrDown: '#ff433d',
+  showBorder: true,
+  crtConf: '#4af6c3',
+  crtPot: '#fb8b1e'
+};
+
+let appearance = JSON.parse(localStorage.getItem('gozi_bbg_appearance_v1')) || { ...bloombergPalette };
+let indConfig = JSON.parse(localStorage.getItem('gozi_bbg_ind_v1')) || {
+  ma1: { visible: true, type: 'SMA', period: 20, color: '#fb8b1e', width: 1.5 },
+  ma2: { visible: true, type: 'SMA', period: 50, color: '#0068ff', width: 1.5 },
+  crt: { visible: true },
+  rsi: { visible: false, period: 14, color: '#0068ff' },
+  stoch: { visible: false, rsiLen: 10, stochLen: 10, smoothK: 5, smoothD: 5, colorK: '#fb8b1e', colorD: '#0068ff' }
+};
+let pinnedTickers = JSON.parse(localStorage.getItem('gozi_pinned_tickers')) || [];
+let tradeLotSize = Math.max(1, parseInt(localStorage.getItem('gozi_trade_lot')) || 100);
+
+document.getElementById('inp-trade-lot').value = tradeLotSize;
+
+function saveLotPrefs() {
+  tradeLotSize = Math.max(1, parseInt(document.getElementById('inp-trade-lot').value) || 100);
+  localStorage.setItem('gozi_trade_lot', String(tradeLotSize));
+  renderDrawings();
+}
+
+function formatRupiahCompact(rp) {
+  const abs = Math.abs(rp);
+  const sign = rp < 0 ? '-' : '';
+  if (abs >= 1_000_000_000) return `${sign}Rp ${(abs / 1_000_000_000).toFixed(2)}M`;
+  if (abs >= 1_000_000) return `${sign}Rp ${(abs / 1_000_000).toFixed(2)}Jt`;
+  if (abs >= 1_000) return `${sign}Rp ${(abs / 1_000).toFixed(0)}Rb`;
+  return `${sign}Rp ${abs.toLocaleString('id-ID')}`;
+}
+
+function showToast(msg) {
+  const el = document.getElementById('toast-banner');
+  el.textContent = msg;
+  el.classList.remove('hidden');
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => el.classList.add('hidden'), 2400);
+}
+
+// ==========================================
+// 1. ATURAN FRAKSI HARGA BEI (IDX TICK SIZE)
+// ==========================================
+function getIDXTickSize(price) {
+  if (price < 200) return 1;
+  if (price < 500) return 2;
+  if (price < 2000) return 5;
+  if (price < 5000) return 10;
+  return 25;
+}
+
+function snapToIDXTick(rawPrice) {
+  if (rawPrice <= 1) return 1;
+  const tick = getIDXTickSize(rawPrice);
+  return Math.round(rawPrice / tick) * tick;
+}
+
+// ==========================================
+// 2. MATH ENGINES (SMA, EMA, RSI, STOCH RSI)
+// ==========================================
+function calcMA(candles, type, period) {
+  const res = [], k = 2 / (period + 1); let emaPrev = null;
+  for (let i = 0; i < candles.length; i++) {
+    const close = candles[i].close;
+    if (type === 'SMA') {
+      if (i >= period - 1) { let sum = 0; for (let j = 0; j < period; j++) sum += candles[i - j].close; res.push({ time: candles[i].time, value: Number((sum / period).toFixed(2)) }); }
+    } else {
+      if (i === period - 1) { let sum = 0; for (let j = 0; j < period; j++) sum += candles[i - j].close; emaPrev = sum / period; res.push({ time: candles[i].time, value: Number(emaPrev.toFixed(2)) }); }
+      else if (i >= period && emaPrev !== null) { emaPrev = (close - emaPrev) * k + emaPrev; res.push({ time: candles[i].time, value: Number(emaPrev.toFixed(2)) }); }
+    }
+  }
+  return res;
+}
+
+function calcRSIArray(candles, period) {
+  const out = new Array(candles.length).fill(null);
+  if (candles.length <= period) return out;
+  let gSum = 0, lSum = 0;
+  for (let i = 1; i <= period; i++) { const d = candles[i].close - candles[i-1].close; if (d >= 0) gSum += d; else lSum -= d; }
+  let avgG = gSum / period, avgL = lSum / period;
+  out[period] = avgL === 0 ? 100 : 100 - (100 / (1 + avgG / avgL));
+  for (let i = period + 1; i < candles.length; i++) {
+    const d = candles[i].close - candles[i-1].close;
+    avgG = (avgG * (period - 1) + (d >= 0 ? d : 0)) / period;
+    avgL = (avgL * (period - 1) + (d < 0 ? -d : 0)) / period;
+    out[i] = avgL === 0 ? 100 : 100 - (100 / (1 + avgG / avgL));
+  }
+  return out;
+}
+
+function calcStochRSI(candles, rsiLen, stochLen, smoothK, smoothD) {
+  const rsiArr = calcRSIArray(candles, rsiLen), raw = new Array(candles.length).fill(null);
+  for (let i = rsiLen + stochLen - 1; i < candles.length; i++) {
+    let minR = Infinity, maxR = -Infinity, ok = true;
+    for (let j = 0; j < stochLen; j++) { const v = rsiArr[i-j]; if (v === null) { ok = false; break; } if (v < minR) minR = v; if (v > maxR) maxR = v; }
+    if (ok && maxR !== minR) raw[i] = 100 * ((rsiArr[i] - minR) / (maxR - minR));
+  }
+  const kArr = new Array(candles.length).fill(null);
+  for (let i = smoothK - 1; i < candles.length; i++) {
+    let s = 0, ok = true; for (let j = 0; j < smoothK; j++) { if (raw[i-j] === null) { ok = false; break; } s += raw[i-j]; }
+    if (ok) kArr[i] = s / smoothK;
+  }
+  const kSeries = [], dSeries = [];
+  for (let i = 0; i < candles.length; i++) {
+    if (kArr[i] !== null) kSeries.push({ time: candles[i].time, value: Number(kArr[i].toFixed(2)) });
+    if (i >= smoothD - 1) {
+      let s = 0, ok = true; for (let j = 0; j < smoothD; j++) { if (kArr[i-j] === null) { ok = false; break; } s += kArr[i-j]; }
+      if (ok) dSeries.push({ time: candles[i].time, value: Number((s / smoothD).toFixed(2)) });
+    }
+  }
+  return { kSeries, dSeries };
+}
+
+// ==========================================
+// 3. CHART INITIALIZATION, SPLIT & CROSSHAIR SYNC
+// ==========================================
+function getChartThemeOptions() {
+  return {
+    layout: {
+      background: { type: 'solid', color: isDarkMode ? '#000000' : '#f5f7fa' },
+      textColor: isDarkMode ? '#8892a0' : '#475569',
+      fontFamily: "'JetBrains Mono', monospace"
+    },
+    grid: {
+      vertLines: { color: isDarkMode ? '#0f131a' : '#e2e8f0' },
+      horzLines: { color: isDarkMode ? '#0f131a' : '#e2e8f0' }
+    },
+    rightPriceScale: { borderColor: isDarkMode ? '#1f2633' : '#cbd5e1' },
+    timeScale: { borderColor: isDarkMode ? '#1f2633' : '#cbd5e1' }
+  };
+}
+
+function initCharts() {
+  const opts = getChartThemeOptions();
+
+  mainChart = LightweightCharts.createChart(document.getElementById('htf-chart-container'), {
+    ...opts,
+    crosshair: { mode: LightweightCharts.CrosshairMode.Normal },
+    rightPriceScale: { ...opts.rightPriceScale, autoScale: true, scaleMargins: { top: 0.08, bottom: 0.18 } },
+    timeScale: { ...opts.timeScale, timeVisible: true, rightOffset: 35 }
+  });
+  candleSeries = mainChart.addCandlestickSeries({
+    upColor: appearance.bodyUp, downColor: appearance.bodyDown,
+    wickUpColor: appearance.wickUp, wickDownColor: appearance.wickDown,
+    borderVisible: appearance.showBorder, borderUpColor: appearance.bdrUp, borderDownColor: appearance.bdrDown
+  });
+  volumeSeries = mainChart.addHistogramSeries({ priceFormat: { type: 'volume' }, priceScaleId: '' });
+  volumeSeries.priceScale().applyOptions({ scaleMargins: { top: 0.85, bottom: 0 } });
+  ma1Series = mainChart.addLineSeries({ color: indConfig.ma1.color, lineWidth: indConfig.ma1.width, visible: indConfig.ma1.visible, priceLineVisible: false });
+  ma2Series = mainChart.addLineSeries({ color: indConfig.ma2.color, lineWidth: indConfig.ma2.width, visible: indConfig.ma2.visible, priceLineVisible: false });
+
+  splitChart = LightweightCharts.createChart(document.getElementById('split-left-container'), {
+    ...opts,
+    crosshair: { mode: LightweightCharts.CrosshairMode.Normal },
+    rightPriceScale: { ...opts.rightPriceScale, autoScale: true, scaleMargins: { top: 0.08, bottom: 0.12 } },
+    timeScale: { ...opts.timeScale, timeVisible: true, rightOffset: 10 }
+  });
+  splitCandleSeries = splitChart.addCandlestickSeries({
+    upColor: appearance.bodyUp, downColor: appearance.bodyDown,
+    wickUpColor: appearance.wickUp, wickDownColor: appearance.wickDown,
+    borderVisible: appearance.showBorder, borderUpColor: appearance.bdrUp, borderDownColor: appearance.bdrDown
+  });
+  splitMa1Series = splitChart.addLineSeries({ color: indConfig.ma1.color, lineWidth: 1.3, visible: indConfig.ma1.visible, priceLineVisible: false });
+  splitMa2Series = splitChart.addLineSeries({ color: indConfig.ma2.color, lineWidth: 1.3, visible: indConfig.ma2.visible, priceLineVisible: false });
+
+  rsiChart = LightweightCharts.createChart(document.getElementById('rsi-chart-container'), { ...opts, timeScale: { visible: false } });
+  rsiSeries = rsiChart.addLineSeries({ color: indConfig.rsi.color, lineWidth: 1.5, priceLineVisible: false });
+  rsiSeries.createPriceLine({ price: 70, color: '#ff433d66', lineWidth: 1, lineStyle: 2, axisLabelVisible: false });
+  rsiSeries.createPriceLine({ price: 30, color: '#4af6c366', lineWidth: 1, lineStyle: 2, axisLabelVisible: false });
+
+  stochChart = LightweightCharts.createChart(document.getElementById('stoch-chart-container'), { ...opts, timeScale: { visible: false } });
+  stochKSeries = stochChart.addLineSeries({ color: indConfig.stoch.colorK, lineWidth: 1.5, priceLineVisible: false });
+  stochDSeries = stochChart.addLineSeries({ color: indConfig.stoch.colorD, lineWidth: 1.5, priceLineVisible: false });
+  stochKSeries.createPriceLine({ price: 80, color: '#ff433d66', lineWidth: 1, lineStyle: 2, axisLabelVisible: false });
+  stochKSeries.createPriceLine({ price: 20, color: '#4af6c366', lineWidth: 1, lineStyle: 2, axisLabelVisible: false });
+
+  mainChart.timeScale().subscribeVisibleLogicalRangeChange((r) => {
+    if (!r) return;
+    if (indConfig.rsi.visible) rsiChart.timeScale().setVisibleLogicalRange(r);
+    if (indConfig.stoch.visible) stochChart.timeScale().setVisibleLogicalRange(r);
+    renderDrawings();
+  });
+
+  mainChart.subscribeCrosshairMove((p) => {
+    if (!isSyncingCrosshair) {
+      isSyncingCrosshair = true;
+      if (p.time) {
+        if (indConfig.rsi.visible) rsiChart.setCrosshairPosition(50, p.time, rsiSeries);
+        if (indConfig.stoch.visible) stochChart.setCrosshairPosition(50, p.time, stochKSeries);
+      } else {
+        rsiChart.clearCrosshairPosition();
+        stochChart.clearCrosshairPosition();
+      }
+      isSyncingCrosshair = false;
+    }
+
+    if (!p.time || !p.seriesData) return;
+    const bar = p.seriesData.get(candleSeries), m1 = p.seriesData.get(ma1Series), m2 = p.seriesData.get(ma2Series);
+    if (bar) {
+      document.getElementById('leg-o').textContent = bar.open.toLocaleString('id-ID');
+      document.getElementById('leg-h').textContent = bar.high.toLocaleString('id-ID');
+      document.getElementById('leg-l').textContent = bar.low.toLocaleString('id-ID');
+      document.getElementById('leg-c').textContent = bar.close.toLocaleString('id-ID');
+    }
+    if (m1) document.getElementById('val-ma1').textContent = m1.value.toLocaleString('id-ID');
+    if (m2) document.getElementById('val-ma2').textContent = m2.value.toLocaleString('id-ID');
+  });
+
+  window.addEventListener('resize', resizeAllCharts);
+  syncAppearanceInputs();
+  syncIndicatorPills();
+}
+
+function toggleSplitView() {
+  isSplitView = !isSplitView;
+  const leftWrap = document.getElementById('split-left-wrap');
+  const btn = document.getElementById('btn-split-view');
+  leftWrap.classList.toggle('hidden', !isSplitView);
+  if (isSplitView) {
+    btn.classList.add('t-blue-bg');
+    renderSplitChart();
+  } else {
+    btn.classList.remove('t-blue-bg');
+  }
+  setTimeout(() => { resizeAllCharts(); zoomChart(85); }, 30);
+}
+
+function toggleTheme() {
+  isDarkMode = !isDarkMode;
+  document.documentElement.classList.toggle('light', !isDarkMode);
+  document.documentElement.classList.toggle('dark', isDarkMode);
+  document.getElementById('theme-lbl').textContent = isDarkMode ? 'Light' : 'Dark';
+
+  const opts = getChartThemeOptions();
+  mainChart.applyOptions(opts);
+  splitChart.applyOptions(opts);
+  rsiChart.applyOptions(opts);
+  stochChart.applyOptions(opts);
+  renderStockList();
+}
+
+function resizeAllCharts() {
+  if (isScreenerFullscreen) return;
+  const c = document.getElementById('htf-chart-container');
+  mainChart.applyOptions({ width: c.clientWidth, height: c.clientHeight });
+  if (isSplitView) {
+    const sl = document.getElementById('split-left-container');
+    splitChart.applyOptions({ width: sl.clientWidth, height: sl.clientHeight });
+  }
+  if (indConfig.rsi.visible) { const r = document.getElementById('rsi-chart-container'); rsiChart.applyOptions({ width: r.clientWidth, height: r.clientHeight }); }
+  if (indConfig.stoch.visible) { const s = document.getElementById('stoch-chart-container'); stochChart.applyOptions({ width: s.clientWidth, height: s.clientHeight }); }
+  renderDrawings();
+}
+
+function zoomChart(bars = 85) {
+  const total = candleSeries.data().length;
+  mainChart.priceScale('right').applyOptions({ autoScale: true });
+  if (total > 0) {
+    const r = { from: Math.max(0, total - bars), to: total + 14 };
+    mainChart.timeScale().setVisibleLogicalRange(r);
+    if (indConfig.rsi.visible) rsiChart.timeScale().setVisibleLogicalRange(r);
+    if (indConfig.stoch.visible) stochChart.timeScale().setVisibleLogicalRange(r);
+  }
+  setTimeout(renderDrawings, 30);
+}
+
+function fitAllChart() {
+  mainChart.priceScale('right').applyOptions({ autoScale: true });
+  mainChart.timeScale().fitContent();
+  setTimeout(renderDrawings, 30);
+}
+
+// ==========================================
+// 4. LOAD DATA & RENDER INDICATORS
+// ==========================================
+async function loadHTFChart(ticker, tf) {
+  currentTicker = ticker.toUpperCase();
+  deselectDrawing();
+  document.getElementById('top-ticker-input').value = currentTicker;
+  document.getElementById('chart-ticker-lbl').textContent = currentTicker;
+  document.getElementById('chart-tf-lbl').textContent = tf.toUpperCase();
+
+  const summary = screenerData?.[tf]?.all_data?.[currentTicker];
+  const smcBadge = document.getElementById('chart-smc-status');
+  smcBadge.classList.add('hidden');
+
+  if (summary) {
+    document.getElementById('chart-price-lbl').textContent = 'Rp ' + summary.close.toLocaleString('id-ID');
+    document.getElementById('chart-tick-lbl').textContent = 'Tick: Rp ' + getIDXTickSize(summary.close);
+    document.getElementById('chart-beta-lbl').textContent = summary.beta !== null && summary.beta !== undefined ? `β: ${summary.beta}` : 'β: -';
+    const chgEl = document.getElementById('chart-chg-lbl');
+    chgEl.textContent = `${summary.change_pct > 0 ? '+' : ''}${summary.change_pct}%`;
+    chgEl.style.color = summary.change_pct >= 0 ? 'var(--bull)' : 'var(--bear)';
+
+    const tags = [];
+    if (summary.fvg) tags.push(summary.fvg);
+    if (summary.sweep) tags.push(summary.sweep);
+    if (summary.vol_ratio >= 2.0) tags.push(`VOL ${summary.vol_ratio}x`);
+    if (tags.length) {
+      smcBadge.textContent = tags.join(' | ');
+      smcBadge.classList.remove('hidden');
+    }
+  }
+
+  try {
+    const res = await fetch(`data/charts/${currentTicker}.json`);
+    fullTickerJson = await res.json();
+    const data = fullTickerJson[tf];
+    if (!data?.candles) return;
+    currentChartData = data;
+    candleSeries.setData(data.candles);
+    volumeSeries.setData(data.volume.map(v => ({ time: v.time, value: v.value, color: v.isUp ? appearance.bodyUp + '55' : appearance.bodyDown + '55' })));
+    recomputeIndicators();
+    if (isSplitView) renderSplitChart();
+    zoomChart(tf === '1m' ? 48 : (tf === '1w' ? 75 : 85));
+  } catch (err) { console.error(err); }
+}
+
+function renderSplitChart() {
+  if (!fullTickerJson) return;
+  const htfKey = activeChartTF === '1w' ? '1m' : '1w';
+  document.getElementById('split-left-lbl').textContent = htfKey.toUpperCase();
+  const data = fullTickerJson[htfKey];
+  if (!data?.candles) return;
+
+  splitCandleSeries.setData(data.candles);
+  splitMa1Series.setData(calcMA(data.candles, indConfig.ma1.type, indConfig.ma1.period));
+  splitMa2Series.setData(calcMA(data.candles, indConfig.ma2.type, indConfig.ma2.period));
+
+  splitCrtLines.forEach(l => splitCandleSeries.removePriceLine(l));
+  splitCrtLines = [];
+  splitCandleSeries.setMarkers([]);
+  if (indConfig.crt.visible && data.crt) {
+    if (data.crt.markers?.length) {
+      splitCandleSeries.setMarkers(data.crt.markers.map(m => ({ ...m, color: m.text.includes('POTENTIAL') ? appearance.crtPot : (m.position === 'belowBar' ? appearance.crtConf : '#ff433d') })));
+    }
+    const s = data.crt.latest_setup;
+    if (s && !s.is_broken) {
+      const col = s.status === 'POTENTIAL' ? appearance.crtPot : (s.dir === 1 ? appearance.crtConf : '#ff433d');
+      splitCrtLines.push(splitCandleSeries.createPriceLine({ price: s.crth, color: col, lineWidth: 1.5, lineStyle: s.status === 'POTENTIAL' ? 2 : 0, axisLabelVisible: true, title: 'CRTH' }));
+      splitCrtLines.push(splitCandleSeries.createPriceLine({ price: s.crtl, color: col, lineWidth: 1.5, lineStyle: s.status === 'POTENTIAL' ? 2 : 0, axisLabelVisible: true, title: 'CRTL' }));
+    }
+  }
+  const total = data.candles.length;
+  if (total > 0) splitChart.timeScale().setVisibleLogicalRange({ from: Math.max(0, total - 65), to: total + 6 });
+}
+
+function recomputeIndicators() {
+  if (!currentChartData?.candles) return;
+  const candles = currentChartData.candles;
+  const m1 = calcMA(candles, indConfig.ma1.type, indConfig.ma1.period);
+  const m2 = calcMA(candles, indConfig.ma2.type, indConfig.ma2.period);
+  ma1Series.setData(m1); ma2Series.setData(m2);
+  if (m1.length) document.getElementById('val-ma1').textContent = m1[m1.length-1].value.toLocaleString('id-ID');
+  if (m2.length) document.getElementById('val-ma2').textContent = m2[m2.length-1].value.toLocaleString('id-ID');
+
+  const rsiRaw = calcRSIArray(candles, indConfig.rsi.period), rsiData = [];
+  for (let i = 0; i < candles.length; i++) if (rsiRaw[i] !== null) rsiData.push({ time: candles[i].time, value: Number(rsiRaw[i].toFixed(2)) });
+  rsiSeries.setData(rsiData);
+  if (rsiData.length) document.getElementById('pane-rsi-val').textContent = rsiData[rsiData.length-1].value;
+
+  const { kSeries, dSeries } = calcStochRSI(candles, indConfig.stoch.rsiLen, indConfig.stoch.stochLen, indConfig.stoch.smoothK, indConfig.stoch.smoothD);
+  stochKSeries.setData(kSeries); stochDSeries.setData(dSeries);
+  if (kSeries.length && dSeries.length) document.getElementById('pane-stoch-val').textContent = `K ${kSeries[kSeries.length-1].value} / D ${dSeries[dSeries.length-1].value}`;
+
+  crtPriceLines.forEach(l => candleSeries.removePriceLine(l)); crtPriceLines = []; candleSeries.setMarkers([]);
+  const badge = document.getElementById('chart-crt-status'); badge.classList.add('hidden');
+
+  if (indConfig.crt.visible && currentChartData.crt) {
+    if (currentChartData.crt.markers?.length) {
+      candleSeries.setMarkers(currentChartData.crt.markers.map(m => ({
+        ...m, color: m.text.includes('POTENTIAL') ? appearance.crtPot : (m.position === 'belowBar' ? appearance.crtConf : '#ff433d')
+      })));
+    }
+    const s = currentChartData.crt.latest_setup;
+    if (s && !s.is_broken) {
+      const isPot = s.status === 'POTENTIAL', col = isPot ? appearance.crtPot : (s.dir === 1 ? appearance.crtConf : '#ff433d');
+      const warnPrefix = s.dir === -1 ? '⚠️ AVOID: ' : '';
+      badge.textContent = `${warnPrefix}${s.signal} [${s.status}]`;
+      badge.className = 'px-2 py-0.5 rounded-xs text-[10px] font-bold tracking-wide';
+      badge.style.backgroundColor = col + '26';
+      badge.style.color = col;
+      crtPriceLines.push(candleSeries.createPriceLine({ price: s.crth, color: col, lineWidth: 2, lineStyle: isPot ? 2 : 0, axisLabelVisible: true, title: 'CRTH' }));
+      crtPriceLines.push(candleSeries.createPriceLine({ price: s.mid50, color: col, lineWidth: 1, lineStyle: 2, axisLabelVisible: false, title: '50%' }));
+      crtPriceLines.push(candleSeries.createPriceLine({ price: s.crtl, color: col, lineWidth: 2, lineStyle: isPot ? 2 : 0, axisLabelVisible: true, title: 'CRTL' }));
+    }
+  }
+  if (candles.length) {
+    const last = candles[candles.length-1];
+    document.getElementById('leg-o').textContent = last.open.toLocaleString('id-ID');
+    document.getElementById('leg-h').textContent = last.high.toLocaleString('id-ID');
+    document.getElementById('leg-l').textContent = last.low.toLocaleString('id-ID');
+    document.getElementById('leg-c').textContent = last.close.toLocaleString('id-ID');
+  }
+}
+
+// ==========================================
+// 5. INDICATOR & STYLE MODALS
+// ==========================================
+let editingIndKey = null;
+function syncIndicatorPills() {
+  document.getElementById('lbl-ma1').textContent = `${indConfig.ma1.type} ${indConfig.ma1.period}`;
+  document.getElementById('dot-ma1').style.backgroundColor = indConfig.ma1.color;
+  document.getElementById('eye-ma1').style.opacity = indConfig.ma1.visible ? '1' : '0.35';
+  document.getElementById('lbl-ma2').textContent = `${indConfig.ma2.type} ${indConfig.ma2.period}`;
+  document.getElementById('dot-ma2').style.backgroundColor = indConfig.ma2.color;
+  document.getElementById('eye-ma2').style.opacity = indConfig.ma2.visible ? '1' : '0.35';
+  document.getElementById('eye-crt').style.opacity = indConfig.crt.visible ? '1' : '0.35';
+  document.getElementById('lbl-rsi').textContent = `RSI ${indConfig.rsi.period}`;
+  document.getElementById('pane-rsi-len').textContent = indConfig.rsi.period;
+  document.getElementById('eye-rsi').style.opacity = indConfig.rsi.visible ? '1' : '0.35';
+  document.getElementById('pane-rsi-wrap').classList.toggle('hidden', !indConfig.rsi.visible);
+  const sp = `${indConfig.stoch.rsiLen},${indConfig.stoch.stochLen},${indConfig.stoch.smoothK},${indConfig.stoch.smoothD}`;
+  document.getElementById('lbl-stoch').textContent = `StochRSI ${sp}`;
+  document.getElementById('pane-stoch-params').textContent = sp;
+  document.getElementById('eye-stoch').style.opacity = indConfig.stoch.visible ? '1' : '0.35';
+  document.getElementById('pane-stoch-wrap').classList.toggle('hidden', !indConfig.stoch.visible);
+}
+function toggleInd(key) {
+  indConfig[key].visible = !indConfig[key].visible;
+  localStorage.setItem('gozi_bbg_ind_v1', JSON.stringify(indConfig));
+  if (key === 'ma1') { ma1Series.applyOptions({ visible: indConfig.ma1.visible }); splitMa1Series.applyOptions({ visible: indConfig.ma1.visible }); }
+  if (key === 'ma2') { ma2Series.applyOptions({ visible: indConfig.ma2.visible }); splitMa2Series.applyOptions({ visible: indConfig.ma2.visible }); }
+  if (key === 'crt') { recomputeIndicators(); if (isSplitView) renderSplitChart(); }
+  syncIndicatorPills();
+}
+function toggleSubPane(key) {
+  indConfig[key].visible = !indConfig[key].visible;
+  localStorage.setItem('gozi_bbg_ind_v1', JSON.stringify(indConfig));
+  syncIndicatorPills();
+  setTimeout(() => { resizeAllCharts(); zoomChart(85); }, 30);
+}
+function openIndModal(key) {
+  editingIndKey = key;
+  const title = document.getElementById('ind-modal-title'), body = document.getElementById('ind-modal-body');
+  if (key === 'ma1' || key === 'ma2') {
+    const c = indConfig[key]; title.textContent = `Moving Average (${key.toUpperCase()})`;
+    body.innerHTML = `<div class="flex items-center justify-between"><span>Type</span><select id="inp-ma-type" class="px-2 py-1 rounded-xs"><option value="SMA" ${c.type==='SMA'?'selected':''}>SMA</option><option value="EMA" ${c.type==='EMA'?'selected':''}>EMA</option></select></div><div class="flex items-center justify-between"><span>Period</span><input type="number" id="inp-ma-period" value="${c.period}" min="2" max="250" class="w-20 px-2 py-1 rounded-xs text-right"></div><div class="flex items-center justify-between"><span>Color</span><input type="color" id="inp-ma-color" value="${c.color}"></div>`;
+  } else if (key === 'rsi') {
+    const c = indConfig.rsi; title.textContent = 'RSI Settings';
+    body.innerHTML = `<div class="flex items-center justify-between"><span>Period</span><input type="number" id="inp-rsi-len" value="${c.period}" min="2" max="100" class="w-20 px-2 py-1 rounded-xs text-right"></div><div class="flex items-center justify-between"><span>Color</span><input type="color" id="inp-rsi-col" value="${c.color}"></div>`;
+  } else if (key === 'stoch') {
+    const c = indConfig.stoch; title.textContent = 'StochRSI Settings';
+    body.innerHTML = `<div class="flex items-center justify-between"><span>RSI Len</span><input type="number" id="inp-st-rsi" value="${c.rsiLen}" class="w-20 px-2 py-1 rounded-xs text-right"></div><div class="flex items-center justify-between"><span>Stoch Len</span><input type="number" id="inp-st-stoch" value="${c.stochLen}" class="w-20 px-2 py-1 rounded-xs text-right"></div><div class="flex items-center justify-between"><span>Smooth K</span><input type="number" id="inp-st-k" value="${c.smoothK}" class="w-20 px-2 py-1 rounded-xs text-right"></div><div class="flex items-center justify-between"><span>Smooth D</span><input type="number" id="inp-st-d" value="${c.smoothD}" class="w-20 px-2 py-1 rounded-xs text-right"></div><div class="flex items-center justify-between"><span>%K / %D</span><div class="space-x-1"><input type="color" id="inp-st-colk" value="${c.colorK}"><input type="color" id="inp-st-cold" value="${c.colorD}"></div></div>`;
+  }
+  document.getElementById('indicator-modal').classList.remove('hidden');
+}
+function closeIndModal() { document.getElementById('indicator-modal').classList.add('hidden'); }
+function saveIndModal() {
+  if (editingIndKey === 'ma1' || editingIndKey === 'ma2') {
+    indConfig[editingIndKey].type = document.getElementById('inp-ma-type').value;
+    indConfig[editingIndKey].period = Math.max(2, parseInt(document.getElementById('inp-ma-period').value) || 20);
+    indConfig[editingIndKey].color = document.getElementById('inp-ma-color').value;
+    (editingIndKey === 'ma1' ? ma1Series : ma2Series).applyOptions({ color: indConfig[editingIndKey].color });
+  } else if (editingIndKey === 'rsi') {
+    indConfig.rsi.period = Math.max(2, parseInt(document.getElementById('inp-rsi-len').value) || 14);
+    indConfig.rsi.color = document.getElementById('inp-rsi-col').value;
+    rsiSeries.applyOptions({ color: indConfig.rsi.color });
+  } else if (editingIndKey === 'stoch') {
+    indConfig.stoch.rsiLen = Math.max(2, parseInt(document.getElementById('inp-st-rsi').value) || 10);
+    indConfig.stoch.stochLen = Math.max(2, parseInt(document.getElementById('inp-st-stoch').value) || 10);
+    indConfig.stoch.smoothK = Math.max(1, parseInt(document.getElementById('inp-st-k').value) || 5);
+    indConfig.stoch.smoothD = Math.max(1, parseInt(document.getElementById('inp-st-d').value) || 5);
+    indConfig.stoch.colorK = document.getElementById('inp-st-colk').value;
+    indConfig.stoch.colorD = document.getElementById('inp-st-cold').value;
+    stochKSeries.applyOptions({ color: indConfig.stoch.colorK }); stochDSeries.applyOptions({ color: indConfig.stoch.colorD });
+  }
+  localStorage.setItem('gozi_bbg_ind_v1', JSON.stringify(indConfig));
+  syncIndicatorPills(); recomputeIndicators(); if (isSplitView) renderSplitChart(); closeIndModal();
+}
+
+function syncAppearanceInputs() {
+  document.getElementById('col-body-up').value = appearance.bodyUp; document.getElementById('col-body-down').value = appearance.bodyDown;
+  document.getElementById('col-wick-up').value = appearance.wickUp; document.getElementById('col-wick-down').value = appearance.wickDown;
+  document.getElementById('col-bdr-up').value = appearance.bdrUp; document.getElementById('col-bdr-down').value = appearance.bdrDown;
+  document.getElementById('col-crt-conf').value = appearance.crtConf; document.getElementById('col-crt-pot').value = appearance.crtPot;
+  document.getElementById('chk-candle-border').checked = appearance.showBorder;
+}
+function toggleAppearanceModal() { document.getElementById('appearance-modal').classList.toggle('hidden'); }
+function applyAppearance() {
+  appearance = {
+    bodyUp: document.getElementById('col-body-up').value, bodyDown: document.getElementById('col-body-down').value,
+    wickUp: document.getElementById('col-wick-up').value, wickDown: document.getElementById('col-wick-down').value,
+    bdrUp: document.getElementById('col-bdr-up').value, bdrDown: document.getElementById('col-bdr-down').value,
+    showBorder: document.getElementById('chk-candle-border').checked, crtConf: document.getElementById('col-crt-conf').value, crtPot: document.getElementById('col-crt-pot').value
+  };
+  localStorage.setItem('gozi_bbg_appearance_v1', JSON.stringify(appearance));
+  const cOpts = { upColor: appearance.bodyUp, downColor: appearance.bodyDown, wickUpColor: appearance.wickUp, wickDownColor: appearance.wickDown, borderVisible: appearance.showBorder, borderUpColor: appearance.bdrUp, borderDownColor: appearance.bdrDown };
+  candleSeries.applyOptions(cOpts);
+  splitCandleSeries.applyOptions(cOpts);
+  recomputeIndicators();
+}
+function resetAppearance() { appearance = { ...bloombergPalette }; localStorage.setItem('gozi_bbg_appearance_v1', JSON.stringify(appearance)); syncAppearanceInputs(); applyAppearance(); }
+
+// ==========================================
+// 6. INTERACTIVE DRAWING ENGINE
+//    - INDEPENDENT LONG R:R HANDLES (TP, ENTRY, SL FREE DRAG)
+//    - LOT-BASED PROFIT/LOSS & MODAL CALCULATION
+// ==========================================
+let activeDrawTool = 'cursor', defaultDrawColor = '#fb8b1e', hideAllDrawings = false, isMagnetOn = false;
+let pendingPoint = null, measurePreview = null, selectedDrawId = null, dragState = null;
+
+function getDrawStorageKey() { return `gozi_bbg_draw_${currentTicker}_${activeChartTF}`; }
+function loadDrawingsList() { return JSON.parse(localStorage.getItem(getDrawStorageKey())) || []; }
+function saveDrawingsList(l) { localStorage.setItem(getDrawStorageKey(), JSON.stringify(l)); }
+
+function toggleMagnetMode() {
+  isMagnetOn = !isMagnetOn;
+  document.getElementById('tool-magnet').classList.toggle('blue-active', isMagnetOn);
+  showToast(isMagnetOn ? 'Magnet Mode: ON (Snap ke OHLC)' : 'Magnet Mode: OFF');
+}
+
+function setDrawTool(t) {
+  activeDrawTool = t;
+  pendingPoint = null;
+  measurePreview = null;
+  if (t !== 'cursor') deselectDrawing();
+
+  document.querySelectorAll('.tool-btn').forEach(b => {
+    if (b.id !== 'tool-magnet') b.classList.remove('active');
+  });
+  document.getElementById(`tool-${t}`)?.classList.add('active');
+
+  const svg = document.getElementById('drawing-svg'), hint = document.getElementById('draw-hint-bar');
+  if (t === 'cursor') {
+    svg.style.pointerEvents = 'none';
+    svg.style.cursor = 'default';
+    hint.classList.add('hidden');
+  } else {
+    svg.style.pointerEvents = 'auto';
+    svg.style.cursor = 'crosshair';
+    hint.classList.remove('hidden');
+    if (t === 'measure') document.getElementById('draw-hint-text').textContent = 'Penggaris Ukur: Klik titik awal, lalu arahkan ke titik tujuan.';
+    else if (t === 'rr') document.getElementById('draw-hint-text').textContent = 'Long R:R: Klik titik Entry, lalu klik lebar kotak (setelah jadi, geser garis TP/Entry/SL bebas).';
+    else if (['hline', 'vline', 'text'].includes(t)) document.getElementById('draw-hint-text').textContent = 'Klik di mana saja (termasuk area kosong kanan).';
+    else document.getElementById('draw-hint-text').textContent = 'Klik titik pertama, lalu klik titik kedua.';
+  }
+  renderDrawings();
+}
+
+function updateDefaultDrawColor(hex) {
+  defaultDrawColor = hex;
+  document.getElementById('draw-color-dot').style.backgroundColor = hex;
+}
+
+function toggleHideDrawings() {
+  hideAllDrawings = !hideAllDrawings;
+  document.getElementById('tool-hide-draw').style.opacity = hideAllDrawings ? '0.4' : '1';
+  if (hideAllDrawings) deselectDrawing();
+  renderDrawings();
+}
+
+function selectDrawing(id) {
+  selectedDrawId = id;
+  const list = loadDrawingsList();
+  const obj = list.find(x => x.id === id);
+  const bar = document.getElementById('floating-draw-toolbar');
+  const delBtn = document.getElementById('tool-del-selected');
+  if (!obj) { deselectDrawing(); return; }
+
+  bar.classList.remove('hidden');
+  delBtn.classList.remove('hidden');
+  document.getElementById('flt-obj-type').textContent = obj.type === 'rr' ? 'LONG R:R' : obj.type.toUpperCase();
+  document.getElementById('sel-obj-color').value = obj.color || '#fb8b1e';
+  document.getElementById('sel-obj-width').value = String(obj.width || 1.5);
+  document.getElementById('sel-obj-dash').value = obj.dash || '';
+  document.getElementById('sel-obj-edit-text').classList.toggle('hidden', obj.type !== 'text');
+  renderDrawings();
+}
+
+function deselectDrawing() {
+  selectedDrawId = null;
+  document.getElementById('floating-draw-toolbar').classList.add('hidden');
+  document.getElementById('tool-del-selected').classList.add('hidden');
+  renderDrawings();
+}
+
+function updateSelectedObjProp(prop, val) {
+  if (!selectedDrawId) return;
+  const list = loadDrawingsList();
+  const idx = list.findIndex(x => x.id === selectedDrawId);
+  if (idx !== -1) {
+    list[idx][prop] = val;
+    saveDrawingsList(list);
+    renderDrawings();
+  }
+}
+
+function editSelectedObjText() {
+  if (!selectedDrawId) return;
+  const list = loadDrawingsList();
+  const idx = list.findIndex(x => x.id === selectedDrawId);
+  if (idx !== -1 && list[idx].type === 'text') {
+    const newTxt = prompt('Edit catatan:', list[idx].text);
+    if (newTxt !== null && newTxt.trim() !== '') {
+      list[idx].text = newTxt.trim();
+      saveDrawingsList(list);
+      renderDrawings();
+    }
+  }
+}
+
+function deleteSelectedDrawing() {
+  if (!selectedDrawId) return;
+  saveDrawingsList(loadDrawingsList().filter(x => x.id !== selectedDrawId));
+  deselectDrawing();
+}
+
+function clearAllDrawings() {
+  saveDrawingsList([]);
+  deselectDrawing();
+}
+
+function pixelToChartCoord(x, y, applyTickSnap = false) {
+  if (!currentChartData?.candles?.length) return null;
+  const logical = mainChart.timeScale().coordinateToLogical(x);
+  const rawPrice = candleSeries.coordinateToPrice(y);
+  if (logical === null || rawPrice === null) return null;
+
+  const exactLogical = Number(logical.toFixed(2));
+  const barIdx = Math.round(logical);
+  let finalPrice = Number(rawPrice.toFixed(2));
+
+  if (isMagnetOn && barIdx >= 0 && barIdx < currentChartData.candles.length) {
+    const c = currentChartData.candles[barIdx];
+    const candidates = [c.open, c.high, c.low, c.close];
+    finalPrice = candidates.reduce((prev, curr) => Math.abs(curr - rawPrice) < Math.abs(prev - rawPrice) ? curr : prev);
+  } else if (applyTickSnap) {
+    finalPrice = snapToIDXTick(rawPrice);
+  }
+
+  const timeVal = (barIdx >= 0 && barIdx < currentChartData.candles.length)
+    ? currentChartData.candles[barIdx].time
+    : null;
+
+  return { logical: exactLogical, time: timeVal, price: finalPrice };
+}
+
+function chartCoordToPixel(pt) {
+  if (!currentChartData?.candles?.length || !pt) return null;
+  let targetLogical = pt.logical;
+  if (pt.time) {
+    const foundIdx = currentChartData.candles.findIndex(c => c.time === pt.time);
+    if (foundIdx !== -1) targetLogical = foundIdx;
+  }
+  if (targetLogical === undefined || targetLogical === null) return null;
+  const x = mainChart.timeScale().logicalToCoordinate(targetLogical);
+  const y = candleSeries.priceToCoordinate(pt.price);
+  return (x === null || y === null) ? null : { x, y };
+}
+
+const svgCanvas = document.getElementById('drawing-svg');
+
+function handleObjPointerDown(e, id, mode) {
+  e.stopPropagation();
+  if (activeDrawTool !== 'cursor') return;
+  selectDrawing(id);
+  const rect = svgCanvas.getBoundingClientRect();
+  const list = loadDrawingsList();
+  const obj = list.find(x => x.id === id);
+  if (!obj) return;
+
+  dragState = {
+    id,
+    mode,
+    startX: e.clientX - rect.left,
+    startY: e.clientY - rect.top,
+    origP1: { ...obj.p1 },
+    origP2: obj.p2 ? { ...obj.p2 } : null,
+    origEntry: obj.entryPrice,
+    origTp: obj.tpPrice,
+    origSl: obj.slPrice
+  };
+  svgCanvas.style.pointerEvents = 'auto';
+}
+
+window.addEventListener('pointermove', (e) => {
+  const rect = svgCanvas.getBoundingClientRect();
+  const curX = e.clientX - rect.left;
+  const curY = e.clientY - rect.top;
+
+  if (activeDrawTool === 'measure' && pendingPoint) {
+    const curPt = pixelToChartCoord(curX, curY, false);
+    if (curPt) {
+      measurePreview = { p1: pendingPoint, p2: curPt };
+      renderDrawings();
+    }
+    return;
+  }
+
+  if (!dragState) return;
+  const list = loadDrawingsList();
+  const idx = list.findIndex(x => x.id === dragState.id);
+  if (idx === -1) return;
+
+  const item = list[idx];
+  const useTickSnap = ['hline', 'rr'].includes(item.type);
+
+  // Dragging handles specifically for Long R:R (TP, Entry, SL, Width)
+  if (item.type === 'rr') {
+    const pt = pixelToChartCoord(curX, curY, true);
+    if (!pt) return;
+    const tick = getIDXTickSize(item.entryPrice);
+
+    if (dragState.mode === 'rr_tp') {
+      item.tpPrice = Math.max(item.entryPrice + tick, pt.price);
+      item.p2.logical = pt.logical;
+    } else if (dragState.mode === 'rr_sl') {
+      item.slPrice = Math.min(item.entryPrice - tick, pt.price);
+      item.p2.logical = pt.logical;
+    } else if (dragState.mode === 'rr_entry') {
+      const clampedEntry = Math.min(item.tpPrice - tick, Math.max(item.slPrice + tick, pt.price));
+      item.entryPrice = clampedEntry;
+    } else if (dragState.mode === 'move') {
+      const startPt = pixelToChartCoord(dragState.startX, dragState.startY, false);
+      const curRaw = pixelToChartCoord(curX, curY, false);
+      if (startPt && curRaw) {
+        const dLogical = curRaw.logical - startPt.logical;
+        const dPrice = curRaw.price - startPt.price;
+        item.p1.logical = Number((dragState.origP1.logical + dLogical).toFixed(2));
+        item.p2.logical = Number((dragState.origP2.logical + dLogical).toFixed(2));
+        item.entryPrice = snapToIDXTick(dragState.origEntry + dPrice);
+        item.tpPrice = snapToIDXTick(dragState.origTp + dPrice);
+        item.slPrice = snapToIDXTick(dragState.origSl + dPrice);
+      }
+    }
+    saveDrawingsList(list);
+    renderDrawings();
+    return;
+  }
+
+  if (dragState.mode === 'p1') {
+    const pt = pixelToChartCoord(curX, curY, useTickSnap);
+    if (pt) item.p1 = pt;
+  } else if (dragState.mode === 'p2') {
+    const pt = pixelToChartCoord(curX, curY, useTickSnap);
+    if (pt) item.p2 = pt;
+  } else if (dragState.mode === 'move') {
+    const startPt = pixelToChartCoord(dragState.startX, dragState.startY, false);
+    const curPt = pixelToChartCoord(curX, curY, false);
+    if (startPt && curPt) {
+      const dLogical = curPt.logical - startPt.logical;
+      const dPrice = curPt.price - startPt.price;
+
+      const newLog1 = Number((dragState.origP1.logical + dLogical).toFixed(2));
+      const b1 = Math.round(newLog1);
+      const rawP1 = dragState.origP1.price + dPrice;
+      item.p1 = {
+        logical: newLog1,
+        time: (b1 >= 0 && b1 < currentChartData.candles.length) ? currentChartData.candles[b1].time : null,
+        price: useTickSnap ? snapToIDXTick(rawP1) : Number(rawP1.toFixed(2))
+      };
+
+      if (dragState.origP2) {
+        const newLog2 = Number((dragState.origP2.logical + dLogical).toFixed(2));
+        const b2 = Math.round(newLog2);
+        const rawP2 = dragState.origP2.price + dPrice;
+        item.p2 = {
+          logical: newLog2,
+          time: (b2 >= 0 && b2 < currentChartData.candles.length) ? currentChartData.candles[b2].time : null,
+          price: useTickSnap ? snapToIDXTick(rawP2) : Number(rawP2.toFixed(2))
+        };
+      }
+    }
+  }
+  saveDrawingsList(list);
+  renderDrawings();
+});
+
+window.addEventListener('pointerup', () => {
+  if (dragState) {
+    dragState = null;
+    if (activeDrawTool === 'cursor') svgCanvas.style.pointerEvents = 'none';
+  }
+});
+
+document.getElementById('htf-chart-container').addEventListener('click', (e) => {
+  if (e.shiftKey && activeDrawTool === 'cursor') {
+    setDrawTool('measure');
+    const rect = svgCanvas.getBoundingClientRect();
+    pendingPoint = pixelToChartCoord(e.clientX - rect.left, e.clientY - rect.top, false);
+    return;
+  }
+  if (activeDrawTool === 'cursor' && selectedDrawId) deselectDrawing();
+});
+
+svgCanvas.addEventListener('click', (e) => {
+  if (activeDrawTool === 'cursor') return;
+  const rect = svgCanvas.getBoundingClientRect();
+  const useTickSnap = ['hline', 'rr'].includes(activeDrawTool);
+  const pt = pixelToChartCoord(e.clientX - rect.left, e.clientY - rect.top, useTickSnap);
+  if (!pt) return;
+
+  if (activeDrawTool === 'measure') {
+    if (!pendingPoint) {
+      pendingPoint = pt;
+      document.getElementById('draw-hint-text').textContent = 'Klik titik kedua untuk mengunci pengukuran (atau klik lagi untuk reset)...';
+    } else {
+      pendingPoint = null;
+      measurePreview = null;
+      setDrawTool('cursor');
+    }
+    return;
+  }
+
+  const list = loadDrawingsList();
+  const newId = 'obj_' + Date.now();
+
+  if (activeDrawTool === 'hline' || activeDrawTool === 'vline') {
+    list.push({ id: newId, type: activeDrawTool, p1: pt, color: defaultDrawColor, width: 1.5, dash: '5 3' });
+    saveDrawingsList(list);
+    setDrawTool('cursor');
+    selectDrawing(newId);
+    return;
+  }
+  if (activeDrawTool === 'text') {
+    const txt = prompt('Catatan analisis:');
+    if (txt && txt.trim()) {
+      list.push({ id: newId, type: 'text', p1: pt, text: txt.trim(), color: defaultDrawColor, width: 1.5, dash: '' });
+      saveDrawingsList(list);
+      setDrawTool('cursor');
+      selectDrawing(newId);
+    } else {
+      setDrawTool('cursor');
+    }
+    return;
+  }
+
+  if (!pendingPoint) {
+    pendingPoint = pt;
+    if (activeDrawTool === 'rr') {
+      document.getElementById('draw-hint-text').textContent = 'Klik titik kedua untuk lebar area R:R (lalu geser TP/Entry/SL bebas)...';
+    } else {
+      document.getElementById('draw-hint-text').textContent = 'Klik titik kedua pada chart...';
+    }
+  } else {
+    if (activeDrawTool === 'rr') {
+      // Independent Long R:R initialization: Entry at first click, initial TP & SL customizable freely
+      const entryP = snapToIDXTick(pendingPoint.price);
+      const tick = getIDXTickSize(entryP);
+      const clickedP = snapToIDXTick(pt.price);
+      let initSl = clickedP < entryP ? clickedP : snapToIDXTick(entryP * 0.96);
+      if (initSl >= entryP) initSl = entryP - tick * 2;
+      const riskDist = Math.max(tick * 2, entryP - initSl);
+      const initTp = clickedP > entryP ? clickedP : snapToIDXTick(entryP + riskDist * 2.5);
+
+      list.push({
+        id: newId,
+        type: 'rr',
+        p1: { logical: Math.min(pendingPoint.logical, pt.logical), price: entryP },
+        p2: { logical: Math.max(pendingPoint.logical + 6, pt.logical), price: initTp },
+        entryPrice: entryP,
+        tpPrice: initTp,
+        slPrice: initSl,
+        color: defaultDrawColor,
+        width: 1.5,
+        dash: ''
+      });
+    } else {
+      list.push({ id: newId, type: activeDrawTool, p1: pendingPoint, p2: pt, color: defaultDrawColor, width: 1.8, dash: '' });
+    }
+    saveDrawingsList(list);
+    pendingPoint = null;
+    setDrawTool('cursor');
+    selectDrawing(newId);
+  }
+});
+
+function renderDrawings() {
+  svgCanvas.innerHTML = '';
+
+  if (measurePreview) {
+    const a = chartCoordToPixel(measurePreview.p1);
+    const b = chartCoordToPixel(measurePreview.p2);
+    if (a && b) {
+      const rx = Math.min(a.x, b.x), ry = Math.min(a.y, b.y);
+      const rw = Math.abs(b.x - a.x), rh = Math.abs(b.y - a.y);
+      const dPrice = measurePreview.p2.price - measurePreview.p1.price;
+      const dPct = ((dPrice / measurePreview.p1.price) * 100).toFixed(2);
+      const dBars = Math.abs(Math.round(measurePreview.p2.logical - measurePreview.p1.logical));
+      const col = dPrice >= 0 ? '#4af6c3' : '#ff433d';
+      const label = `${dPrice >= 0 ? '+' : ''}${dPrice.toFixed(0)} (${dPrice >= 0 ? '+' : ''}${dPct}%) | ${dBars} bars`;
+      svgCanvas.innerHTML += `
+        <rect x="${rx}" y="${ry}" width="${rw}" height="${rh}" fill="${col}22" stroke="${col}" stroke-width="1.2" stroke-dasharray="4 3"/>
+        <rect x="${rx}" y="${Math.max(4, ry - 22)}" width="${label.length * 6.8 + 12}" height="18" rx="2" fill="#090b0f" stroke="${col}" stroke-width="1"/>
+        <text x="${rx + 6}" y="${Math.max(16, ry - 10)}" fill="${col}" font-size="10" font-weight="700">${label}</text>
+      `;
+    }
+  }
+
+  if (hideAllDrawings) return;
+  const list = loadDrawingsList(), w = svgCanvas.clientWidth, h = svgCanvas.clientHeight;
+
+  list.forEach(item => {
+    const a = chartCoordToPixel(item.p1);
+    if (!a) return;
+    const col = item.color || '#fb8b1e';
+    const sw = item.width || 1.5;
+    const dash = item.dash || '';
+    const isSel = item.id === selectedDrawId;
+    const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+    g.style.pointerEvents = 'all';
+    g.style.cursor = 'move';
+    g.addEventListener('pointerdown', (e) => handleObjPointerDown(e, item.id, 'move'));
+
+    if (item.type === 'hline') {
+      const snappedP = snapToIDXTick(item.p1.price);
+      g.innerHTML = `
+        <line x1="0" y1="${a.y}" x2="${w}" y2="${a.y}" stroke="transparent" stroke-width="14"/>
+        <line x1="0" y1="${a.y}" x2="${w}" y2="${a.y}" stroke="${col}" stroke-width="${sw}" stroke-dasharray="${dash}"/>
+        <rect x="${w - 86}" y="${a.y - 14}" width="80" height="14" rx="2" fill="#090b0f" stroke="${col}" stroke-width="0.8"/>
+        <text x="${w - 82}" y="${a.y - 4}" fill="${col}" font-size="9.5" font-weight="700">Rp ${snappedP.toLocaleString('id-ID')}</text>
+      `;
+      if (isSel) g.innerHTML += `<circle cx="${w / 2}" cy="${a.y}" r="5" fill="#ffffff" stroke="#fb8b1e" stroke-width="2"/>`;
+    } else if (item.type === 'vline') {
+      g.innerHTML = `
+        <line x1="${a.x}" y1="0" x2="${a.x}" y2="${h}" stroke="transparent" stroke-width="14"/>
+        <line x1="${a.x}" y1="0" x2="${a.x}" y2="${h}" stroke="${col}" stroke-width="${sw}" stroke-dasharray="${dash}"/>
+      `;
+      if (isSel) g.innerHTML += `<circle cx="${a.x}" cy="${h / 2}" r="5" fill="#ffffff" stroke="#fb8b1e" stroke-width="2"/>`;
+    } else if (item.type === 'text') {
+      g.innerHTML = `
+        <rect x="${a.x - 4}" y="${a.y - 13}" width="${item.text.length * 7.2 + 8}" height="18" fill="${isSel ? 'rgba(251,139,30,0.18)' : 'transparent'}" stroke="${isSel ? '#fb8b1e' : 'none'}" rx="2"/>
+        <text x="${a.x}" y="${a.y}" fill="${col}" font-size="11" font-weight="700">${item.text}</text>
+      `;
+    } else if (item.type === 'rr') {
+      // Backward compatibility for older saved R:R drawings
+      const entryP = snapToIDXTick(item.entryPrice ?? ((item.p1.price + item.p2.price) / 2));
+      const tpP = snapToIDXTick(item.tpPrice ?? Math.max(item.p1.price, item.p2.price));
+      const slP = snapToIDXTick(item.slPrice ?? Math.min(item.p1.price, item.p2.price));
+      item.entryPrice = entryP; item.tpPrice = tpP; item.slPrice = slP;
+
+      const xStart = mainChart.timeScale().logicalToCoordinate(item.p1.logical);
+      const xEnd = mainChart.timeScale().logicalToCoordinate(item.p2.logical);
+      const tpY = candleSeries.priceToCoordinate(tpP);
+      const entryY = candleSeries.priceToCoordinate(entryP);
+      const slY = candleSeries.priceToCoordinate(slP);
+      if (xStart === null || xEnd === null || tpY === null || entryY === null || slY === null) return;
+
+      const x1 = Math.min(xStart, xEnd);
+      const rw = Math.max(115, Math.abs(xEnd - xStart));
+      const x2 = x1 + rw;
+
+      const riskPerShare = Math.max(1, entryP - slP);
+      const rewardPerShare = Math.max(0, tpP - entryP);
+      const rrRatio = (rewardPerShare / riskPerShare).toFixed(2);
+      const slPct = (((entryP - slP) / entryP) * 100).toFixed(2);
+      const tpPct = (((tpP - entryP) / entryP) * 100).toFixed(2);
+
+      // Lot-based calculation (1 Lot = 100 Lembar)
+      const lots = tradeLotSize;
+      const shares = lots * 100;
+      const totalModal = shares * entryP;
+      const totalProfit = shares * rewardPerShare;
+      const totalLoss = shares * riskPerShare;
+
+      const topH = Math.max(2, entryY - tpY);
+      const botH = Math.max(2, slY - entryY);
+      const boxW = Math.max(rw, 265);
+
+      const line1 = `R:R 1 : ${rrRatio}  |  ${lots.toLocaleString('id-ID')} Lot (Modal: ${formatRupiahCompact(totalModal)})`;
+      const line2 = `TP ${tpP} (+${tpPct}% / +${formatRupiahCompact(totalProfit)})  |  SL ${slP} (-${slPct}% / -${formatRupiahCompact(totalLoss)})`;
+
+      g.innerHTML = `
+        <rect x="${x1}" y="${tpY}" width="${rw}" height="${topH}" fill="#4af6c328" stroke="#4af6c3" stroke-width="1.2"/>
+        <rect x="${x1}" y="${entryY}" width="${rw}" height="${botH}" fill="#ff433d28" stroke="#ff433d" stroke-width="1.2"/>
+        <line x1="${x1}" y1="${entryY}" x2="${x2}" y2="${entryY}" stroke="#fb8b1e" stroke-width="1.6"/>
+        <rect x="${x1}" y="${Math.max(4, tpY - 32)}" width="${boxW}" height="30" rx="2" fill="#090b0f" stroke="#fb8b1e" stroke-width="1"/>
+        <text x="${x1 + 6}" y="${Math.max(16, tpY - 19)}" fill="#fb8b1e" font-size="9.5" font-weight="700">${line1}</text>
+        <text x="${x1 + 6}" y="${Math.max(27, tpY - 7)}" fill="#f0f4f8" font-size="8.5">${line2}</text>
+      `;
+
+      // 3 Independent Drag Handles (TP Top, Entry Middle, SL Bottom) when selected
+      if (isSel) {
+        const makeHandle = (cx, cy, fillCol, modeName, titleTxt) => {
+          const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+          c.setAttribute('cx', cx); c.setAttribute('cy', cy); c.setAttribute('r', '6');
+          c.setAttribute('fill', fillCol); c.setAttribute('stroke', '#ffffff'); c.setAttribute('stroke-width', '2');
+          c.style.cursor = 'ns-resize';
+          const t = document.createElementNS('http://www.w3.org/2000/svg', 'title');
+          t.textContent = titleTxt;
+          c.appendChild(t);
+          c.addEventListener('pointerdown', (e) => handleObjPointerDown(e, item.id, modeName));
+          return c;
+        };
+        g.appendChild(makeHandle(x2, tpY, '#4af6c3', 'rr_tp', 'Geser Target Profit (TP)'));
+        g.appendChild(makeHandle(x1, entryY, '#fb8b1e', 'rr_entry', 'Geser Harga Entry'));
+        g.appendChild(makeHandle(x2, slY, '#ff433d', 'rr_sl', 'Geser Stop Loss (SL)'));
+      }
+    } else if (item.p2) {
+      const b = chartCoordToPixel(item.p2);
+      if (!b) return;
+
+      if (item.type === 'trendline') {
+        g.innerHTML = `
+          <line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="transparent" stroke-width="14"/>
+          <line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="${col}" stroke-width="${sw}" stroke-dasharray="${dash}"/>
+        `;
+      } else if (item.type === 'extline') {
+        const dx = b.x - a.x, dy = b.y - a.y, sc = dx !== 0 ? (w - a.x) / dx : 1;
+        g.innerHTML = `
+          <line x1="${a.x}" y1="${a.y}" x2="${w}" y2="${a.y + dy * sc}" stroke="transparent" stroke-width="14"/>
+          <line x1="${a.x}" y1="${a.y}" x2="${w}" y2="${a.y + dy * sc}" stroke="${col}" stroke-width="${sw}" stroke-dasharray="${dash}"/>
+        `;
+      } else if (item.type === 'rect') {
+        const rx = Math.min(a.x, b.x), ry = Math.min(a.y, b.y), rw = Math.abs(b.x - a.x), rh = Math.abs(b.y - a.y);
+        g.innerHTML = `<rect x="${rx}" y="${ry}" width="${rw}" height="${rh}" fill="${col}26" stroke="${col}" stroke-width="${sw}" stroke-dasharray="${dash}"/>`;
+      } else if (item.type === 'fib') {
+        const x1 = Math.min(a.x, b.x), x2 = Math.max(a.x, b.x, a.x + 120);
+        let fibHtml = `<rect x="${x1}" y="${Math.min(a.y, b.y)}" width="${x2 - x1}" height="${Math.abs(b.y - a.y)}" fill="transparent"/>`;
+        [0, 0.236, 0.382, 0.5, 0.618, 0.705, 0.786, 1].forEach(lvl => {
+          const yL = a.y + (b.y - a.y) * lvl;
+          const snappedFib = snapToIDXTick(item.p1.price + (item.p2.price - item.p1.price) * lvl);
+          fibHtml += `<line x1="${x1}" y1="${yL}" x2="${x2}" y2="${yL}" stroke="${col}" stroke-width="1" stroke-opacity="0.85"/><text x="${x1 + 4}" y="${yL - 2}" fill="${col}" font-size="9" font-weight="600">${lvl} (${snappedFib})</text>`;
+        });
+        g.innerHTML = fibHtml;
+      }
+
+      if (isSel) {
+        const h1 = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+        h1.setAttribute('cx', a.x); h1.setAttribute('cy', a.y); h1.setAttribute('r', '5.5');
+        h1.setAttribute('fill', '#ffffff'); h1.setAttribute('stroke', '#fb8b1e'); h1.setAttribute('stroke-width', '2');
+        h1.style.cursor = 'nwse-resize';
+        h1.addEventListener('pointerdown', (e) => handleObjPointerDown(e, item.id, 'p1'));
+
+        const h2 = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+        h2.setAttribute('cx', b.x); h2.setAttribute('cy', b.y); h2.setAttribute('r', '5.5');
+        h2.setAttribute('fill', '#ffffff'); h2.setAttribute('stroke', '#fb8b1e'); h2.setAttribute('stroke-width', '2');
+        h2.style.cursor = 'nwse-resize';
+        h2.addEventListener('pointerdown', (e) => handleObjPointerDown(e, item.id, 'p2'));
+
+        g.appendChild(h1);
+        g.appendChild(h2);
+      }
+    }
+    svgCanvas.appendChild(g);
+  });
+}
+
+// ==========================================
+// 7. INSTANT CHART SCREENSHOT TO CLIPBOARD
+// ==========================================
+async function captureChartScreenshot() {
+  try {
+    const chartCanvas = mainChart.takeScreenshot();
+    const outCanvas = document.createElement('canvas');
+    outCanvas.width = chartCanvas.width;
+    outCanvas.height = chartCanvas.height;
+    const ctx = outCanvas.getContext('2d');
+
+    ctx.drawImage(chartCanvas, 0, 0);
+
+    const svgData = new XMLSerializer().serializeToString(svgCanvas);
+    const svgBlob = new Blob([svgData], { type: 'image/svg+xml;charset=utf-8' });
+    const url = URL.createObjectURL(svgBlob);
+    const img = new Image();
+    img.onload = () => {
+      ctx.drawImage(img, 0, 0, outCanvas.width, outCanvas.height);
+      URL.revokeObjectURL(url);
+
+      ctx.fillStyle = '#fb8b1e';
+      ctx.font = 'bold 13px "JetBrains Mono", monospace';
+      ctx.fillText(`GOZI TERMINAL | ${currentTicker} (${activeChartTF.toUpperCase()})`, 14, 22);
+
+      outCanvas.toBlob(async (blob) => {
+        try {
+          await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
+          showToast('Screenshot chart disalin ke Clipboard! (Siap Ctrl+V)');
+        } catch {
+          const link = document.createElement('a');
+          link.download = `${currentTicker}_${activeChartTF}.png`;
+          link.href = outCanvas.toDataURL('image/png');
+          link.click();
+          showToast('Gambar chart diunduh!');
+        }
+      }, 'image/png');
+    };
+    img.src = url;
+  } catch (err) {
+    console.error(err);
+    showToast('Gagal mengambil screenshot.');
+  }
+}
+
+// ==========================================
+// 8. SCREENER (2 TABS, PINNING, FULL SCREEN, BEARISH CRT AVOID)
+// ==========================================
+function toggleScreenerDrawer() {
+  const drawer = document.getElementById('screener-drawer');
+  drawer.classList.toggle('hidden');
+  if (drawer.classList.contains('hidden') && isScreenerFullscreen) {
+    isScreenerFullscreen = false;
+    applyScreenerLayout();
+  }
+  setTimeout(() => { resizeAllCharts(); zoomChart(85); }, 40);
+}
+
+function quickOpenFilter(preset) {
+  const drawer = document.getElementById('screener-drawer');
+  if (drawer.classList.contains('hidden')) drawer.classList.remove('hidden');
+  switchScreenerTab('screener');
+  resetFilters();
+  if (preset === 'BEAR_CRT') {
+    document.getElementById('flt-crt').value = 'BEAR_CRT';
+    document.getElementById('chk-hide-bear-crt').checked = false;
+  }
+  renderStockList();
+}
+
+function toggleScreenerFullscreen() {
+  isScreenerFullscreen = !isScreenerFullscreen;
+  applyScreenerLayout();
+}
+
+function applyScreenerLayout() {
+  const drawer = document.getElementById('screener-drawer');
+  const chartSec = document.getElementById('chart-section');
+  const lbl = document.getElementById('lbl-scr-full');
+
+  if (isScreenerFullscreen) {
+    chartSec.classList.add('hidden');
+    drawer.classList.remove('sm:w-[510px]', 'border-l');
+    drawer.classList.add('w-full');
+    lbl.textContent = 'Exit Full';
+  } else {
+    chartSec.classList.remove('hidden');
+    drawer.classList.remove('w-full');
+    drawer.classList.add('w-full', 'sm:w-[510px]', 'border-l');
+    lbl.textContent = 'Full Screen';
+    setTimeout(() => { resizeAllCharts(); zoomChart(85); }, 40);
+  }
+  renderStockList();
+}
+
+function switchScreenerTab(tab) {
+  activeScreenerTab = tab;
+  const tabAll = document.getElementById('tab-all');
+  const tabScr = document.getElementById('tab-screener');
+  const panelAll = document.getElementById('panel-all-search');
+  const panelScr = document.getElementById('panel-screener-filters');
+
+  if (tab === 'all') {
+    tabAll.style.borderColor = 'var(--accent)'; tabAll.style.color = 'var(--accent)';
+    tabScr.style.borderColor = 'transparent'; tabScr.style.color = 'var(--text-muted)';
+    panelAll.classList.remove('hidden');
+    panelScr.classList.add('hidden');
+  } else {
+    tabScr.style.borderColor = 'var(--accent)'; tabScr.style.color = 'var(--accent)';
+    tabAll.style.borderColor = 'transparent'; tabAll.style.color = 'var(--text-muted)';
+    panelScr.classList.remove('hidden');
+    panelAll.classList.add('hidden');
+  }
+  renderStockList();
+}
+
+function selectTimeframe(tf) {
+  activeChartTF = tf;
+  document.querySelectorAll('.tf-btn').forEach(b => {
+    b.classList.remove('t-accent-bg', 'font-bold');
+    b.classList.add('t-text-muted', 'font-semibold');
+  });
+  const b = document.getElementById(`btn-tf-${tf}`);
+  if (b) { b.classList.remove('t-text-muted', 'font-semibold'); b.classList.add('t-accent-bg', 'font-bold'); }
+  loadHTFChart(currentTicker, tf);
+}
+
+function setScreenerTF(tf) {
+  screenerTF = tf;
+  ['1d', '1w', '1m'].forEach(t => {
+    const btn = document.getElementById(`scr-tf-${t}`);
+    btn.className = t === tf ? 'px-2 py-0.5 text-[11px] font-bold rounded-xs t-accent-bg' : 'px-2 py-0.5 text-[11px] font-semibold rounded-xs t-bg-sub t-text-muted';
+  });
+  renderStockList();
+}
+
+function togglePinTicker(e, ticker) {
+  e.stopPropagation();
+  if (pinnedTickers.includes(ticker)) pinnedTickers = pinnedTickers.filter(t => t !== ticker);
+  else pinnedTickers.push(ticker);
+  localStorage.setItem('gozi_pinned_tickers', JSON.stringify(pinnedTickers));
+  renderStockList();
+}
+
+function resetFilters() {
+  ['flt-ticker', 'flt-min-price', 'flt-max-price', 'flt-min-tx'].forEach(id => document.getElementById(id).value = '');
+  ['flt-crt', 'flt-ma', 'flt-stoch', 'flt-rsi', 'flt-vol', 'flt-beta', 'flt-smc'].forEach(id => document.getElementById(id).value = 'ALL');
+  document.getElementById('chk-hide-bear-crt').checked = false;
+  document.getElementById('flt-sort').value = 'TICKER_ASC';
+  renderStockList();
+}
+
+function sortStockArray(list, sortKey) {
+  if (sortKey === 'TICKER_ASC') list.sort((a, b) => a.ticker.localeCompare(b.ticker));
+  else if (sortKey === 'TX_DESC') list.sort((a, b) => (b.tx_miliar || 0) - (a.tx_miliar || 0));
+  else if (sortKey === 'VOL_DESC') list.sort((a, b) => (b.vol_ratio || 0) - (a.vol_ratio || 0));
+  else if (sortKey === 'BETA_ASC') list.sort((a, b) => (a.beta ?? 99) - (b.beta ?? 99));
+  else if (sortKey === 'PRICE_ASC') list.sort((a, b) => a.close - b.close);
+  else if (sortKey === 'PRICE_DESC') list.sort((a, b) => b.close - a.close);
+  else if (sortKey === 'CHG_DESC') list.sort((a, b) => b.change_pct - a.change_pct);
+  else if (sortKey === 'STOCH_ASC') list.sort((a, b) => a.stoch_k - b.stoch_k);
+}
+
+function renderStockList() {
+  if (!screenerData?.[screenerTF]) return;
+  const rawAll = Object.values(screenerData[screenerTF].all_data || {});
+  document.getElementById('count-all').textContent = rawAll.length;
+
+  let list = [...rawAll];
+
+  if (activeScreenerTab === 'all') {
+    const q = document.getElementById('all-quick-search').value.trim().toUpperCase();
+    const s = document.getElementById('all-sort').value;
+    if (q) list = list.filter(x => x.ticker.includes(q));
+    sortStockArray(list, s);
+    document.getElementById('count-filtered').textContent = rawAll.length;
+    document.getElementById('top-scr-count').textContent = list.length;
+  } else {
+    const q = document.getElementById('flt-ticker').value.trim().toUpperCase();
+    const minP = parseFloat(document.getElementById('flt-min-price').value);
+    const maxP = parseFloat(document.getElementById('flt-max-price').value);
+    const minTx = parseFloat(document.getElementById('flt-min-tx').value);
+    const fCrt = document.getElementById('flt-crt').value;
+    const fMa = document.getElementById('flt-ma').value;
+    const fSt = document.getElementById('flt-stoch').value;
+    const fRsi = document.getElementById('flt-rsi').value;
+    const fVol = document.getElementById('flt-vol').value;
+    const fBeta = document.getElementById('flt-beta').value;
+    const fSmc = document.getElementById('flt-smc').value;
+    const hideBear = document.getElementById('chk-hide-bear-crt').checked;
+    const fSort = document.getElementById('flt-sort').value;
+
+    if (q) list = list.filter(x => x.ticker.includes(q));
+    if (!isNaN(minP)) list = list.filter(x => x.close >= minP);
+    if (!isNaN(maxP)) list = list.filter(x => x.close <= maxP);
+    if (!isNaN(minTx)) list = list.filter(x => (x.tx_miliar || 0) >= minTx);
+    if (hideBear) list = list.filter(x => !x.crt_bear);
+
+    if (fCrt === 'BULL_ALL') list = list.filter(x => x.crt_bull);
+    else if (fCrt === 'CONFIRMED') list = list.filter(x => x.crt_bull && x.crt_status === 'CONFIRMED');
+    else if (fCrt === 'POTENTIAL') list = list.filter(x => x.crt_bull && x.crt_status === 'POTENTIAL');
+    else if (fCrt === 'BEAR_CRT') list = list.filter(x => x.crt_bear);
+
+    if (fMa === 'ABOVE_20') list = list.filter(x => x.above_ma20);
+    else if (fMa === 'ABOVE_50') list = list.filter(x => x.above_ma50);
+    else if (fMa === 'ABOVE_BOTH') list = list.filter(x => x.above_ma20 && x.above_ma50);
+    else if (fMa === 'NEAR_MA20') list = list.filter(x => Math.abs(x.dist_ma20 || 99) <= 2.0);
+    else if (fMa === 'BELOW_20') list = list.filter(x => x.ma20 > 0 && x.close < x.ma20);
+
+    if (fSt === 'OS_CROSS') list = list.filter(x => x.stoch_os_cross);
+    else if (fSt === 'OS_ZONE') list = list.filter(x => x.stoch_k <= 20);
+    else if (fSt === 'OB_ZONE') list = list.filter(x => x.stoch_k >= 80);
+
+    if (fRsi === 'OS') list = list.filter(x => (x.rsi14 || 50) <= 30);
+    else if (fRsi === 'MID') list = list.filter(x => (x.rsi14 || 50) >= 40 && (x.rsi14 || 50) <= 60);
+    else if (fRsi === 'OB') list = list.filter(x => (x.rsi14 || 50) >= 70);
+
+    if (fVol === '2X') list = list.filter(x => (x.vol_ratio || 0) >= 2.0);
+    else if (fVol === '3X') list = list.filter(x => (x.vol_ratio || 0) >= 3.0);
+
+    if (fBeta === 'NEG') list = list.filter(x => x.beta !== null && x.beta !== undefined && x.beta < 0);
+    else if (fBeta === 'LOW') list = list.filter(x => x.beta !== null && x.beta !== undefined && x.beta < 0.5);
+    else if (fBeta === 'HIGH') list = list.filter(x => x.beta !== null && x.beta !== undefined && x.beta > 1.2);
+
+    if (fSmc === 'BULL_FVG') list = list.filter(x => x.fvg === 'BULL FVG');
+    else if (fSmc === 'BEAR_FVG') list = list.filter(x => x.fvg === 'BEAR FVG');
+    else if (fSmc === 'SSL_SWEEP') list = list.filter(x => x.sweep === 'SSL SWEEP');
+    else if (fSmc === 'BSL_SWEEP') list = list.filter(x => x.sweep === 'BSL SWEEP');
+
+    sortStockArray(list, fSort);
+
+    document.getElementById('count-filtered').textContent = list.length;
+    document.getElementById('top-scr-count').textContent = list.length;
+  }
+
+  list.sort((a, b) => (pinnedTickers.includes(b.ticker) ? 1 : 0) - (pinnedTickers.includes(a.ticker) ? 1 : 0));
+  renderedTickersList = list.map(x => x.ticker);
+
+  const hdr = document.getElementById('table-header-row');
+  if (isScreenerFullscreen) {
+    hdr.innerHTML = `
+      <div class="col-span-2">Ticker / Status</div>
+      <div class="col-span-1 text-right">Price</div>
+      <div class="col-span-1 text-right">%Chg</div>
+      <div class="col-span-1 text-right">Tx (M)</div>
+      <div class="col-span-1 text-right">Vol/MA20</div>
+      <div class="col-span-1 text-right">Beta</div>
+      <div class="col-span-1 text-right">MA20</div>
+      <div class="col-span-1 text-right">RSI14</div>
+      <div class="col-span-1 text-right">Stoch</div>
+      <div class="col-span-2 text-right">CRT / SMC</div>
+    `;
+  } else {
+    hdr.innerHTML = `
+      <div class="col-span-5">Ticker / Radar</div>
+      <div class="col-span-3 text-right">Price / Chg</div>
+      <div class="col-span-2 text-right">Tx / Vol</div>
+      <div class="col-span-2 text-right">Beta / St</div>
+    `;
+  }
+
+  const container = document.getElementById('stock-list');
+  if (!list.length) {
+    container.innerHTML = `<div class="p-8 text-center text-xs t-text-muted">Tidak ada emiten yang cocok dengan filter.</div>`;
+    return;
+  }
+
+  container.innerHTML = list.map(item => {
+    const sel = item.ticker === currentTicker;
+    const isPin = pinnedTickers.includes(item.ticker);
+    const chgCol = item.change_pct >= 0 ? 'var(--bull)' : 'var(--bear)';
+    const sign = item.change_pct > 0 ? '+' : '';
+
+    let pill = '';
+    if (item.crt_bear) {
+      pill = `<span class="text-[9px] font-bold px-1.5 py-0.2 rounded-xs" style="background:rgba(255,67,61,0.22);color:var(--bear)">⚠️ AVOID</span>`;
+    } else if (item.crt_status === 'POTENTIAL') {
+      pill = `<span class="text-[9px] font-bold px-1.5 py-0.2 rounded-xs" style="background:rgba(251,139,30,0.2);color:#fb8b1e">POTENTIAL</span>`;
+    } else if (item.crt_status === 'CONFIRMED') {
+      pill = `<span class="text-[9px] font-bold px-1.5 py-0.2 rounded-xs" style="background:rgba(74,246,195,0.2);color:var(--bull)">CONFIRMED</span>`;
+    }
+
+    const smcTags = [item.fvg, item.sweep].filter(Boolean).join(' · ');
+    const subInfo = item.crt_sig
+      ? `${item.crt_sig}${smcTags ? ' | ' + smcTags : ''}`
+      : (smcTags || screenerTF.toUpperCase());
+
+    const volRatio = item.vol_ratio || 1;
+    const volBadge = volRatio >= 2.0 ? `<span style="color:var(--accent)" class="font-bold">${volRatio.toFixed(1)}x</span>` : `${volRatio.toFixed(1)}x`;
+    const betaStr = (item.beta !== null && item.beta !== undefined) ? item.beta.toFixed(2) : '-';
+
+    const onSelectRow = `currentTicker='${item.ticker}'; if(isScreenerFullscreen){isScreenerFullscreen=false;applyScreenerLayout();} selectTimeframe('${screenerTF}'); renderStockList();`;
+    const pinBtn = `<button onclick="togglePinTicker(event, '${item.ticker}')" class="mr-1.5 t-text-muted hover:opacity-100" title="Pin ke Atas"><svg class="w-3 h-3 ${isPin ? 'fill-[#fb8b1e] text-[#fb8b1e]' : ''}" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></button>`;
+
+    if (isScreenerFullscreen) {
+      return `
+      <div onclick="${onSelectRow}" class="grid grid-cols-12 items-center px-3 py-2 cursor-pointer t-row text-xs tabular-nums ${sel ? 't-row-active' : ''}">
+        <div class="col-span-2 font-bold t-accent-text flex items-center">${pinBtn}<span>${item.ticker}</span><span class="ml-1.5">${pill}</span></div>
+        <div class="col-span-1 text-right font-bold t-text-main">${item.close.toLocaleString('id-ID')}</div>
+        <div class="col-span-1 text-right font-semibold" style="color:${chgCol}">${sign}${item.change_pct}%</div>
+        <div class="col-span-1 text-right t-text-muted">${(item.tx_miliar || 0).toFixed(1)}B</div>
+        <div class="col-span-1 text-right t-text-muted">${volBadge}</div>
+        <div class="col-span-1 text-right t-text-main">${betaStr}</div>
+        <div class="col-span-1 text-right t-text-main">${item.ma20 ? item.ma20.toLocaleString('id-ID') : '-'}</div>
+        <div class="col-span-1 text-right t-text-main">${item.rsi14 ?? '-'}</div>
+        <div class="col-span-1 text-right t-text-muted">${item.stoch_k}/${item.stoch_d}</div>
+        <div class="col-span-2 text-right text-[10px] t-text-main truncate">${subInfo}</div>
+      </div>`;
+    }
+
+    return `
+    <div onclick="${onSelectRow}" class="grid grid-cols-12 items-center px-3 py-2 cursor-pointer t-row ${sel ? 't-row-active' : ''}">
+      <div class="col-span-5 flex items-center">
+        ${pinBtn}
+        <div class="min-w-0">
+          <div class="font-bold text-xs t-accent-text flex items-center space-x-1.5"><span>${item.ticker}</span>${pill}</div>
+          <div class="text-[9.5px] t-text-muted truncate" style="${item.crt_bear ? 'color:var(--bear)' : ''}">${subInfo}</div>
+        </div>
+      </div>
+      <div class="col-span-3 text-right tabular-nums">
+        <div class="text-xs font-bold t-text-main">${item.close.toLocaleString('id-ID')}</div>
+        <div class="text-[10px] font-semibold" style="color:${chgCol}">${sign}${item.change_pct}%</div>
+      </div>
+      <div class="col-span-2 text-right text-[10px] t-text-muted tabular-nums">
+        <div>${(item.tx_miliar || 0).toFixed(1)}B</div>
+        <div>${volBadge}</div>
+      </div>
+      <div class="col-span-2 text-right text-[10px] tabular-nums">
+        <div class="t-text-main">β ${betaStr}</div>
+        <div class="t-text-muted">K ${item.stoch_k}</div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// ==========================================
+// 9. KEYBOARD NAVIGATION (↑ / ↓ / SPACE / DEL / ESC)
+// ==========================================
+document.getElementById('top-ticker-input').addEventListener('keydown', (e) => {
+  if (e.key === 'Enter') {
+    const v = e.target.value.trim().toUpperCase();
+    if (v.length >= 4) { currentTicker = v; selectTimeframe(activeChartTF); renderStockList(); }
+  }
+});
+
+window.addEventListener('keydown', (e) => {
+  if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return;
+
+  if (e.key === 'Escape') {
+    setDrawTool('cursor');
+    deselectDrawing();
+  } else if ((e.key === 'Delete' || e.key === 'Backspace') && selectedDrawId) {
+    deleteSelectedDrawing();
+  } else if ((e.key === 'ArrowDown' || e.key === ' ' || e.key === 'ArrowUp') && renderedTickersList.length > 0) {
+    e.preventDefault();
+    const curIdx = renderedTickersList.indexOf(currentTicker);
+    let nextIdx = 0;
+    if (e.key === 'ArrowUp') nextIdx = curIdx > 0 ? curIdx - 1 : renderedTickersList.length - 1;
+    else nextIdx = (curIdx >= 0 && curIdx < renderedTickersList.length - 1) ? curIdx + 1 : 0;
+
+    currentTicker = renderedTickersList[nextIdx];
+    selectTimeframe(screenerTF);
+    renderStockList();
+  }
+});
+
+async function initApp() {
+  initCharts();
+  try {
+    const res = await fetch('data/screener_idx.json?t=' + Date.now());
+    screenerData = await res.json();
+    document.getElementById('last-updated').textContent = `Update: ${screenerData.last_updated}`;
+
+    if (screenerData.breadth) {
+      document.getElementById('brd-up').textContent = screenerData.breadth.up ?? 0;
+      document.getElementById('brd-down').textContent = screenerData.breadth.down ?? 0;
+      document.getElementById('brd-flat').textContent = screenerData.breadth.flat ?? 0;
+      document.getElementById('brd-ma20').textContent = (screenerData.breadth.above_ma20_pct ?? 0) + '%';
+      document.getElementById('brd-ma50').textContent = (screenerData.breadth.above_ma50_pct ?? 0) + '%';
+      document.getElementById('brd-bear-crt').textContent = screenerData.breadth.bear_crt_count ?? 0;
+    }
+
+    renderStockList();
+    loadHTFChart('BBCA', '1d');
+  } catch (err) { console.error(err); }
+}
+initApp();
+</script>
+</body>
+</html>
