@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>GOZI TERMINAL | IDX Institutional Workspace</title>
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#000000">
 <script src="https://cdn.tailwindcss.com"></script>
 <script src="https://unpkg.com/lightweight-charts@4.1.1/dist/lightweight-charts.standalone.production.js"></script>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -113,6 +115,7 @@
       <span class="px-1.5 py-0.5 text-[10px] font-bold tracking-wider t-accent-bg rounded-xs">IDX</span>
       <span class="font-bold text-xs tracking-widest t-text-main uppercase">GOZI TERMINAL</span>
     </div>
+    <a href="metals.html" class="px-2 py-0.5 text-[10px] font-bold rounded-xs bg-[#0068ff] text-white hover:opacity-90 shrink-0" title="Buka XAUUSD & Metals Divergence Desk">XAU / METALS</a>
     <span class="t-text-muted opacity-30">|</span>
 
     <!-- Ticker Search -->
@@ -1981,6 +1984,10 @@ async function initApp() {
     renderStockList();
     loadHTFChart('BBCA', '1d');
   } catch (err) { console.error(err); }
+}
+
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('/sw.js').catch(() => {});
 }
 initApp();
 </script>
