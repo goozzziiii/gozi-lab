@@ -4,6 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>PURE CHART TRADER | Technical & Market Structure Bootcamp</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#050505" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
   <style>
@@ -59,7 +64,7 @@
       footerSub: "Educational & Pure Technical Chart Reading.",
       disclaimer: "Disclaimer: Pure Chart Trader murni wadah edukasi membaca chart dan analisis teknikal, bukan penyedia sinyal, rekomendasi transaksi, maupun ajakan jual/beli aset. Seluruh risiko keputusan pasar berada di tangan masing-masing peserta.",
 
-// ===================================================================
+      // ===================================================================
       // WORKSPACE & ANALYTICS SUITE (BENTO 3 KARTU)
       // ===================================================================
       workspace: {
@@ -81,14 +86,14 @@
           {
             code: "02 • MACRO & PULSE",
             title: "Market Overview",
-            status: "DEV",
-            description: "Ringkasan pergerakan IHSG harian, sentimen sektor, kurs USD/IDR, serta komoditas acuan (XAUUSD, Coal, Nickel).",
+            status: "LIVE",
+            description: "Ringkasan pergerakan IHSG harian, sentimen sektor, kurs USD/IDR, serta komoditas acuan (XAUUSD, Silver, Oil, BTC).",
             url: "market-overview.html"
           },
           {
             code: "03 • SECTOR RRG",
             title: "Market Rotation",
-            status: "DEV",
+            status: "LIVE",
             description: "Peta Relative Rotation Graph (Leading, Weakening, Lagging, Improving) tiap sektor IDX terhadap IHSG.",
             url: "market-rotation.html"
           }
@@ -519,7 +524,7 @@
       </p>
     </div>
 
-    <div id="workspace-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+    <div id="workspace-grid" class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch"></div>
   </section>
 
   <!-- =====================================================================
@@ -649,7 +654,7 @@
       document.getElementById("footer-sub").textContent = cfg.footerSub;
       document.getElementById("footer-disclaimer").textContent = cfg.disclaimer;
 
-// Render Bento Workspace (1 Kartu Besar Kiri + 2 Kartu Kanan)
+      // Render Bento Workspace (1 Kartu Besar Kiri + 2 Kartu Kanan)
       const workspaceEl = document.getElementById("workspace-grid");
       workspaceEl.className = "grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch";
 
@@ -722,6 +727,7 @@
           ${sideHtml}
         </div>
       `;
+
       // Render E-Book Vault
       const ebook = cfg.ebookVault;
       const ebookEl = document.getElementById("ebook-container");
@@ -898,6 +904,15 @@
     });
 
     initPCT();
+  </script>
+
+  <!-- REGISTRASI SERVICE WORKER (PWA / APK) -->
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./service-worker.js").catch(console.error);
+      });
+    }
   </script>
 </body>
 </html>
