@@ -298,7 +298,6 @@
       const H = 520;
       const pad = 42;
 
-      // Hitung rentang koordinat simetris di sekitar (100, 100)
       let maxDevX = 2.5;
       let maxDevY = 2.5;
 
@@ -322,25 +321,21 @@
       const cy = toSvgY(100);
 
       let out = `
-        <!-- Latar Belakang 4 Kuadran -->
         <rect x="${pad}" y="${pad}" width="${cx - pad}" height="${cy - pad}" fill="rgba(56, 189, 248, 0.04)" />
         <rect x="${cx}" y="${pad}" width="${W - pad - cx}" height="${cy - pad}" fill="rgba(16, 185, 129, 0.05)" />
         <rect x="${cx}" y="${cy}" width="${W - pad - cx}" height="${H - pad - cy}" fill="rgba(245, 158, 11, 0.04)" />
         <rect x="${pad}" y="${cy}" width="${cx - pad}" height="${H - pad - cy}" fill="rgba(244, 63, 94, 0.04)" />
 
-        <!-- Label Kuadran di Sudut -->
         <text x="${pad + 10}" y="${pad + 18}" fill="#38bdf8" opacity="0.55" font-family="JetBrains Mono" font-size="11" font-weight="700">IMPROVING</text>
         <text x="${W - pad - 10}" y="${pad + 18}" text-anchor="end" fill="#10b981" opacity="0.65" font-family="JetBrains Mono" font-size="11" font-weight="700">LEADING</text>
         <text x="${W - pad - 10}" y="${H - pad - 10}" text-anchor="end" fill="#f59e0b" opacity="0.55" font-family="JetBrains Mono" font-size="11" font-weight="700">WEAKENING</text>
         <text x="${pad + 10}" y="${H - pad - 10}" fill="#f43f5e" opacity="0.55" font-family="JetBrains Mono" font-size="11" font-weight="700">LAGGING</text>
 
-        <!-- Garis Sumbu Center (100, 100) -->
         <line x1="${cx}" y1="${pad}" x2="${cx}" y2="${H - pad}" stroke="#3f3f46" stroke-width="1.2" stroke-dasharray="4 4" />
         <line x1="${pad}" y1="${cy}" x2="${W - pad}" y2="${cy}" stroke="#3f3f46" stroke-width="1.2" stroke-dasharray="4 4" />
         <rect x="${pad}" y="${pad}" width="${W - pad * 2}" height="${H - pad * 2}" fill="none" stroke="#27272a" stroke-width="1" />
       `;
 
-      // Render lintasan (tail) tiap sektor
       visible.forEach(sec => {
         const pts = (sec.tail || []).slice(-tailLength);
         if (!pts.length) return;
@@ -364,7 +359,6 @@
           });
         }
 
-        // Titik terbaru (head)
         out += `<circle cx="${hx.toFixed(1)}" cy="${hy.toFixed(1)}" r="${selectedSector === sec.sector ? 7 : 5.5}" fill="${color}" stroke="#050505" stroke-width="1.5" />`;
 
         if (showLabels || selectedSector === sec.sector) {
@@ -432,7 +426,6 @@
     function renderTable() {
       const tbody = document.getElementById("rrg-tbody");
       const visible = getFilteredSectors();
-
       const sorted = [...visible].sort((a, b) => (b.rs_ratio || 0) - (a.rs_ratio || 0));
 
       tbody.innerHTML = sorted.map(sec => {
@@ -465,17 +458,33 @@
     }
 
     async function initRRG() {
-      try {
-        const res = await fetch("./data/market_macro.json");
-        if (!res.ok) throw new Error("Gagal mengambil market_macro.json");
-        const data = await res.json();
-        document.getElementById("last-updated").textContent = data.last_updated || "-";
-        rrgData = Array.isArray(data.rrg) ? data.rrg : [];
-        renderAll();
-      } catch (err) {
-        console.error(err);
-        document.getElementById("last-updated").textContent = "Gagal memuat data";
+      const urls = [
+        `./data/market_macro.json?t=${Date.now()}`,
+        `https://goozzziiii.github.io/idx-screener-gozi/data/market_macro.json?t=${Date.now()}`,
+        `https://raw.githubusercontent.com/goozzziiii/idx-screener-gozi/main/data/market_macro.json?t=${Date.now()}`
+      ];
+
+      let data = null;
+      for (const u of urls) {
+        try {
+          const res = await fetch(u);
+          if (res.ok) {
+            data = await res.json();
+            break;
+          }
+        } catch (e) {
+          // lanjut ke fallback berikutnya
+        }
       }
+
+      if (!data) {
+        document.getElementById("last-updated").textContent = "Gagal memuat data";
+        return;
+      }
+
+      document.getElementById("last-updated").textContent = data.last_updated || "-";
+      rrgData = Array.isArray(data.rrg) ? data.rrg : [];
+      renderAll();
     }
 
     initRRG();
