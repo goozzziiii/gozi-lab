@@ -1,127 +1,196 @@
 <!DOCTYPE html>
-<html lang="id" class="dark">
+<html lang="id" class="dark scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Market Rotation (RRG) | PURE CHART TRADER</title>
+  <title>Sector Rotation (RRG) | PURE CHART TRADER</title>
+  <meta name="theme-color" content="#050505" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
   <style>
-    body { font-family: 'Inter', sans-serif; background-color: #050505; color: #f4f4f5; }
-    .font-mono-code { font-family: 'JetBrains Mono', monospace; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #050505;
+      color: #f4f4f5;
+    }
+    .font-mono-code {
+      font-family: 'JetBrains Mono', monospace;
+    }
     .grid-bg {
       background-image: linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
                         linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
       background-size: 40px 40px;
     }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #09090b; }
+    ::-webkit-scrollbar-thumb { background: #27272a; }
+    ::-webkit-scrollbar-thumb:hover { background: #f59e0b; }
   </style>
 </head>
 <body class="antialiased selection:bg-amber-500 selection:text-black">
 
-  <!-- NAVBAR -->
+  <!-- TOP NAVIGATION -->
   <header class="sticky top-0 z-40 border-b border-zinc-900 bg-[#050505]/90 backdrop-blur-md">
-    <div class="max-w-6xl mx-auto px-5 h-16 flex items-center justify-between gap-3">
-      <div class="flex items-center space-x-3">
-        <a href="index.html" class="flex items-center space-x-2 text-zinc-400 hover:text-white transition text-xs font-mono-code">
-          <span>← HOME</span>
-        </a>
-        <span class="text-zinc-800">|</span>
-        <span class="font-extrabold tracking-widest text-xs sm:text-sm uppercase text-white">SECTOR ROTATION (RRG)</span>
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-3">
+      <div class="flex items-center space-x-3 text-xs font-mono-code">
+        <a href="index.html" class="text-zinc-400 hover:text-white transition">← HOME</a>
+        <span class="text-zinc-700">|</span>
+        <span class="text-amber-500 font-bold">SECTOR ROTATION (RRG)</span>
       </div>
-
-      <div class="flex items-center space-x-2">
-        <a href="market-overview.html" class="px-3 py-1.5 text-[11px] font-mono-code border border-zinc-800 bg-zinc-900/80 hover:border-zinc-600 text-zinc-200 transition">
+      <div class="flex items-center space-x-3 text-xs font-mono-code">
+        <a href="market-overview.html" class="px-2.5 py-1.5 border border-zinc-800 bg-zinc-900/70 hover:border-amber-500/50 text-zinc-200 transition">
           ← Market Overview
         </a>
-        <a href="https://goziterminal.gozii.workers.dev/" target="_blank" class="px-3 py-1.5 text-[11px] font-mono-code font-semibold border border-amber-500/40 bg-amber-500/10 hover:bg-amber-500 hover:text-black text-amber-400 transition">
+        <a href="https://goziterminal.gozii.workers.dev/" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1.5 border border-amber-500/40 bg-amber-500/10 hover:bg-amber-500 hover:text-black text-amber-400 font-semibold transition">
           GOZI Terminal
         </a>
       </div>
     </div>
   </header>
 
-  <!-- HEADER -->
+  <!-- HERO HEADER -->
   <section class="grid-bg border-b border-zinc-900">
-    <div class="max-w-6xl mx-auto px-5 py-10">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-        <div>
-          <p class="font-mono-code text-xs text-amber-500 uppercase tracking-widest mb-1.5">// RELATIVE ROTATION GRAPH (BENCHMARK: IHSG)</p>
-          <h1 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">Peta Rotasi 11 Sektor IDX</h1>
-        </div>
-        <div id="last-updated" class="font-mono-code text-[11px] text-zinc-400 border border-zinc-800 bg-zinc-950 px-3 py-1.5">
-          Memuat data RRG...
-        </div>
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-10 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+      <div>
+        <p class="font-mono-code text-xs text-amber-500 uppercase tracking-widest mb-1.5">// RELATIVE ROTATION GRAPH (BENCHMARK: IHSG)</p>
+        <h1 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">Peta Rotasi 11 Sektor IDX</h1>
+      </div>
+      <div class="font-mono-code text-[11px] text-zinc-400 border border-zinc-800 bg-zinc-950 px-3 py-1.5">
+        UPDATE: <span id="last-updated" class="text-amber-400">Memuat data...</span>
       </div>
     </div>
   </section>
 
-  <!-- MAIN CONTENT -->
-  <main class="max-w-6xl mx-auto px-5 py-10 space-y-8">
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-8 space-y-8">
 
-    <!-- FILTER KUADRAN & INFO -->
-    <div class="flex flex-wrap items-center justify-between gap-3 border border-zinc-900 bg-zinc-950 p-4">
-      <div class="flex flex-wrap items-center gap-2 text-xs font-mono-code">
-        <button onclick="setFilter('ALL')" id="btn-ALL" class="px-3 py-1.5 border border-amber-500 bg-amber-500/15 text-amber-400 font-bold transition">SEMUA (11)</button>
-        <button onclick="setFilter('LEADING')" id="btn-LEADING" class="px-3 py-1.5 border border-zinc-800 text-emerald-400 hover:border-emerald-500/50 transition">LEADING</button>
-        <button onclick="setFilter('IMPROVING')" id="btn-IMPROVING" class="px-3 py-1.5 border border-zinc-800 text-sky-400 hover:border-sky-500/50 transition">IMPROVING</button>
-        <button onclick="setFilter('WEAKENING')" id="btn-WEAKENING" class="px-3 py-1.5 border border-zinc-800 text-amber-400 hover:border-amber-500/50 transition">WEAKENING</button>
-        <button onclick="setFilter('LAGGING')" id="btn-LAGGING" class="px-3 py-1.5 border border-zinc-800 text-rose-400 hover:border-rose-500/50 transition">LAGGING</button>
-      </div>
-      <div class="text-[11px] text-zinc-400 font-mono-code">
-        Tail: 8 Minggu Terakhir • Titik Besar = Posisi Terbaru
-      </div>
-    </div>
+    <!-- FILTER KUADRAN & KONTROL TAIL INTERAKTIF -->
+    <section class="border border-zinc-800 bg-zinc-950 p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      <!-- Filter Kuadran -->
+      <div class="flex flex-wrap items-center gap-1.5 font-mono-code text-[11px]" id="quadrant-filters"></div>
 
-    <!-- CANVAS RRG + TABEL DETAIL -->
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-
-      <!-- KIRI: GRAFIK RRG (7 KOLOM) -->
-      <div class="lg:col-span-7 border border-zinc-900 bg-zinc-950 p-4 sm:p-5">
-        <div class="relative w-full aspect-square max-h-[540px] mx-auto">
-          <canvas id="rrg-canvas" class="w-full h-full block"></canvas>
-        </div>
-        <div id="hover-info" class="mt-3 pt-3 border-t border-zinc-900 flex items-center justify-between text-xs font-mono-code text-zinc-400">
-          <span>Arahkan kursor / klik titik sektor untuk detail koordinat</span>
-          <span class="text-zinc-500">Center: (100, 100)</span>
-        </div>
-      </div>
-
-      <!-- KANAN: TABEL RANKING SEKTOR (5 KOLOM) -->
-      <div class="lg:col-span-5 border border-zinc-900 bg-zinc-950 p-5">
-        <h2 class="font-mono-code text-xs text-amber-500 uppercase tracking-wider mb-4">Koordinat & Status Kuadran</h2>
-        <div class="overflow-x-auto">
-          <table class="w-full text-left border-collapse text-xs">
-            <thead>
-              <tr class="border-b border-zinc-800 font-mono-code text-[10px] text-zinc-500">
-                <th class="py-2">SEKTOR</th>
-                <th class="py-2 text-right">RS-RATIO</th>
-                <th class="py-2 text-right">RS-MOM</th>
-                <th class="py-2 text-right">KUADRAN</th>
-              </tr>
-            </thead>
-            <tbody id="rrg-table-body" class="divide-y divide-zinc-900 font-mono-code"></tbody>
-          </table>
+      <!-- Kontrol Tail & Opsi Tampilan -->
+      <div class="flex flex-wrap items-center gap-3 font-mono-code text-[11px]">
+        <div class="flex items-center gap-1.5">
+          <span class="text-zinc-500">TAIL:</span>
+          <button type="button" onclick="setTailLength(4)" id="tail-btn-4" class="px-2 py-1 border border-zinc-800 text-zinc-400 hover:text-white">4W</button>
+          <button type="button" onclick="setTailLength(8)" id="tail-btn-8" class="px-2 py-1 border border-amber-500 bg-amber-500/15 text-amber-400">8W</button>
+          <button type="button" onclick="setTailLength(12)" id="tail-btn-12" class="px-2 py-1 border border-zinc-800 text-zinc-400 hover:text-white">12W</button>
+          <button type="button" onclick="setTailLength(20)" id="tail-btn-20" class="px-2 py-1 border border-zinc-800 text-zinc-400 hover:text-white">20W</button>
         </div>
 
-        <!-- PANDUAN BACA SINGKAT -->
-        <div class="mt-6 pt-4 border-t border-zinc-900 space-y-2 text-[11px] text-zinc-400 leading-relaxed">
-          <div class="font-mono-code text-zinc-300 font-bold">CARA MEMBACA ROTASI SEARAH JARUM JAM:</div>
-          <p><span class="text-sky-400 font-semibold">1. Improving (Kiri Atas):</span> Tren relatif masih tertinggal, namun momentum mulai berbalik menguat.</p>
-          <p><span class="text-emerald-400 font-semibold">2. Leading (Kanan Atas):</span> Tren relatif kuat di atas IHSG disertai momentum positif.</p>
-          <p><span class="text-amber-400 font-semibold">3. Weakening (Kanan Bawah):</span> Masih unggul dari IHSG, tapi momentum mulai melambat.</p>
-          <p><span class="text-rose-400 font-semibold">4. Lagging (Kiri Bawah):</span> Kinerja relatif dan momentum sama-sama lemah.</p>
+        <span class="text-zinc-800 hidden sm:inline">|</span>
+
+        <button type="button" onclick="toggleLabels()" id="btn-toggle-labels" class="px-2.5 py-1 border border-amber-500/50 bg-amber-500/10 text-amber-400">
+          Label: ON
+        </button>
+
+        <button type="button" onclick="clearSelection()" id="btn-clear-focus" class="hidden px-2.5 py-1 border border-zinc-700 bg-zinc-900 text-zinc-200 hover:border-amber-500">
+          Reset Fokus ✕
+        </button>
+      </div>
+    </section>
+
+    <!-- KANVAS RRG + PANEL DETAIL SEKTOR -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+      <!-- Grafik SVG RRG (8 Kolom) -->
+      <div class="lg:col-span-8 border border-zinc-800 bg-zinc-950 p-4 sm:p-5 flex flex-col justify-between">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3 font-mono-code text-[11px] text-zinc-400">
+          <span id="tail-caption">Tail: 8 Minggu Terakhir • Titik Besar = Posisi Terbaru</span>
+          <span>Center: (100, 100)</span>
+        </div>
+
+        <div class="w-full aspect-[4/3] sm:aspect-[16/11] bg-[#070709] border border-zinc-900 relative overflow-hidden">
+          <svg id="rrg-svg" class="w-full h-full select-none"></svg>
+        </div>
+
+        <div class="mt-3 flex flex-wrap items-center justify-between gap-2 font-mono-code text-[10px] text-zinc-500">
+          <span>Klik titik atau baris sektor untuk mengunci fokus lintasan rotasi</span>
+          <span>Sumbu X: JdK RS-Ratio • Sumbu Y: JdK RS-Momentum</span>
         </div>
       </div>
 
-    </div>
+      <!-- Panel Detail Sektor & Panduan (4 Kolom) -->
+      <div class="lg:col-span-4 flex flex-col gap-4">
+        <!-- Kartu Detail Sektor Terpilih -->
+        <div class="border border-zinc-800 bg-zinc-950 p-5 flex-1">
+          <div class="font-mono-code text-[10px] text-amber-500 uppercase tracking-wider mb-2">Detail Sektor Terpilih</div>
+          <div id="sector-detail-box">
+            <p class="text-xs text-zinc-400 leading-relaxed">
+              Klik salah satu titik sektor di peta RRG atau baris pada tabel di bawah untuk melihat lintasan koordinat dan daftar saham proxy penyusunnya.
+            </p>
+          </div>
+        </div>
+
+        <!-- Panduan Membaca Rotasi -->
+        <div class="border border-zinc-800 bg-zinc-950 p-5">
+          <div class="font-mono-code text-[11px] font-bold text-zinc-200 uppercase mb-3">Cara Membaca Rotasi Searah Jarum Jam:</div>
+          <ol class="space-y-2 text-xs text-zinc-400 leading-relaxed">
+            <li><strong class="text-sky-400">1. Improving (Kiri Atas):</strong> Tren relatif masih tertinggal, namun momentum mulai berbalik menguat.</li>
+            <li><strong class="text-emerald-400">2. Leading (Kanan Atas):</strong> Tren relatif kuat di atas IHSG disertai momentum positif.</li>
+            <li><strong class="text-amber-400">3. Weakening (Kanan Bawah):</strong> Masih unggul dari IHSG, tapi momentum mulai melambat.</li>
+            <li><strong class="text-rose-400">4. Lagging (Kiri Bawah):</strong> Kinerja relatif dan momentum sama-sama lemah.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- TABEL KOORDINAT & STATUS KUADRAN -->
+    <section class="border border-zinc-800 bg-zinc-950 p-5">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+        <h2 class="font-mono-code text-xs uppercase tracking-wider text-zinc-300 font-bold">Koordinat & Status Kuadran</h2>
+        <span id="delta-caption" class="font-mono-code text-[11px] text-zinc-500">Perubahan dihitung selama 8 minggu terakhir</span>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse font-mono-code text-xs">
+          <thead>
+            <tr class="border-b border-zinc-800 text-[10px] text-zinc-500 uppercase">
+              <th class="py-2.5 px-3">Sektor</th>
+              <th class="py-2.5 px-3 text-right">RS-Ratio</th>
+              <th class="py-2.5 px-3 text-right">Δ Ratio</th>
+              <th class="py-2.5 px-3 text-right">RS-Mom</th>
+              <th class="py-2.5 px-3 text-right">Δ Mom</th>
+              <th class="py-2.5 px-3 text-right">Daily %</th>
+              <th class="py-2.5 px-3 text-right">Kuadran</th>
+            </tr>
+          </thead>
+          <tbody id="rrg-tbody" class="divide-y divide-zinc-900"></tbody>
+        </table>
+      </div>
+    </section>
+
   </main>
 
+  <footer class="border-t border-zinc-900 py-8 mt-10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col gap-3 text-xs text-zinc-500">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <span class="font-bold text-zinc-300">PURE CHART TRADER — Sector Rotation RRG</span>
+        <div class="space-x-4 font-mono-code text-[11px]">
+          <a href="index.html" class="hover:text-white">← Home</a>
+          <a href="market-overview.html" class="hover:text-white">Market Overview</a>
+          <a href="https://goziterminal.gozii.workers.dev/" target="_blank" rel="noopener noreferrer" class="text-amber-500 hover:underline">GOZI Terminal →</a>
+        </div>
+      </div>
+      <p class="text-[11px] leading-relaxed border-t border-zinc-900 pt-3">
+        Disclaimer: Pure Chart Trader murni wadah edukasi membaca chart dan analisis teknikal, bukan penyedia sinyal, rekomendasi transaksi, maupun ajakan jual/beli aset. Seluruh risiko keputusan pasar berada di tangan masing-masing peserta.
+      </p>
+    </div>
+  </footer>
+
   <script>
-    const MACRO_URL = "https://raw.githubusercontent.com/goozzziiii/idx-screener-gozi/main/data/market_macro.json";
-    let rrgData = [];
-    let currentFilter = "ALL";
-    let highlightedSector = null;
-    let plottedHeads = [];
+    const SECTOR_PROXIES = {
+      IDXFINANCE: ["BBCA", "BBRI", "BMRI", "BBNI"],
+      IDXENERGY: ["ADRO", "PTBA", "ITMG", "PGAS"],
+      IDXBASIC: ["BRPT", "TPIA", "MDKA", "ANTM"],
+      IDXINDUST: ["ASII", "UNTR", "HEXA"],
+      IDXNONCYC: ["ICBP", "INDF", "UNVR", "MYOR"],
+      IDXCYCLIC: ["MAPI", "ACES", "ERAA"],
+      IDXHEALTH: ["KLBF", "MIKA", "HEAL"],
+      IDXPROPERT: ["BSDE", "PWON", "CTRA", "SMRA"],
+      IDXTECHNO: ["GOTO", "EMTK", "BUKA"],
+      IDXINFRA: ["TLKM", "ISAT", "EXCL", "JSMR"],
+      IDXTRANS: ["BIRD", "ASSA", "SMDR"]
+    };
 
     const QUAD_COLORS = {
       LEADING: "#10b981",
@@ -130,258 +199,286 @@
       LAGGING: "#f43f5e"
     };
 
-    function setFilter(q) {
-      currentFilter = q;
-      ["ALL", "LEADING", "IMPROVING", "WEAKENING", "LAGGING"].forEach(id => {
-        const btn = document.getElementById(`btn-${id}`);
-        if (!btn) return;
-        if (id === q) {
-          btn.classList.add("border-amber-500", "bg-amber-500/15", "font-bold");
-          btn.classList.remove("border-zinc-800");
-        } else {
-          btn.classList.remove("border-amber-500", "bg-amber-500/15", "font-bold");
-          btn.classList.add("border-zinc-800");
-        }
-      });
+    let rrgData = [];
+    let activeQuadFilter = "ALL";
+    let tailLength = 8;
+    let showLabels = true;
+    let selectedSector = null;
+
+    function fmt(n, d = 2) {
+      if (n === null || n === undefined || isNaN(n)) return "-";
+      return Number(n).toFixed(d);
+    }
+
+    function setQuadFilter(q) {
+      activeQuadFilter = q;
       renderAll();
+    }
+
+    function setTailLength(len) {
+      tailLength = len;
+      [4, 8, 12, 20].forEach(n => {
+        const btn = document.getElementById(`tail-btn-${n}`);
+        if (!btn) return;
+        btn.className = n === len
+          ? "px-2 py-1 border border-amber-500 bg-amber-500/15 text-amber-400"
+          : "px-2 py-1 border border-zinc-800 text-zinc-400 hover:text-white";
+      });
+      document.getElementById("tail-caption").textContent = `Tail: ${len} Minggu Terakhir • Titik Besar = Posisi Terbaru`;
+      document.getElementById("delta-caption").textContent = `Perubahan dihitung selama ${len} minggu terakhir`;
+      renderAll();
+    }
+
+    function toggleLabels() {
+      showLabels = !showLabels;
+      const btn = document.getElementById("btn-toggle-labels");
+      btn.textContent = `Label: ${showLabels ? "ON" : "OFF"}`;
+      btn.className = showLabels
+        ? "px-2.5 py-1 border border-amber-500/50 bg-amber-500/10 text-amber-400"
+        : "px-2.5 py-1 border border-zinc-800 text-zinc-400 hover:text-white";
+      renderChart();
     }
 
     function selectSector(secName) {
-      highlightedSector = (highlightedSector === secName) ? null : secName;
+      selectedSector = selectedSector === secName ? null : secName;
+      const clearBtn = document.getElementById("btn-clear-focus");
+      if (selectedSector) {
+        clearBtn.classList.remove("hidden");
+      } else {
+        clearBtn.classList.add("hidden");
+      }
       renderAll();
     }
 
-    function drawRRG() {
-      const canvas = document.getElementById("rrg-canvas");
-      const dpr = window.devicePixelRatio || 1;
-      const rect = canvas.getBoundingClientRect();
-      canvas.width = rect.width * dpr;
-      canvas.height = rect.height * dpr;
+    function clearSelection() {
+      selectedSector = null;
+      document.getElementById("btn-clear-focus").classList.add("hidden");
+      renderAll();
+    }
 
-      const ctx = canvas.getContext("2d");
-      ctx.scale(dpr, dpr);
+    function renderFilters() {
+      const counts = {
+        ALL: rrgData.length,
+        LEADING: rrgData.filter(s => s.quadrant === "LEADING").length,
+        IMPROVING: rrgData.filter(s => s.quadrant === "IMPROVING").length,
+        WEAKENING: rrgData.filter(s => s.quadrant === "WEAKENING").length,
+        LAGGING: rrgData.filter(s => s.quadrant === "LAGGING").length
+      };
 
-      const W = rect.width;
-      const H = rect.height;
-      const pad = 36;
-      const plotW = W - pad * 2;
-      const plotH = H - pad * 2;
+      const items = [
+        { key: "ALL", label: `SEMUA (${counts.ALL})` },
+        { key: "LEADING", label: `LEADING (${counts.LEADING})` },
+        { key: "IMPROVING", label: `IMPROVING (${counts.IMPROVING})` },
+        { key: "WEAKENING", label: `WEAKENING (${counts.WEAKENING})` },
+        { key: "LAGGING", label: `LAGGING (${counts.LAGGING})` }
+      ];
 
-      ctx.clearRect(0, 0, W, H);
+      document.getElementById("quadrant-filters").innerHTML = items.map(it => {
+        const active = it.key === activeQuadFilter;
+        return `
+          <button type="button" onclick="setQuadFilter('${it.key}')" class="px-2.5 py-1 border transition ${
+            active
+              ? "border-amber-500 bg-amber-500/15 text-amber-400 font-bold"
+              : "border-zinc-800 text-zinc-400 hover:text-white"
+          }">${it.label}</button>
+        `;
+      }).join("");
+    }
 
-      const filtered = currentFilter === "ALL"
-        ? rrgData
-        : rrgData.filter(s => s.quadrant === currentFilter);
+    function getFilteredSectors() {
+      if (activeQuadFilter === "ALL") return rrgData;
+      return rrgData.filter(s => s.quadrant === activeQuadFilter);
+    }
 
-      // Tentukan rentang sumbu X dan Y simetris di sekitar 100
-      let maxDev = 2.5;
-      rrgData.forEach(s => {
-        (s.tail || []).forEach(pt => {
-          maxDev = Math.max(maxDev, Math.abs(pt.x - 100) + 0.6, Math.abs(pt.y - 100) + 0.6);
+    function renderChart() {
+      const svg = document.getElementById("rrg-svg");
+      const visible = getFilteredSectors();
+
+      const W = 760;
+      const H = 520;
+      const pad = 42;
+
+      // Hitung rentang koordinat simetris di sekitar (100, 100)
+      let maxDevX = 2.5;
+      let maxDevY = 2.5;
+
+      visible.forEach(sec => {
+        const pts = (sec.tail || []).slice(-tailLength);
+        pts.forEach(p => {
+          maxDevX = Math.max(maxDevX, Math.abs(p.x - 100) + 0.6);
+          maxDevY = Math.max(maxDevY, Math.abs(p.y - 100) + 0.6);
         });
       });
 
-      const minX = 100 - maxDev, maxX = 100 + maxDev;
-      const minY = 100 - maxDev, maxY = 100 + maxDev;
+      const minX = 100 - maxDevX;
+      const maxX = 100 + maxDevX;
+      const minY = 100 - maxDevY;
+      const maxY = 100 + maxDevY;
 
-      const toPxX = val => pad + ((val - minX) / (maxX - minX)) * plotW;
-      const toPxY = val => pad + plotH - ((val - minY) / (maxY - minY)) * plotH;
+      const toSvgX = x => pad + ((x - minX) / (maxX - minX)) * (W - pad * 2);
+      const toSvgY = y => H - pad - ((y - minY) / (maxY - minY)) * (H - pad * 2);
 
-      const cx = toPxX(100);
-      const cy = toPxY(100);
+      const cx = toSvgX(100);
+      const cy = toSvgY(100);
 
-      // Background 4 Kuadran halus
-      ctx.fillStyle = "rgba(16, 185, 129, 0.05)"; // Leading (Kanan Atas)
-      ctx.fillRect(cx, pad, pad + plotW - cx, cy - pad);
+      let out = `
+        <!-- Latar Belakang 4 Kuadran -->
+        <rect x="${pad}" y="${pad}" width="${cx - pad}" height="${cy - pad}" fill="rgba(56, 189, 248, 0.04)" />
+        <rect x="${cx}" y="${pad}" width="${W - pad - cx}" height="${cy - pad}" fill="rgba(16, 185, 129, 0.05)" />
+        <rect x="${cx}" y="${cy}" width="${W - pad - cx}" height="${H - pad - cy}" fill="rgba(245, 158, 11, 0.04)" />
+        <rect x="${pad}" y="${cy}" width="${cx - pad}" height="${H - pad - cy}" fill="rgba(244, 63, 94, 0.04)" />
 
-      ctx.fillStyle = "rgba(56, 189, 248, 0.05)"; // Improving (Kiri Atas)
-      ctx.fillRect(pad, pad, cx - pad, cy - pad);
+        <!-- Label Kuadran di Sudut -->
+        <text x="${pad + 10}" y="${pad + 18}" fill="#38bdf8" opacity="0.55" font-family="JetBrains Mono" font-size="11" font-weight="700">IMPROVING</text>
+        <text x="${W - pad - 10}" y="${pad + 18}" text-anchor="end" fill="#10b981" opacity="0.65" font-family="JetBrains Mono" font-size="11" font-weight="700">LEADING</text>
+        <text x="${W - pad - 10}" y="${H - pad - 10}" text-anchor="end" fill="#f59e0b" opacity="0.55" font-family="JetBrains Mono" font-size="11" font-weight="700">WEAKENING</text>
+        <text x="${pad + 10}" y="${H - pad - 10}" fill="#f43f5e" opacity="0.55" font-family="JetBrains Mono" font-size="11" font-weight="700">LAGGING</text>
 
-      ctx.fillStyle = "rgba(245, 158, 11, 0.05)"; // Weakening (Kanan Bawah)
-      ctx.fillRect(cx, cy, pad + plotW - cx, pad + plotH - cy);
+        <!-- Garis Sumbu Center (100, 100) -->
+        <line x1="${cx}" y1="${pad}" x2="${cx}" y2="${H - pad}" stroke="#3f3f46" stroke-width="1.2" stroke-dasharray="4 4" />
+        <line x1="${pad}" y1="${cy}" x2="${W - pad}" y2="${cy}" stroke="#3f3f46" stroke-width="1.2" stroke-dasharray="4 4" />
+        <rect x="${pad}" y="${pad}" width="${W - pad * 2}" height="${H - pad * 2}" fill="none" stroke="#27272a" stroke-width="1" />
+      `;
 
-      ctx.fillStyle = "rgba(244, 63, 94, 0.05)"; // Lagging (Kiri Bawah)
-      ctx.fillRect(pad, cy, cx - pad, pad + plotH - cy);
+      // Render lintasan (tail) tiap sektor
+      visible.forEach(sec => {
+        const pts = (sec.tail || []).slice(-tailLength);
+        if (!pts.length) return;
 
-      // Garis Border Plot
-      ctx.strokeStyle = "#27272a";
-      ctx.lineWidth = 1;
-      ctx.strokeRect(pad, pad, plotW, plotH);
-
-      // Garis Crosshair Center (100, 100)
-      ctx.strokeStyle = "#52525b";
-      ctx.setLineDash([4, 4]);
-      ctx.beginPath();
-      ctx.moveTo(cx, pad);
-      ctx.lineTo(cx, pad + plotH);
-      ctx.moveTo(pad, cy);
-      ctx.lineTo(pad + plotW, cy);
-      ctx.stroke();
-      ctx.setLineDash([]);
-
-      // Label Kuadran di Sudut
-      ctx.font = "bold 10px 'JetBrains Mono', monospace";
-      ctx.fillStyle = "rgba(56, 189, 248, 0.7)";
-      ctx.textAlign = "left";
-      ctx.fillText("IMPROVING", pad + 8, pad + 16);
-
-      ctx.fillStyle = "rgba(16, 185, 129, 0.7)";
-      ctx.textAlign = "right";
-      ctx.fillText("LEADING", pad + plotW - 8, pad + 16);
-
-      ctx.fillStyle = "rgba(244, 63, 94, 0.7)";
-      ctx.textAlign = "left";
-      ctx.fillText("LAGGING", pad + 8, pad + plotH - 8);
-
-      ctx.fillStyle = "rgba(245, 158, 11, 0.7)";
-      ctx.textAlign = "right";
-      ctx.fillText("WEAKENING", pad + plotW - 8, pad + plotH - 8);
-
-      // Label Sumbu
-      ctx.fillStyle = "#71717a";
-      ctx.font = "10px 'JetBrains Mono', monospace";
-      ctx.textAlign = "center";
-      ctx.fillText("JdK RS-Ratio →", W / 2, H - 10);
-
-      ctx.save();
-      ctx.translate(13, H / 2);
-      ctx.rotate(-Math.PI / 2);
-      ctx.fillText("JdK RS-Momentum →", 0, 0);
-      ctx.restore();
-
-      // Gambar Tail & Titik Sektor
-      plottedHeads = [];
-      filtered.forEach(sec => {
-        const isDimmed = highlightedSector && highlightedSector !== sec.sector;
         const color = QUAD_COLORS[sec.quadrant] || "#a1a1aa";
-        const tail = sec.tail || [];
-        if (tail.length === 0) return;
+        const isDimmed = selectedSector && selectedSector !== sec.sector;
+        const opacity = isDimmed ? 0.16 : 1.0;
 
-        ctx.globalAlpha = isDimmed ? 0.2 : 1.0;
+        const polyPts = pts.map(p => `${toSvgX(p.x).toFixed(1)},${toSvgY(p.y).toFixed(1)}`).join(" ");
+        const head = pts[pts.length - 1];
+        const hx = toSvgX(head.x);
+        const hy = toSvgY(head.y);
 
-        // Garis Ekor
-        if (tail.length > 1) {
-          ctx.strokeStyle = color;
-          ctx.lineWidth = highlightedSector === sec.sector ? 2.5 : 1.5;
-          ctx.beginPath();
-          tail.forEach((pt, idx) => {
-            const px = toPxX(pt.x);
-            const py = toPxY(pt.y);
-            if (idx === 0) ctx.moveTo(px, py);
-            else ctx.lineTo(px, py);
-          });
-          ctx.stroke();
+        out += `<g opacity="${opacity}" style="cursor:pointer" onclick="selectSector('${sec.sector}')">`;
 
-          // Titik-titik mingguan kecil di ekor
-          tail.slice(0, -1).forEach(pt => {
-            ctx.fillStyle = color;
-            ctx.beginPath();
-            ctx.arc(toPxX(pt.x), toPxY(pt.y), 2.5, 0, Math.PI * 2);
-            ctx.fill();
+        if (pts.length > 1) {
+          out += `<polyline fill="none" stroke="${color}" stroke-width="${selectedSector === sec.sector ? 2.6 : 1.7}" stroke-opacity="0.75" points="${polyPts}" />`;
+          pts.slice(0, -1).forEach((p, idx) => {
+            const r = 2 + (idx / pts.length) * 1.5;
+            out += `<circle cx="${toSvgX(p.x).toFixed(1)}" cy="${toSvgY(p.y).toFixed(1)}" r="${r.toFixed(1)}" fill="${color}" fill-opacity="0.55" />`;
           });
         }
 
-        // Titik Kepala (Terbaru)
-        const head = tail[tail.length - 1];
-        const hx = toPxX(head.x);
-        const hy = toPxY(head.y);
+        // Titik terbaru (head)
+        out += `<circle cx="${hx.toFixed(1)}" cy="${hy.toFixed(1)}" r="${selectedSector === sec.sector ? 7 : 5.5}" fill="${color}" stroke="#050505" stroke-width="1.5" />`;
 
-        ctx.fillStyle = color;
-        ctx.beginPath();
-        ctx.arc(hx, hy, highlightedSector === sec.sector ? 7 : 5.5, 0, Math.PI * 2);
-        ctx.fill();
+        if (showLabels || selectedSector === sec.sector) {
+          out += `
+            <text x="${(hx + 8).toFixed(1)}" y="${(hy + 3).toFixed(1)}" fill="#f4f4f5" font-family="JetBrains Mono" font-size="10" font-weight="700">
+              ${sec.sector.replace("IDX", "")}
+            </text>
+          `;
+        }
 
-        ctx.strokeStyle = "#050505";
-        ctx.lineWidth = 1.5;
-        ctx.stroke();
-
-        // Label Nama Sektor
-        const shortName = sec.sector.replace("IDX", "");
-        ctx.font = highlightedSector === sec.sector ? "bold 11px 'JetBrains Mono', monospace" : "10px 'JetBrains Mono', monospace";
-        ctx.fillStyle = "#f4f4f5";
-        ctx.textAlign = "left";
-        ctx.fillText(shortName, hx + 8, hy + 3);
-
-        plottedHeads.push({ x: hx, y: hy, data: sec });
+        out += `</g>`;
       });
 
-      ctx.globalAlpha = 1.0;
+      svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+      svg.innerHTML = out;
+    }
+
+    function renderDetailBox() {
+      const box = document.getElementById("sector-detail-box");
+      if (!selectedSector) {
+        box.innerHTML = `
+          <p class="text-xs text-zinc-400 leading-relaxed">
+            Klik salah satu titik sektor di peta RRG atau baris pada tabel di bawah untuk melihat lintasan koordinat dan daftar saham proxy penyusunnya.
+          </p>
+        `;
+        return;
+      }
+
+      const sec = rrgData.find(s => s.sector === selectedSector);
+      if (!sec) return;
+
+      const pts = (sec.tail || []).slice(-tailLength);
+      const firstPt = pts[0] || { x: sec.rs_ratio, y: sec.rs_momentum };
+      const dRatio = sec.rs_ratio - firstPt.x;
+      const dMom = sec.rs_momentum - firstPt.y;
+      const proxies = SECTOR_PROXIES[sec.sector] || [];
+      const color = QUAD_COLORS[sec.quadrant] || "#a1a1aa";
+
+      box.innerHTML = `
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <h3 class="text-lg font-extrabold text-white">${sec.sector}</h3>
+          <span class="px-2 py-0.5 font-mono-code text-[10px] font-bold border" style="color:${color}; border-color:${color}55; background:${color}15">
+            ${sec.quadrant}
+          </span>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2 font-mono-code text-xs mb-4">
+          <div class="border border-zinc-900 bg-black/60 p-2.5">
+            <div class="text-[10px] text-zinc-500">RS-RATIO</div>
+            <div class="font-bold text-white">${fmt(sec.rs_ratio)} <span class="text-[10px] ${dRatio >= 0 ? "text-emerald-400" : "text-rose-400"}">(${dRatio >= 0 ? "+" : ""}${fmt(dRatio)})</span></div>
+          </div>
+          <div class="border border-zinc-900 bg-black/60 p-2.5">
+            <div class="text-[10px] text-zinc-500">RS-MOMENTUM</div>
+            <div class="font-bold text-white">${fmt(sec.rs_momentum)} <span class="text-[10px] ${dMom >= 0 ? "text-emerald-400" : "text-rose-400"}">(${dMom >= 0 ? "+" : ""}${fmt(dMom)})</span></div>
+          </div>
+        </div>
+
+        <div class="mb-2 font-mono-code text-[10px] text-zinc-500 uppercase">Saham Proxy Likuid Sektor:</div>
+        <div class="flex flex-wrap gap-1.5 font-mono-code text-[11px]">
+          ${proxies.map(t => `<span class="px-2 py-0.5 border border-zinc-800 bg-zinc-900 text-zinc-200">${t}</span>`).join("")}
+        </div>
+      `;
     }
 
     function renderTable() {
-      const tbody = document.getElementById("rrg-table-body");
-      const filtered = currentFilter === "ALL"
-        ? rrgData
-        : rrgData.filter(s => s.quadrant === currentFilter);
+      const tbody = document.getElementById("rrg-tbody");
+      const visible = getFilteredSectors();
 
-      // Urutkan berdasarkan RS-Ratio tertinggi
-      const sorted = [...filtered].sort((a, b) => b.rs_ratio - a.rs_ratio);
+      const sorted = [...visible].sort((a, b) => (b.rs_ratio || 0) - (a.rs_ratio || 0));
 
-      tbody.innerHTML = sorted.map(s => {
-        const color = QUAD_COLORS[s.quadrant] || "#a1a1aa";
-        const isSelected = highlightedSector === s.sector;
+      tbody.innerHTML = sorted.map(sec => {
+        const pts = (sec.tail || []).slice(-tailLength);
+        const start = pts[0] || { x: sec.rs_ratio, y: sec.rs_momentum };
+        const dRatio = sec.rs_ratio - start.x;
+        const dMom = sec.rs_momentum - start.y;
+        const isSelected = selectedSector === sec.sector;
+        const color = QUAD_COLORS[sec.quadrant] || "#a1a1aa";
+
         return `
-          <tr onclick="selectSector('${s.sector}')" class="cursor-pointer hover:bg-zinc-900/70 transition ${isSelected ? 'bg-zinc-900' : ''}">
-            <td class="py-2.5 font-bold text-white">${s.sector}</td>
-            <td class="py-2.5 text-right text-zinc-300">${s.rs_ratio.toFixed(2)}</td>
-            <td class="py-2.5 text-right text-zinc-300">${s.rs_momentum.toFixed(2)}</td>
-            <td class="py-2.5 text-right font-bold" style="color:${color}">${s.quadrant}</td>
+          <tr onclick="selectSector('${sec.sector}')" class="cursor-pointer transition ${isSelected ? "bg-zinc-900" : "hover:bg-zinc-900/50"}">
+            <td class="py-2.5 px-3 font-bold text-white">${sec.sector}</td>
+            <td class="py-2.5 px-3 text-right text-zinc-200">${fmt(sec.rs_ratio)}</td>
+            <td class="py-2.5 px-3 text-right ${dRatio >= 0 ? "text-emerald-400" : "text-rose-400"}">${dRatio >= 0 ? "+" : ""}${fmt(dRatio)}</td>
+            <td class="py-2.5 px-3 text-right text-zinc-200">${fmt(sec.rs_momentum)}</td>
+            <td class="py-2.5 px-3 text-right ${dMom >= 0 ? "text-emerald-400" : "text-rose-400"}">${dMom >= 0 ? "+" : ""}${fmt(dMom)}</td>
+            <td class="py-2.5 px-3 text-right ${(sec.change_pct || 0) >= 0 ? "text-emerald-400" : "text-rose-400"}">${(sec.change_pct || 0) >= 0 ? "+" : ""}${fmt(sec.change_pct)}%</td>
+            <td class="py-2.5 px-3 text-right font-bold" style="color:${color}">${sec.quadrant}</td>
           </tr>
         `;
       }).join("");
     }
 
     function renderAll() {
-      drawRRG();
+      renderFilters();
+      renderChart();
+      renderDetailBox();
       renderTable();
     }
 
-    async function loadRRG() {
+    async function initRRG() {
       try {
-        const res = await fetch(`${MACRO_URL}?t=${Date.now()}`);
-        if (!res.ok) throw new Error("Gagal fetch market_macro.json");
+        const res = await fetch("./data/market_macro.json");
+        if (!res.ok) throw new Error("Gagal mengambil market_macro.json");
         const data = await res.json();
-        document.getElementById("last-updated").textContent = `UPDATE: ${data.last_updated || "-"}`;
-        rrgData = data.rrg || [];
+        document.getElementById("last-updated").textContent = data.last_updated || "-";
+        rrgData = Array.isArray(data.rrg) ? data.rrg : [];
         renderAll();
       } catch (err) {
-        document.getElementById("last-updated").textContent = "Menunggu market_macro.json";
         console.error(err);
+        document.getElementById("last-updated").textContent = "Gagal memuat data";
       }
     }
 
-    // Interaksi Hover pada Canvas
-    document.getElementById("rrg-canvas").addEventListener("mousemove", (e) => {
-      const rect = e.target.getBoundingClientRect();
-      const mx = e.clientX - rect.left;
-      const my = e.clientY - rect.top;
-
-      let found = null;
-      for (const item of plottedHeads) {
-        if (Math.hypot(mx - item.x, my - item.y) <= 12) {
-          found = item.data;
-          break;
-        }
-      }
-
-      const infoEl = document.getElementById("hover-info");
-      if (found) {
-        e.target.style.cursor = "pointer";
-        infoEl.innerHTML = `
-          <span class="text-white font-bold">${found.sector} (${found.quadrant})</span>
-          <span class="text-amber-400">RS-Ratio: ${found.rs_ratio} • RS-Mom: ${found.rs_momentum}</span>
-        `;
-      } else {
-        e.target.style.cursor = "default";
-        infoEl.innerHTML = `
-          <span>Arahkan kursor / klik sektor di tabel untuk sorot ekor</span>
-          <span class="text-zinc-500">Center: (100, 100)</span>
-        `;
-      }
-    });
-
-    window.addEventListener("resize", drawRRG);
-    loadRRG();
+    initRRG();
   </script>
 </body>
 </html>
