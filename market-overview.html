@@ -508,15 +508,34 @@
       document.getElementById("top-vol-list").innerHTML = renderRows(byVol, x => `${fmtNum(x.vol_ratio)}x`);
     }
 
+    async function fetchJsonWithFallback(filename) {
+      const urls = [
+        `./data/${filename}?t=${Date.now()}`,
+        `https://goozzziiii.github.io/idx-screener-gozi/data/${filename}?t=${Date.now()}`,
+        `https://raw.githubusercontent.com/goozzziiii/idx-screener-gozi/main/data/${filename}?t=${Date.now()}`
+      ];
+      for (const u of urls) {
+        try {
+          const res = await fetch(u);
+          if (res.ok) return await res.json();
+        } catch (e) {
+          // lanjut ke fallback berikutnya
+        }
+      }
+      return null;
+    }
+
     async function loadOverviewData() {
       try {
         const [macroRes, calRes, scrRes] = await Promise.all([
-          fetch("./data/market_macro.json").then(r => r.ok ? r.json() : null),
-          fetch("./data/economic_calendar.json").then(r => r.ok ? r.json() : null),
-          fetch("./data/screener_idx.json").then(r => r.ok ? r.json() : null)
+          fetchJsonWithFallback("market_macro.json"),
+          fetchJsonWithFallback("economic_calendar.json"),
+          fetchJsonWithFallback("screener_idx.json")
         ]);
 
-        if (macroRes) {
+        if (!macroRes) {
+          document.getElementById("last-updated").textContent = "Data belum tersedia";
+        } else {
           document.getElementById("last-updated").textContent = macroRes.last_updated || "-";
           macroStore = macroRes.macro || {};
           if (!macroStore[activeMacroKey]) {
@@ -555,6 +574,7 @@
         }
       } catch (err) {
         console.error("Gagal memuat data overview:", err);
+        document.getElementById("last-updated").textContent = "Gagal memuat data";
       }
     }
 
