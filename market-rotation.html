@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sector Rotation (RRG) | PURE CHART TRADER</title>
+  <title>Market Rotation (RRG) | PURE CHART TRADER</title>
   <meta name="theme-color" content="#050505" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
@@ -35,7 +35,7 @@
       <div class="flex items-center space-x-3 text-xs font-mono-code">
         <a href="index.html" class="text-zinc-400 hover:text-white transition">← HOME</a>
         <span class="text-zinc-700">|</span>
-        <span class="text-amber-500 font-bold">SECTOR ROTATION (RRG)</span>
+        <span class="text-amber-500 font-bold">MARKET ROTATION (RRG)</span>
       </div>
       <div class="flex items-center space-x-3 text-xs font-mono-code">
         <a href="market-overview.html" class="px-2.5 py-1.5 border border-zinc-800 bg-zinc-900/70 hover:border-amber-500/50 text-zinc-200 transition">
@@ -48,15 +48,30 @@
     </div>
   </header>
 
-  <!-- HERO HEADER -->
+  <!-- HERO HEADER + MODE SWITCHER -->
   <section class="grid-bg border-b border-zinc-900">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-10 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-      <div>
-        <p class="font-mono-code text-xs text-amber-500 uppercase tracking-widest mb-1.5">// RELATIVE ROTATION GRAPH (BENCHMARK: IHSG)</p>
-        <h1 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">Peta Rotasi 11 Sektor IDX</h1>
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-10 flex flex-col gap-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <p class="font-mono-code text-xs text-amber-500 uppercase tracking-widest mb-1.5">// RELATIVE ROTATION GRAPH (BENCHMARK: IHSG)</p>
+          <h1 id="page-title" class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">Peta Rotasi 11 Sektor IDX</h1>
+        </div>
+        <div class="font-mono-code text-[11px] text-zinc-400 border border-zinc-800 bg-zinc-950 px-3 py-1.5 self-start sm:self-auto">
+          UPDATE: <span id="last-updated" class="text-amber-400">Memuat data...</span>
+        </div>
       </div>
-      <div class="font-mono-code text-[11px] text-zinc-400 border border-zinc-800 bg-zinc-950 px-3 py-1.5">
-        UPDATE: <span id="last-updated" class="text-amber-400">Memuat data...</span>
+
+      <!-- TAB SWITCHER: SEKTOR vs KONGLO vs TEMA -->
+      <div class="flex flex-wrap items-center gap-2 font-mono-code text-xs">
+        <button type="button" onclick="setRotationMode('sector')" id="mode-btn-sector" class="px-4 py-2 border border-amber-500 bg-amber-500 text-black font-bold transition">
+          11 SEKTOR IDX
+        </button>
+        <button type="button" onclick="setRotationMode('konglo')" id="mode-btn-konglo" class="px-4 py-2 border border-zinc-800 bg-zinc-950 text-zinc-300 hover:border-zinc-600 transition">
+          KONGLO ROTATION
+        </button>
+        <button type="button" onclick="setRotationMode('theme')" id="mode-btn-theme" class="px-4 py-2 border border-zinc-800 bg-zinc-950 text-zinc-300 hover:border-zinc-600 transition">
+          THEME &amp; LIQUIDITY
+        </button>
       </div>
     </div>
   </section>
@@ -90,7 +105,7 @@
       </div>
     </section>
 
-    <!-- KANVAS RRG + PANEL DETAIL SEKTOR -->
+    <!-- KANVAS RRG + PANEL DETAIL KELOMPOK -->
     <section class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
       <!-- Grafik SVG RRG (8 Kolom) -->
       <div class="lg:col-span-8 border border-zinc-800 bg-zinc-950 p-4 sm:p-5 flex flex-col justify-between">
@@ -104,19 +119,19 @@
         </div>
 
         <div class="mt-3 flex flex-wrap items-center justify-between gap-2 font-mono-code text-[10px] text-zinc-500">
-          <span>Klik titik atau baris sektor untuk mengunci fokus lintasan rotasi</span>
+          <span>Klik titik atau baris tabel untuk mengunci fokus lintasan rotasi</span>
           <span>Sumbu X: JdK RS-Ratio • Sumbu Y: JdK RS-Momentum</span>
         </div>
       </div>
 
-      <!-- Panel Detail Sektor & Panduan (4 Kolom) -->
+      <!-- Panel Detail Kelompok & Panduan (4 Kolom) -->
       <div class="lg:col-span-4 flex flex-col gap-4">
-        <!-- Kartu Detail Sektor Terpilih -->
+        <!-- Kartu Detail Terpilih -->
         <div class="border border-zinc-800 bg-zinc-950 p-5 flex-1">
-          <div class="font-mono-code text-[10px] text-amber-500 uppercase tracking-wider mb-2">Detail Sektor Terpilih</div>
+          <div class="font-mono-code text-[10px] text-amber-500 uppercase tracking-wider mb-2">Detail Kelompok Terpilih</div>
           <div id="sector-detail-box">
             <p class="text-xs text-zinc-400 leading-relaxed">
-              Klik salah satu titik sektor di peta RRG atau baris pada tabel di bawah untuk melihat lintasan koordinat dan daftar saham proxy penyusunnya.
+              Klik salah satu titik di peta RRG atau baris pada tabel di bawah untuk melihat lintasan koordinat serta daftar saham penyusunnya.
             </p>
           </div>
         </div>
@@ -137,7 +152,7 @@
     <!-- TABEL KOORDINAT & STATUS KUADRAN -->
     <section class="border border-zinc-800 bg-zinc-950 p-5">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-        <h2 class="font-mono-code text-xs uppercase tracking-wider text-zinc-300 font-bold">Koordinat & Status Kuadran</h2>
+        <h2 id="table-heading" class="font-mono-code text-xs uppercase tracking-wider text-zinc-300 font-bold">Koordinat &amp; Status Kuadran (11 Sektor IDX)</h2>
         <span id="delta-caption" class="font-mono-code text-[11px] text-zinc-500">Perubahan dihitung selama 8 minggu terakhir</span>
       </div>
 
@@ -145,7 +160,7 @@
         <table class="w-full text-left border-collapse font-mono-code text-xs">
           <thead>
             <tr class="border-b border-zinc-800 text-[10px] text-zinc-500 uppercase">
-              <th class="py-2.5 px-3">Sektor</th>
+              <th class="py-2.5 px-3">Kelompok / Sektor</th>
               <th class="py-2.5 px-3 text-right">RS-Ratio</th>
               <th class="py-2.5 px-3 text-right">Δ Ratio</th>
               <th class="py-2.5 px-3 text-right">RS-Mom</th>
@@ -164,7 +179,7 @@
   <footer class="border-t border-zinc-900 py-8 mt-10">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col gap-3 text-xs text-zinc-500">
       <div class="flex flex-wrap items-center justify-between gap-2">
-        <span class="font-bold text-zinc-300">PURE CHART TRADER — Sector Rotation RRG</span>
+        <span class="font-bold text-zinc-300">PURE CHART TRADER — Market Rotation RRG</span>
         <div class="space-x-4 font-mono-code text-[11px]">
           <a href="index.html" class="hover:text-white">← Home</a>
           <a href="market-overview.html" class="hover:text-white">Market Overview</a>
@@ -178,7 +193,7 @@
   </footer>
 
   <script>
-    const SECTOR_PROXIES = {
+    const FALLBACK_MEMBERS = {
       IDXFINANCE: ["BBCA", "BBRI", "BMRI", "BBNI"],
       IDXENERGY: ["ADRO", "PTBA", "ITMG", "PGAS"],
       IDXBASIC: ["BRPT", "TPIA", "MDKA", "ANTM"],
@@ -192,6 +207,21 @@
       IDXTRANS: ["BIRD", "ASSA", "SMDR"]
     };
 
+    const MODE_META = {
+      sector: {
+        title: "Peta Rotasi 11 Sektor IDX",
+        tableTitle: "Koordinat & Status Kuadran (11 Sektor IDX)"
+      },
+      konglo: {
+        title: "Konglo Rotation (Grup Konglomerasi IDX)",
+        tableTitle: "Koordinat & Status Kuadran (Grup Konglomerasi IDX)"
+      },
+      theme: {
+        title: "Theme & Liquidity Rotation IDX",
+        tableTitle: "Koordinat & Status Kuadran (Tema & Likuiditas IDX)"
+      }
+    };
+
     const QUAD_COLORS = {
       LEADING: "#10b981",
       IMPROVING: "#38bdf8",
@@ -199,7 +229,13 @@
       LAGGING: "#f43f5e"
     };
 
-    let rrgData = [];
+    let allDatasets = {
+      sector: [],
+      konglo: [],
+      theme: []
+    };
+
+    let currentMode = "sector";
     let activeQuadFilter = "ALL";
     let tailLength = 8;
     let showLabels = true;
@@ -208,6 +244,30 @@
     function fmt(n, d = 2) {
       if (n === null || n === undefined || isNaN(n)) return "-";
       return Number(n).toFixed(d);
+    }
+
+    function getActiveList() {
+      return allDatasets[currentMode] || [];
+    }
+
+    function setRotationMode(mode) {
+      if (!MODE_META[mode]) return;
+      currentMode = mode;
+      selectedSector = null;
+      activeQuadFilter = "ALL";
+      document.getElementById("btn-clear-focus").classList.add("hidden");
+
+      ["sector", "konglo", "theme"].forEach(m => {
+        const btn = document.getElementById(`mode-btn-${m}`);
+        if (!btn) return;
+        btn.className = m === mode
+          ? "px-4 py-2 border border-amber-500 bg-amber-500 text-black font-bold transition"
+          : "px-4 py-2 border border-zinc-800 bg-zinc-950 text-zinc-300 hover:border-zinc-600 transition";
+      });
+
+      document.getElementById("page-title").textContent = MODE_META[mode].title;
+      document.getElementById("table-heading").textContent = MODE_META[mode].tableTitle;
+      renderAll();
     }
 
     function setQuadFilter(q) {
@@ -257,12 +317,13 @@
     }
 
     function renderFilters() {
+      const list = getActiveList();
       const counts = {
-        ALL: rrgData.length,
-        LEADING: rrgData.filter(s => s.quadrant === "LEADING").length,
-        IMPROVING: rrgData.filter(s => s.quadrant === "IMPROVING").length,
-        WEAKENING: rrgData.filter(s => s.quadrant === "WEAKENING").length,
-        LAGGING: rrgData.filter(s => s.quadrant === "LAGGING").length
+        ALL: list.length,
+        LEADING: list.filter(s => s.quadrant === "LEADING").length,
+        IMPROVING: list.filter(s => s.quadrant === "IMPROVING").length,
+        WEAKENING: list.filter(s => s.quadrant === "WEAKENING").length,
+        LAGGING: list.filter(s => s.quadrant === "LAGGING").length
       };
 
       const items = [
@@ -286,8 +347,9 @@
     }
 
     function getFilteredSectors() {
-      if (activeQuadFilter === "ALL") return rrgData;
-      return rrgData.filter(s => s.quadrant === activeQuadFilter);
+      const list = getActiveList();
+      if (activeQuadFilter === "ALL") return list;
+      return list.filter(s => s.quadrant === activeQuadFilter);
     }
 
     function renderChart() {
@@ -349,7 +411,8 @@
         const hx = toSvgX(head.x);
         const hy = toSvgY(head.y);
 
-        out += `<g opacity="${opacity}" style="cursor:pointer" onclick="selectSector('${sec.sector}')">`;
+        const safeName = sec.sector.replace(/'/g, "\\'");
+        out += `<g opacity="${opacity}" style="cursor:pointer" onclick="selectSector('${safeName}')">`;
 
         if (pts.length > 1) {
           out += `<polyline fill="none" stroke="${color}" stroke-width="${selectedSector === sec.sector ? 2.6 : 1.7}" stroke-opacity="0.75" points="${polyPts}" />`;
@@ -362,9 +425,10 @@
         out += `<circle cx="${hx.toFixed(1)}" cy="${hy.toFixed(1)}" r="${selectedSector === sec.sector ? 7 : 5.5}" fill="${color}" stroke="#050505" stroke-width="1.5" />`;
 
         if (showLabels || selectedSector === sec.sector) {
+          const shortLabel = sec.sector.replace("IDX", "").replace(" GROUP", "");
           out += `
             <text x="${(hx + 8).toFixed(1)}" y="${(hy + 3).toFixed(1)}" fill="#f4f4f5" font-family="JetBrains Mono" font-size="10" font-weight="700">
-              ${sec.sector.replace("IDX", "")}
+              ${shortLabel}
             </text>
           `;
         }
@@ -381,20 +445,22 @@
       if (!selectedSector) {
         box.innerHTML = `
           <p class="text-xs text-zinc-400 leading-relaxed">
-            Klik salah satu titik sektor di peta RRG atau baris pada tabel di bawah untuk melihat lintasan koordinat dan daftar saham proxy penyusunnya.
+            Klik salah satu titik di peta RRG atau baris pada tabel di bawah untuk melihat lintasan koordinat serta daftar saham penyusunnya.
           </p>
         `;
         return;
       }
 
-      const sec = rrgData.find(s => s.sector === selectedSector);
+      const sec = getActiveList().find(s => s.sector === selectedSector);
       if (!sec) return;
 
       const pts = (sec.tail || []).slice(-tailLength);
       const firstPt = pts[0] || { x: sec.rs_ratio, y: sec.rs_momentum };
       const dRatio = sec.rs_ratio - firstPt.x;
       const dMom = sec.rs_momentum - firstPt.y;
-      const proxies = SECTOR_PROXIES[sec.sector] || [];
+      const members = Array.isArray(sec.members) && sec.members.length
+        ? sec.members
+        : (FALLBACK_MEMBERS[sec.sector] || []);
       const color = QUAD_COLORS[sec.quadrant] || "#a1a1aa";
 
       box.innerHTML = `
@@ -416,9 +482,9 @@
           </div>
         </div>
 
-        <div class="mb-2 font-mono-code text-[10px] text-zinc-500 uppercase">Saham Proxy Likuid Sektor:</div>
+        <div class="mb-2 font-mono-code text-[10px] text-zinc-500 uppercase">Emiten Penyusun Kelompok:</div>
         <div class="flex flex-wrap gap-1.5 font-mono-code text-[11px]">
-          ${proxies.map(t => `<span class="px-2 py-0.5 border border-zinc-800 bg-zinc-900 text-zinc-200">${t}</span>`).join("")}
+          ${members.map(t => `<span class="px-2 py-0.5 border border-zinc-800 bg-zinc-900 text-zinc-200">${t}</span>`).join("")}
         </div>
       `;
     }
@@ -426,6 +492,12 @@
     function renderTable() {
       const tbody = document.getElementById("rrg-tbody");
       const visible = getFilteredSectors();
+
+      if (!visible.length) {
+        tbody.innerHTML = `<tr><td colspan="7" class="py-4 px-3 text-center text-zinc-500">Belum ada data untuk kategori ini (pastikan workflow GitHub Actions terbaru sudah selesai).</td></tr>`;
+        return;
+      }
+
       const sorted = [...visible].sort((a, b) => (b.rs_ratio || 0) - (a.rs_ratio || 0));
 
       tbody.innerHTML = sorted.map(sec => {
@@ -435,9 +507,10 @@
         const dMom = sec.rs_momentum - start.y;
         const isSelected = selectedSector === sec.sector;
         const color = QUAD_COLORS[sec.quadrant] || "#a1a1aa";
+        const safeName = sec.sector.replace(/'/g, "\\'");
 
         return `
-          <tr onclick="selectSector('${sec.sector}')" class="cursor-pointer transition ${isSelected ? "bg-zinc-900" : "hover:bg-zinc-900/50"}">
+          <tr onclick="selectSector('${safeName}')" class="cursor-pointer transition ${isSelected ? "bg-zinc-900" : "hover:bg-zinc-900/50"}">
             <td class="py-2.5 px-3 font-bold text-white">${sec.sector}</td>
             <td class="py-2.5 px-3 text-right text-zinc-200">${fmt(sec.rs_ratio)}</td>
             <td class="py-2.5 px-3 text-right ${dRatio >= 0 ? "text-emerald-400" : "text-rose-400"}">${dRatio >= 0 ? "+" : ""}${fmt(dRatio)}</td>
@@ -483,7 +556,9 @@
       }
 
       document.getElementById("last-updated").textContent = data.last_updated || "-";
-      rrgData = Array.isArray(data.rrg) ? data.rrg : [];
+      allDatasets.sector = Array.isArray(data.rrg) ? data.rrg : [];
+      allDatasets.konglo = Array.isArray(data.rrg_konglo) ? data.rrg_konglo : [];
+      allDatasets.theme = Array.isArray(data.rrg_theme) ? data.rrg_theme : [];
       renderAll();
     }
 
