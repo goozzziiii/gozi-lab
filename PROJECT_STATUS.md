@@ -286,3 +286,7 @@ Preview: https://goozzziiii.github.io/gozi-lab/?v=74331c3#playground
 - 10 inline scripts parse PASS; 24 static IDs unique and fragment targets present; 9 existing scripts byte-identical (including curriculum, journal, navigation and mathematical engines); sizing fixture 18 lots PASS. External CTA destinations, actual viewport overflow, keyboard behavior, runtime scoring/storage, renderer performance and deployment not verified. Static audit only; no release sign-off.
 - Next: final release validation with real browser UAT where available.
 Preview: https://goozzziiii.github.io/gozi-lab/?v=4aa1c5b
+
+## Iteration 36A — Owner Journal polish
+- HTML d29e891784d175b8ce12f24b471ddc4a3b25c7d4. Removed Journal intro description and made intro single-column. Inline syntax PASS; browser/deployment unverified. No engine changes.
+- Next: final release validation.
