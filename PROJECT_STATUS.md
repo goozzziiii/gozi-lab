@@ -170,3 +170,10 @@ Preview: https://goozzziiii.github.io/gozi-lab/?v=4b9cb67
 - Config byte equality PASS; inline JS syntax PASS; static integration PASS. Browser desktop/mobile layout and deployment not verified. Styling parameters provisional pending visual review.
 - Next: Academy curriculum readability and course card polish.
 Preview: https://goozzziiii.github.io/gozi-lab/?v=ff23691#academy
+
+## Iteration 24A — Sculpture close-up correction
+- HTML/CSS decd81e8208b07de8584aa09d9db27cbd7969c5a.
+- Owner screenshot feedback: fixed compositor scale 2.5 desktop / 3 mobile, centered viewport, opacity .20 / .17, removed horizontal mask. Pulse logic and renderer pixel budget unchanged; no scroll zoom. Reduced motion preserves static close-up.
+- CSS-only scope equality PASS. Actual visual coverage, clipping, compositor cost and deployment unverified; scale and opacity provisional.
+- Next: owner preview review, then Iteration 25 Academy polish.
+Preview: https://goozzziiii.github.io/gozi-lab/?v=decd81e
