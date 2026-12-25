@@ -334,3 +334,6 @@ Preview: https://goozzziiii.github.io/gozi-lab/?v=c74be41
 
 ## Temporary floating background
 - HTML 6047e387683b74566895fd6024bdcfe63af2e223: CSS compositor-only vertical floating loop (9s, ±12px), opacity 10% desktop/mobile, reduced-motion respected. Existing renderer and scroll logic unchanged; motion toggle hidden. Reversible scope PASS; browser and deployment unverified.
+
+## Editorial paragraph alignment
+- HTML 7628f4d0632eff86c03907d5a5c8cf8ce15f5786: justified section and footer paragraphs and reader prose; centered approved hero retained. Headings, controls, tables and scripts unchanged. Reversible scope PASS; browser UAT and deployment unverified.
