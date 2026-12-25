@@ -327,3 +327,7 @@ Preview: https://goozzziiii.github.io/gozi-lab/?v=d0dcd33
 - HTML dafc5275956257c2c1d0930400168aceae7d1682. Centered eyebrow, headline, description and CTA; bold READ PRICE preserved. Allura Google Fonts stylesheet applied only to structure, with local fallback. Responsive clamps and wrapping rules; no renderer or feature changes.
 - Reversible scope and 10 inline syntax checks PASS. Responsive rules inspected statically; browser viewport, remote font loading and deployment not verified.
 Preview: https://goozzziiii.github.io/gozi-lab/?v=dafc527
+
+## Scroll pulse responsiveness correction
+- Canvas 7df1e0762e8f38917a4f8421d9da7b91c9a2b612; WebGL 2b721d47a2cacd52d488338604ef955afb272f1c; HTML c74be41dd41724cad2f2633025f79e44afe11a43. Pulse traverses eight candles over 1.5 viewport heights (minimum 480px), then reverses; explicit motion toggle respects reduced motion by default and permits opt-in. Fixed camera and candle centers preserved. Both renderer syntax checks PASS. Browser reproduction and deployment unverified; root cause not confirmed.
+Preview: https://goozzziiii.github.io/gozi-lab/?v=c74be41
