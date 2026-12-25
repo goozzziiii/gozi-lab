@@ -87,3 +87,9 @@ Preview: https://goozzziiii.github.io/gozi-lab/?v=21d17c6
 - Documentation only; no runtime changes or new dependencies. Browser/reference inspection and deployment verification pending. No runtime tests performed.
 - Next: live reference inspection and isolated surface/typography specimen. Existing hero runtime UAT remains outstanding.
 Preview (unchanged UI): https://goozzziiii.github.io/gozi-lab/?v=368a473
+
+## Iteration 15 — Expanded reference matrix
+- Documentation: 76e6083fd888d6412584f1b60a3f89f3cdb89d4b.
+- Added Ronald Capital as primary editorial reference, plus Apple, Stripe and Bruno Simon as secondary references. Indexed Ronald Capital content supports thesis-first information hierarchy; live visual and technical inspection pending.
+- Documentation only; no runtime changes or tests. Next: isolated surface and typography specimen. Existing UI unchanged.
+Preview: https://goozzziiii.github.io/gozi-lab/?v=76e6083
