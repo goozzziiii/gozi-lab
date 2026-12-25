@@ -10,14 +10,14 @@
  canvas=renderer.domElement;canvas.setAttribute('aria-hidden','true');canvas.style.cssText='position:absolute;inset:0;width:100%;height:100%;pointer-events:none';
  scene=new T.Scene();camera=new T.PerspectiveCamera(38,640/420,.1,100);group=new T.Group();scene.add(group);
  // Studio lighting: warm key, neutral fill and cool rim; no shadows or post-processing.
- renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
- scene.add(new T.HemisphereLight(0xe7eaf2,0x303b50,1.15));
- const key=new T.DirectionalLight(0xffe0b5,2.6);key.position.set(4,7,5);scene.add(key);
- const fill=new T.DirectionalLight(0xe0e9ff,.85);fill.position.set(-5,2,4);scene.add(fill);
- const rim=new T.DirectionalLight(0xc0d4ff,1.25);rim.position.set(2,5,-6);scene.add(rim);
+ renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;
+ scene.add(new T.HemisphereLight(0xe7eaf2,0x252b35,.95));
+ const key=new T.DirectionalLight(0xffe4bd,3.0);key.position.set(3,6,5);scene.add(key);
+ const fill=new T.DirectionalLight(0xe0e9ff,.95);fill.position.set(-5,2,4);scene.add(fill);
+ const rim=new T.DirectionalLight(0xc0d4ff,1.65);rim.position.set(2,5,-6);scene.add(rim);
  // Satin champagne and graphite: opaque PBR, no environment textures or transmission pass.
- const gold=new T.MeshStandardMaterial({color:0xe5b86d,metalness:.48,roughness:.32});
- const slate=new T.MeshStandardMaterial({color:0x566171,metalness:.22,roughness:.48});
+ const gold=new T.MeshStandardMaterial({color:0xe5b86d,metalness:.38,roughness:.37});
+ const slate=new T.MeshStandardMaterial({color:0x566171,metalness:.18,roughness:.43});
  const goldWick=new T.MeshStandardMaterial({color:0xf3d39b,metalness:.24,roughness:.42});
  const slateWick=new T.MeshStandardMaterial({color:0x9ba8ba,metalness:.12,roughness:.48});
  const values=[32,42,36,55,49,65,58,76,69,91,82,103,95,120];
