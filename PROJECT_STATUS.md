@@ -264,3 +264,10 @@ Preview: https://goozzziiii.github.io/gozi-lab/?v=fd92c87#playground
 - 3,000 generated scenario checks PASS, both answer classes observed per mode, inline syntax and scope equality PASS. Browser/deployment unverified.
 - Next: Playground local XP/rank/progress integration.
 Preview: https://goozzziiii.github.io/gozi-lab/?v=30c73bf#playground
+
+## Iteration 34 — Local Playground progression
+- HTML 24dcae094ec9dfb21a369146569ee32980555230.
+- Persistent aggregate XP, accuracy, current/best streak, eight ranks, next-rank progress. Correct answers award 10/15/20 XP; structure trend 15, swing modes 10. Existing per-question guards precede award hooks. Invalid storage resets; unavailable storage uses session fallback. No accounts, leaderboard, Elo or anti-tamper; concurrent tabs may lose updates. No browser UAT/deployment verification.
+- 3013 state/rank checks PASS; inline syntax and three integration hook count PASS. Other sections unchanged.
+- Next: responsive Playground usability and integration audit.
+Preview: https://goozzziiii.github.io/gozi-lab/?v=24dcae0#playground
