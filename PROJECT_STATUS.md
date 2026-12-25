@@ -156,3 +156,10 @@ Preview: https://goozzziiii.github.io/gozi-lab/?v=a05b1bb
 - Both renderer and inline script syntax PASS; ambient wave absence and choreography replacement static checks PASS. Browser visual sizing, actual GPU/FPS, deployment and footer visibility not verified.
 - Next: owner visual review and geometry polish if needed, then Academy.
 Preview: https://goozzziiii.github.io/gozi-lab/?v=d052913
+
+## Iteration 23C — Scroll-driven candlestick pulse
+- WebGL 57ecb9c9cd9061e9d78a418db09cecaf4227acdc; Canvas e2801439eb923e9daa91f4c67fae641416cab561; HTML 4b9cb675019e1e340abc2fb34d1f2d615c672f6a.
+- Eight fixed-center candles; body height 1.15+3.8*exp(-((7p-i)/.65)^2), wick follows height. Scroll progress p damped at 120ms, reversible, no ambient animation, zoom or translation. Fixed camera fit uses maximum height envelope. Pointer rotation removed. Reduced motion holds first pose. Rendering settles at .001 progress tolerance; existing frame/pixel budgets retained.
+- Renderer and inline syntax PASS; 8 pulse peak checks and numerical settling (25 frames at 30Hz) PASS; translation driver removed. Browser appearance, fallback projection clipping, actual performance and deployment not verified. Height and width parameters provisional pending owner review.
+- Next: owner visual review, then Academy if approved.
+Preview: https://goozzziiii.github.io/gozi-lab/?v=4b9cb67
