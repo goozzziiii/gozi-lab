@@ -17,4 +17,10 @@ Foundation pushed: efec9d0286a65e18223577241101cb7724db1981 activates hero-webgl
 9. Exploded layers: liquidity, structure, execution; educational synthetic examples.
 10. Optimization and mobile/desktop UAT.
 After 3D phase continue buttons/micro-interactions, Academy, Journal reader, editorial CMS, independent public Playground, community, footer, mobile and performance. No paid arcade linking. Owner prefers 5–10 upcoming pushes focused on 3D, not a single massive rewrite.
-Preview: https://goozzziiii.github.io/gozi-lab/?v=efec9d0
+
+## Iteration 05 — Foundation stabilization
+- Code commit: 16bb7bde50d7045223ed6398b3300e8a148856f1; asset cache bump: e19b46b980c6c2d6f58205a8025a0cbdbfd0e84e.
+- Keep Canvas visible until first successful WebGL render; centralized cleanup on initialization/render failure and context loss; remove listeners, dispose geometry/materials and renderer.
+- Remote source inspection: 4/4 expected code markers present. No runtime, syntax, browser, CDN, mobile FPS or deployment verification performed. Preview fetch unavailable.
+- Next: browser smoke test, then Geometry Refinement. Approved design unchanged.
+Preview: https://goozzziiii.github.io/gozi-lab/?v=e19b46b
