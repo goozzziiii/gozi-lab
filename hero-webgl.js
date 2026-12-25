@@ -22,19 +22,20 @@
  const slateWick=new T.MeshStandardMaterial({color:0x9ba8ba,metalness:.12,roughness:.48});
  const values=[32,42,36,55,49,65,58,76,69,91,82,103,95,120];
  const bodyGeometry=new T.BoxGeometry(1,1,1),wickGeometry=new T.CylinderGeometry(1,1,1,8);
- values.forEach((v,i)=>{
+ const candles=[];values.forEach((v,i)=>{
+  const candle=new T.Group();group.add(candle);candles.push(candle);
   const o=(i?values[i-1]:22)/32,p=v/32,x=(i-6.5)*.46,m=p>=o?gold:slate;
   const low=Math.min(o,p)-(.12+(i%3)*.035),high=Math.max(o,p)+(.17+(i%4)*.035);
-  const body=new T.Mesh(bodyGeometry,m);body.scale.set(.29,Math.max(.07,Math.abs(p-o)),.19);body.position.set(x,(p+o)/2,0);group.add(body);
-  const wick=new T.Mesh(wickGeometry,p>=o?goldWick:slateWick);wick.scale.set(.019,high-low,.019);wick.position.set(x,(high+low)/2,0);group.add(wick);
+  const body=new T.Mesh(bodyGeometry,m);body.scale.set(.29,Math.max(.07,Math.abs(p-o)),.19);body.position.set(x,(p+o)/2,0);candle.add(body);
+  const wick=new T.Mesh(wickGeometry,p>=o?goldWick:slateWick);wick.scale.set(.019,high-low,.019);wick.position.set(x,(high+low)/2,0);candle.add(wick);
  });
  const bounds=new T.Box3().setFromObject(group),sphere=bounds.getBoundingSphere(new T.Sphere());
- function fitDistance(aspect){const halfV=T.MathUtils.degToRad(camera.fov/2),halfH=Math.atan(Math.tan(halfV)*aspect);return sphere.radius/Math.sin(Math.min(halfV,halfH))*1.12}
- const grid=new T.GridHelper(8,20,0x51432f,0x252a33);scene.add(grid);
+ function fitDistance(aspect){const halfV=T.MathUtils.degToRad(camera.fov/2),halfH=Math.atan(Math.tan(halfV)*aspect);return sphere.radius/Math.sin(Math.min(halfV,halfH))*1.20}
+ 
  const host=document.createElement('div');host.style.cssText='position:relative;aspect-ratio:640/420;width:100%';fallback.before(host);host.append(fallback,canvas);
- let yaw=-.42,pitch=.32,viewYaw=yaw,viewPitch=pitch,drag=null,visible=true,phase=0,targetPhase=0,last=0;const motion=matchMedia('(prefers-reduced-motion: reduce)'),toggle=document.querySelector('#rotate-art');
+ let yaw=-.42,pitch=.32,viewYaw=yaw,viewPitch=pitch,drag=null,visible=true,phase=0,targetPhase=0,last=0,waveTime=0;const motion=matchMedia('(prefers-reduced-motion: reduce)'),toggle=document.querySelector('#rotate-art');
  function resize(){const w=host.clientWidth||640,h=host.clientHeight||420;renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.5));renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}
- function draw(t){frame=0;if(disposed||!visible||document.hidden)return;const dt=Math.min(50,t-last||0);last=t;if(!motion.matches&&!drag&&toggle.getAttribute('aria-pressed')==='true')yaw+=dt*.00016;const blend=motion.matches?1:1-Math.exp(-Math.max(1,dt)/85);viewYaw+=(yaw-viewYaw)*blend;viewPitch+=(pitch-viewPitch)*blend;phase+=(targetPhase-phase)*(motion.matches?1:1-Math.exp(-Math.max(1,dt)/120));if(Math.abs(targetPhase-phase)<.001)phase=targetPhase;const settling=Math.abs(yaw-viewYaw)+Math.abs(pitch-viewPitch)+Math.abs(targetPhase-phase)>.001;const a=viewYaw+phase*.65,b=viewPitch+phase*.18;const distance=fitDistance(camera.aspect),elevation=Math.max(.08,Math.min(.75,b));camera.position.set(sphere.center.x+Math.sin(a)*Math.cos(elevation)*distance,sphere.center.y+Math.sin(elevation)*distance,sphere.center.z+Math.cos(a)*Math.cos(elevation)*distance);camera.lookAt(sphere.center);try{renderer.render(scene,camera);fallback.style.opacity='0';fallback.dataset.webgl='active'}catch(e){cleanup();console.warn('PCT: Canvas fallback active',e);return}if(!motion.matches&&(settling||toggle.getAttribute('aria-pressed')==='true'))wake()}
+ function draw(t){frame=0;if(disposed||!visible||document.hidden)return;const dt=Math.min(50,t-last||0);last=t;if(!motion.matches&&toggle.getAttribute('aria-pressed')==='true')waveTime+=dt*.001; candles.forEach((c,i)=>{c.position.y=motion.matches?0:.12*Math.sin(waveTime-i*.65)});const blend=motion.matches?1:1-Math.exp(-Math.max(1,dt)/85);viewYaw+=(yaw-viewYaw)*blend;viewPitch+=(pitch-viewPitch)*blend;phase+=(targetPhase-phase)*(motion.matches?1:1-Math.exp(-Math.max(1,dt)/120));if(Math.abs(targetPhase-phase)<.001)phase=targetPhase;const settling=Math.abs(yaw-viewYaw)+Math.abs(pitch-viewPitch)+Math.abs(targetPhase-phase)>.001;const a=viewYaw,b=viewPitch;const distance=fitDistance(camera.aspect),elevation=Math.max(.08,Math.min(.75,b));camera.position.set(sphere.center.x+Math.sin(a)*Math.cos(elevation)*distance,sphere.center.y+Math.sin(elevation)*distance,sphere.center.z+Math.cos(a)*Math.cos(elevation)*distance);camera.lookAt(sphere.center);try{renderer.render(scene,camera);fallback.style.opacity='0';fallback.dataset.webgl='active'}catch(e){cleanup();console.warn('PCT: Canvas fallback active',e);return}if(!motion.matches&&(settling||toggle.getAttribute('aria-pressed')==='true'))wake()}
  function wake(){if(!disposed&&!frame&&visible&&!document.hidden)frame=requestAnimationFrame(draw)}
  function scroll(){const hero=host.closest('.hero');targetPhase=motion.matches||!hero?0:Math.max(0,Math.min(1,-hero.getBoundingClientRect().top/Math.max(1,hero.offsetHeight)));if(motion.matches)phase=0;wake()}
  function down(e){if(!e.isPrimary||e.button!==0||drag)return;drag={id:e.pointerId,x:e.clientX,y:e.clientY,touch:e.pointerType==='touch',axis:null};fallback.setPointerCapture(e.pointerId)}
