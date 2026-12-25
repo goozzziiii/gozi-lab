@@ -80,3 +80,10 @@ Preview: https://goozzziiii.github.io/gozi-lab/?v=11400c5
 - Numerical damping simulation: 3/3 PASS at 30/60/120 FPS. Browser, actual FPS, deployment and visual UAT remain unverified.
 - Mini-step polishing checkpoint reached. Pause new visual feature development for reference reverse engineering; retain annotations, exploded layers and final optimization on roadmap. Runtime UAT remains required before production readiness.
 Preview: https://goozzziiii.github.io/gozi-lab/?v=21d17c6
+
+## Iteration 14 — Reference architecture
+- Documentation commit: 368a4734acc2d64a910f69fb8462b801015b3b1a.
+- Added REFERENCE_ARCHITECTURE.md: approved reference roles, research evidence protocol, isolated prototype sequence and integration gates.
+- Documentation only; no runtime changes or new dependencies. Browser/reference inspection and deployment verification pending. No runtime tests performed.
+- Next: live reference inspection and isolated surface/typography specimen. Existing hero runtime UAT remains outstanding.
+Preview (unchanged UI): https://goozzziiii.github.io/gozi-lab/?v=368a473
