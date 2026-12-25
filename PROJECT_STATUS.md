@@ -237,3 +237,9 @@ Preview: https://goozzziiii.github.io/gozi-lab/?v=7418201#playground
 - 3,000 generated scenario checks PASS (OHLC, pivot confirmation, answer key); inline syntax and scope equality PASS. Browser interaction/deployment unverified. No persistence.
 - Next: position sizing calculator.
 Preview: https://goozzziiii.github.io/gozi-lab/?v=343bbb6#playground
+
+## Iteration 30A — Owner visual feedback
+- HTML 1e9fe475d220ccfd2cba8a4ae71c228fb6f8910e.
+- Desktop-only hero typography enlarged, Academy intro side text removed, six distinct inline SVG module icons added. Mobile hero rules, scripts, curriculum, pricing and sculpture unchanged.
+- Inline syntax and six-icon count PASS. Actual desktop fit and deployment unverified; typography sizes provisional pending owner review.
+- Next: position sizing calculator.
