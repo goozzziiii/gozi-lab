@@ -114,3 +114,10 @@ Preview: https://goozzziiii.github.io/gozi-lab/?v=efd091e
 - Static fixed-position rule check PASS; browser rendering, deployment, contrast and FPS not verified.
 - Next: scroll-reactive wave phase, then section positioning.
 Preview: https://goozzziiii.github.io/gozi-lab/?v=8110dfc
+
+## Iteration 19 — Scroll-reactive wave
+- WebGL d3620fbecdcc6108dc1ac146b4eeaff6690b8c42; Canvas 1faf9dab74e3b626d030579b7fc3cb0ed2a392b4; cache 010424933368e5c5a01d23bc5998794054bf36f8.
+- Full document scroll progress drives an additional 2π wave phase, damped at 120ms. Scroll direction reverses phase contribution; ambient wave remains. No camera orbit, new dependency or geometry allocation. Canvas scroll scale/translation removed for parity. Reduced motion disables wave.
+- Syntax compilation 2/2 PASS; damping numerical parity at 30/60/120 FPS PASS. Browser, actual FPS, footer visibility and deployment remain unverified.
+- Next: dynamic section positioning and contrast review.
+Preview: https://goozzziiii.github.io/gozi-lab/?v=0104249
