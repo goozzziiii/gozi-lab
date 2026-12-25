@@ -257,3 +257,10 @@ Preview: https://goozzziiii.github.io/gozi-lab/?v=de40839#playground
 - 105 mathematical checks PASS; inline syntax and scope equality PASS. Browser and deployment unverified.
 - Next: chart challenges.
 Preview: https://goozzziiii.github.io/gozi-lab/?v=fd92c87#playground
+
+## Iteration 33 — Chart challenges engine
+- HTML 30c73bfc9fc8c375d718995201828fcdf4bddc9e.
+- 16-bar procedural OHLC, SVG with planned entry/stop/target, three difficulty modes, rule-based accept/skip, net R/R and historical direction checks, scoring and explanations. No future bars or predictive labels. Direction is endpoint comparison, not swing trend; advanced round-trip cost fixed at one price unit per share. Session-only scoring.
+- 3,000 generated scenario checks PASS, both answer classes observed per mode, inline syntax and scope equality PASS. Browser/deployment unverified.
+- Next: Playground local XP/rank/progress integration.
+Preview: https://goozzziiii.github.io/gozi-lab/?v=30c73bf#playground
