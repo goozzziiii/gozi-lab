@@ -322,3 +322,8 @@ Preview: https://goozzziiii.github.io/gozi-lab/?v=0d398c1
 ## v1.0.2 — Owner hero CTA polish
 - HTML d0dcd339d5a43755f8114fa79ca25d9a49eeb736. Centered hero description and CTA row only; headline unchanged. Added Join Komunitas anchor to existing WhatsApp community section, smooth scroll with reduced-motion fallback and narrow mobile stacking. Scope, anchor target and inline syntax PASS; browser/deployment unverified.
 Preview: https://goozzziiii.github.io/gozi-lab/?v=d0dcd33
+
+## v1.0.3 — Centered handwritten hero
+- HTML dafc5275956257c2c1d0930400168aceae7d1682. Centered eyebrow, headline, description and CTA; bold READ PRICE preserved. Allura Google Fonts stylesheet applied only to structure, with local fallback. Responsive clamps and wrapping rules; no renderer or feature changes.
+- Reversible scope and 10 inline syntax checks PASS. Responsive rules inspected statically; browser viewport, remote font loading and deployment not verified.
+Preview: https://goozzziiii.github.io/gozi-lab/?v=dafc527
