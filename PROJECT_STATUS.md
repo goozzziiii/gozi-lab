@@ -7,7 +7,7 @@ Graphite #0b0d11, champagne gold #e5b86d, compact institutional editorial design
 Foundation pushed: efec9d0286a65e18223577241101cb7724db1981 activates hero-webgl.js, Three.js 0.170.0 pinned CDN dynamic import, real box/cylinder geometry, standard materials, lights, camera, drag/scroll, Canvas fallback. Supporting commits 5b27629, 5ec37d7, 5845d06. Browser, CDN, mobile performance and Pages deployment NOT verified. Existing Canvas fallback animation suspended while WebGL active. Review renderer lifecycle, resize, context loss, reduced motion and controls before further visual expansion. External CDN dependency is a deliberate initial choice; consider self-hosted pinned module later. No GSAP yet. Synthetic data only.
 ## Next 10-step 3D roadmap
 1. Rendering foundation — implemented, verification pending.
-2. Geometry refinement — NEXT after smoke test; candle proportions, wicks, depth and framing.
+2. Geometry refinement — first pass implemented; framing and browser review pending.
 3. Materials — metallic gold, graphite, restrained glass.
 4. Lighting — cinematic but lightweight.
 5. Camera — smooth orbit and transitions.
@@ -24,3 +24,10 @@ After 3D phase continue buttons/micro-interactions, Academy, Journal reader, edi
 - Remote source inspection: 4/4 expected code markers present. No runtime, syntax, browser, CDN, mobile FPS or deployment verification performed. Preview fetch unavailable.
 - Next: browser smoke test, then Geometry Refinement. Approved design unchanged.
 Preview: https://goozzziiii.github.io/gozi-lab/?v=e19b46b
+
+## Iteration 06 — Geometry refinement (first pass)
+- Code: 886867799fa7853ff27d648130318354884a36e8; cache: 643aa37bc2e7e4c43571aecf79a62929ab885c87.
+- Shared unit box/cylinder geometries (28 candle geometry allocations reduced to 2); asymmetric deterministic synthetic wicks; slimmer depth; unique resource disposal.
+- Numerical check: all 14 candles have positive body height and valid high/low bounds. Browser smoke test remains unavailable; owner authorized continuation, so this limited geometry pass proceeds with runtime verification pending. No measured FPS improvement claimed.
+- Next: verify browser rendering and framing before materials. Canvas fallback retains previous visual geometry.
+Preview: https://goozzziiii.github.io/gozi-lab/?v=643aa37
