@@ -337,3 +337,6 @@ Preview: https://goozzziiii.github.io/gozi-lab/?v=c74be41
 
 ## Editorial paragraph alignment
 - HTML 7628f4d0632eff86c03907d5a5c8cf8ce15f5786: justified section and footer paragraphs and reader prose; centered approved hero retained. Headings, controls, tables and scripts unchanged. Reversible scope PASS; browser UAT and deployment unverified.
+
+## Hero decorative accents
+- HTML db9719076fd0da776712b8312136dc78c89c23a8: candle opacity 5% desktop/mobile; 12 static decorative stars, squares, diamonds and marks, responsive and aria-hidden. Existing floating animation, scripts and content preserved. Reversible scope PASS; browser/deployment unverified.
