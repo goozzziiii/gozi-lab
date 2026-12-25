@@ -290,3 +290,9 @@ Preview: https://goozzziiii.github.io/gozi-lab/?v=4aa1c5b
 ## Iteration 36A — Owner Journal polish
 - HTML d29e891784d175b8ce12f24b471ddc4a3b25c7d4. Removed Journal intro description and made intro single-column. Inline syntax PASS; browser/deployment unverified. No engine changes.
 - Next: final release validation.
+
+## Iteration 37 — Release candidate validation
+- Report commit fe06525beca35a0caf1ab9f8e6eaf6b20481d732; RELEASE_VALIDATION.md records 1,011 static/numerical assertions and 2700 procedural answer-presence checks, 13 JavaScript source parses PASS.
+- No code changes required by executed checks. Source-validated candidate; browser UAT, live CTA, runtime persistence, WebGL performance and deployment remain pending. No production sign-off.
+- Next: owner/browser UAT and release sign-off.
+Preview: https://goozzziiii.github.io/gozi-lab/?v=fe06525
