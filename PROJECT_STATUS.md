@@ -8,7 +8,7 @@ Foundation pushed: efec9d0286a65e18223577241101cb7724db1981 activates hero-webgl
 ## Next 10-step 3D roadmap
 1. Rendering foundation — implemented, verification pending.
 2. Geometry refinement — geometry and adaptive framing implemented; browser review pending.
-3. Materials — metallic gold, graphite, restrained glass.
+3. Materials — opaque satin champagne/graphite first pass implemented; glass deferred pending visual UAT.
 4. Lighting — cinematic but lightweight.
 5. Camera — smooth orbit and transitions.
 6. Pointer/touch interaction.
@@ -38,3 +38,10 @@ Preview: https://goozzziiii.github.io/gozi-lab/?v=643aa37
 - Analytical angular-fit checks: 4/4 PASS for aspect ratios 0.65, 1, 640/420, 2. No browser/runtime/deployment/FPS verification; conservative framing may appear smaller than desired and requires visual UAT.
 - Next: Materials first pass; preserve approved design. Browser smoke test still outstanding.
 Preview: https://goozzziiii.github.io/gozi-lab/?v=d4fdec9
+
+## Iteration 08 — Materials
+- Code: 947855068ee8aa8aa828686523755bae189b694e; cache: 65d63a672cca67c7bb4198f9f71de52c8fbc471e.
+- Four shared opaque MeshStandardMaterial variants: champagne gold and graphite bodies, brighter contrasting wicks. Moderate metalness without environment textures. Glass/transmission deliberately deferred to avoid extra rendering cost before UAT.
+- Remote source check: four material parameter pairs within [0,1], wick assignment present (PASS). No browser, visual, runtime, deployment or FPS verification.
+- Next: lightweight lighting refinement, browser smoke test outstanding.
+Preview: https://goozzziiii.github.io/gozi-lab/?v=65d63a6
