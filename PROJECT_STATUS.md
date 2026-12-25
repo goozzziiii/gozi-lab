@@ -11,7 +11,7 @@ Foundation pushed: efec9d0286a65e18223577241101cb7724db1981 activates hero-webgl
 3. Materials — opaque satin champagne/graphite first pass implemented; glass deferred pending visual UAT.
 4. Lighting — studio lighting first pass implemented; visual UAT pending.
 5. Camera — exponential orbit damping and shortest-path reset implemented; runtime UAT pending.
-6. Pointer/touch interaction.
+6. Pointer/touch — primary pointer and horizontal touch axis lock implemented; device UAT pending.
 7. Scroll choreography.
 8. Market structure annotations HH/HL/LH/LL.
 9. Exploded layers: liquidity, structure, execution; educational synthetic examples.
@@ -59,3 +59,10 @@ Preview: https://goozzziiii.github.io/gozi-lab/?v=e54ac0c
 - Numerical damping check: 3/3 PASS at simulated 30/60/120 FPS over one second (not measured FPS). Browser/runtime/deployment and visual verification pending.
 - Next: pointer/touch interaction; browser smoke test outstanding.
 Preview: https://goozzziiii.github.io/gozi-lab/?v=891cf5a
+
+## Iteration 11 — Mobile touch
+- WebGL: 0b37ddf1c24814efcb5107c32b3ca11987dcbbf1; Canvas: 086c72a2665e7df189de2ec011c307557bc349a9; cache: a900f230b9a415fe66d13d9b5eebb81875213042.
+- Primary pointer ID tracking, pointer capture, 8px gesture threshold and 1.2 horizontal dominance ratio; touch rotates horizontally only, vertical/diagonal gestures yield to native pan-y; mouse retains two-axis drag. Canvas drag suppressed while WebGL active.
+- Gesture classifier simulation: 5/5 PASS; pan-y CSS present. Real touch, pointer capture, browser runtime, deployment and FPS not verified.
+- Next: scroll choreography; browser smoke test outstanding.
+Preview: https://goozzziiii.github.io/gozi-lab/?v=a900f23
