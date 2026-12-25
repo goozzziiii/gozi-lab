@@ -3,7 +3,7 @@
  const fallback=document.querySelector('#market-art');if(!fallback)return;
  let renderer,scene,camera,group,frame=0,observer,canvas,disposed=false;
  const listeners=new AbortController();
- function cleanup(){if(disposed)return;disposed=true;listeners.abort();cancelAnimationFrame(frame);observer?.disconnect();canvas?.remove();fallback.style.opacity='';delete fallback.dataset.webgl;scene?.traverse(o=>{o.geometry?.dispose();if(o.material){for(const m of [].concat(o.material))m.dispose()}});renderer?.dispose();fallback.dispatchEvent(new Event('pct-renderer-change'));}
+ function cleanup(){if(disposed)return;disposed=true;listeners.abort();cancelAnimationFrame(frame);observer?.disconnect();canvas?.remove();fallback.style.opacity='';delete fallback.dataset.webgl;const geometries=new Set(),materials=new Set();scene?.traverse(o=>{if(o.geometry)geometries.add(o.geometry);if(o.material)for(const m of [].concat(o.material))materials.add(m)});geometries.forEach(g=>g.dispose());materials.forEach(m=>m.dispose());renderer?.dispose();fallback.dispatchEvent(new Event('pct-renderer-change'));}
  try{
  const T=await import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js');
  renderer=new T.WebGLRenderer({alpha:true,antialias:true,powerPreference:'low-power'});
@@ -12,7 +12,13 @@
  scene.add(new T.HemisphereLight(0xffe4b7,0x303b50,2));const key=new T.DirectionalLight(0xffd39a,3);key.position.set(4,7,5);scene.add(key);
  const gold=new T.MeshStandardMaterial({color:0xc99a55,metalness:.65,roughness:.35}),slate=new T.MeshStandardMaterial({color:0x68788e,metalness:.45,roughness:.45});
  const values=[32,42,36,55,49,65,58,76,69,91,82,103,95,120];
- values.forEach((v,i)=>{const o=(i?values[i-1]:22)/32,p=v/32,x=(i-6.5)*.46,m=p>=o?gold:slate;const body=new T.Mesh(new T.BoxGeometry(.27,Math.max(.07,Math.abs(p-o)),.27),m);body.position.set(x,(p+o)/2,0);group.add(body);const wick=new T.Mesh(new T.CylinderGeometry(.018,.018,Math.abs(p-o)+.42,8),m);wick.position.copy(body.position);group.add(wick)});
+ const bodyGeometry=new T.BoxGeometry(1,1,1),wickGeometry=new T.CylinderGeometry(1,1,1,8);
+ values.forEach((v,i)=>{
+  const o=(i?values[i-1]:22)/32,p=v/32,x=(i-6.5)*.46,m=p>=o?gold:slate;
+  const low=Math.min(o,p)-(.12+(i%3)*.035),high=Math.max(o,p)+(.17+(i%4)*.035);
+  const body=new T.Mesh(bodyGeometry,m);body.scale.set(.29,Math.max(.07,Math.abs(p-o)),.19);body.position.set(x,(p+o)/2,0);group.add(body);
+  const wick=new T.Mesh(wickGeometry,m);wick.scale.set(.019,high-low,.019);wick.position.set(x,(high+low)/2,0);group.add(wick);
+ });
  const grid=new T.GridHelper(8,20,0x51432f,0x252a33);scene.add(grid);
  const host=document.createElement('div');host.style.cssText='position:relative;aspect-ratio:640/420;width:100%';fallback.before(host);host.append(fallback,canvas);
  let yaw=-.42,pitch=.32,drag=null,visible=true,phase=0,last=0;const motion=matchMedia('(prefers-reduced-motion: reduce)'),toggle=document.querySelector('#rotate-art');
