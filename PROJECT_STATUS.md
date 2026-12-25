@@ -128,3 +128,10 @@ Preview: https://goozzziiii.github.io/gozi-lab/?v=0104249
 - Inline script syntax PASS; smoothstep bounds numerical check PASS; static integration PASS. Browser readability, stacking, footer visibility, deployment and FPS not verified.
 - Next: lighting and material refinement; runtime UAT outstanding.
 Preview: https://goozzziiii.github.io/gozi-lab/?v=93a3834
+
+## Iteration 21 — Lighting and material refinement
+- WebGL 64dc3b0cdb5bcb2dd1e0d3790d6623fbe56d5650; Canvas 6e46aaab71a7e3a6c2f033783c4c7011279660c8; cache 56be0cc57f48f1dd09dbfde3749ec1aa6a8d5263.
+- Tuned existing key/fill/rim and hemisphere intensities, exposure and satin roughness/metalness. Canvas palette and edge contrast adjusted. Same light count, geometry, material count and renderer; no shadows, textures, postprocessing or dependencies added. Wave and positioning preserved.
+- JavaScript syntax 2/2 PASS; unchanged light count PASS. Visual quality, GPU cost, browser, deployment and FPS not measured.
+- Next: mobile and performance optimization, followed by runtime UAT.
+Preview: https://goozzziiii.github.io/gozi-lab/?v=56be0cc
