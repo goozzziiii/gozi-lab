@@ -313,3 +313,8 @@ Preview: https://goozzziiii.github.io/gozi-lab/?v=c109d74#playground
 - 10 inline script syntax checks PASS. Documentation-only checkpoint; no application changes or release tag.
 - Next: maintenance and outstanding browser/deployment UAT gates in RELEASE_VALIDATION.md. No new features without owner approval.
 Preview: https://goozzziiii.github.io/gozi-lab/?v=c109d74
+
+## v1.0.1 — Owner footer disclosure update
+- HTML 0d398c1ae4cb298431d447b6a4695b69135247c8. Removed public editorial workspace link; editor.html remains accessible by direct URL and exports JSON locally, not an authenticated admin area. Expanded footer education, capital risk, data/model limitations and user responsibility disclosure. Not legal compliance certification.
+- Reversible scope and inline syntax PASS. No other application changes. Browser/deployment unverified.
+Preview: https://goozzziiii.github.io/gozi-lab/?v=0d398c1
