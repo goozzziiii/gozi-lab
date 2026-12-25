@@ -301,3 +301,8 @@ Preview: https://goozzziiii.github.io/gozi-lab/?v=fe06525
 - HTML 9e7ab82af8bc57782c6757f905eb17495a95bac1. Monochrome hollow/filled recognition and structure candles, varied swing amplitude and irregular candle progression, subtle grid, Monte Carlo metric cards, readable controls and feedback across six modules. OHLC remains visible for direction identification; hollow/filled convention still encodes direction. No scoring, XP, storage or Monte Carlo math changes.
 - 3000 structure answer/OHLC checks and inline syntax PASS. Browser layout/deployment unverified; owner UAT pending.
 Preview: https://goozzziiii.github.io/gozi-lab/?v=9e7ab82#playground
+
+## Iteration 37B — Final arcade UI polish
+- HTML c109d743ae722cb940639fcef444f4ada857f57d. Shortened module descriptions, structured assumptions without removing limitations, consistent labels, two-column calculator forms with narrow-screen stacking, chart frames and readable controls. All 10 inline scripts byte-identical; syntax and reversible scope checks PASS. No engine/scoring/storage changes. Browser rendering and deployment unverified.
+- Next: owner UAT and release sign-off.
+Preview: https://goozzziiii.github.io/gozi-lab/?v=c109d74#playground
