@@ -13,12 +13,12 @@
  // Studio lighting: warm key, neutral fill and cool rim; no shadows or post-processing.
  renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;
  scene.add(new T.HemisphereLight(0xe7eaf2,0x252b35,.95));
- const key=new T.DirectionalLight(0xffe4bd,3.0);key.position.set(3,6,5);scene.add(key);
- const fill=new T.DirectionalLight(0xe0e9ff,.95);fill.position.set(-5,2,4);scene.add(fill);
- const rim=new T.DirectionalLight(0xc0d4ff,1.65);rim.position.set(2,5,-6);scene.add(rim);
+ const key=new T.DirectionalLight(0xffe4bd,2.65);key.position.set(3,6,5);scene.add(key);
+ const fill=new T.DirectionalLight(0xe0e9ff,1.05);fill.position.set(-5,2,4);scene.add(fill);
+ const rim=new T.DirectionalLight(0xc0d4ff,1.35);rim.position.set(2,5,-6);scene.add(rim);
  // Satin champagne and graphite: opaque PBR, no environment textures or transmission pass.
- const gold=new T.MeshStandardMaterial({color:0xe5b86d,metalness:.38,roughness:.37});
- const slate=new T.MeshStandardMaterial({color:0x566171,metalness:.18,roughness:.43});
+ const gold=new T.MeshStandardMaterial({color:0xe5b86d,metalness:.38,roughness:.44});
+ const slate=new T.MeshStandardMaterial({color:0x566171,metalness:.18,roughness:.49});
  const goldWick=new T.MeshStandardMaterial({color:0xf3d39b,metalness:.24,roughness:.42});
  const slateWick=new T.MeshStandardMaterial({color:0x9ba8ba,metalness:.12,roughness:.48});
  const values=[{o:4.1,p:7.5},{o:6.2,p:3.6},{o:3.1,p:5.9},{o:4.8,p:2.8},{o:1.7,p:4.1},{o:3.2,p:1.3},{o:.7,p:2.5},{o:1.8,p:.5}];
@@ -36,7 +36,7 @@
  const host=document.createElement('div');host.style.cssText='position:relative;aspect-ratio:640/420;width:100%';fallback.before(host);host.append(fallback,canvas);
  let yaw=-.42,pitch=.32,viewYaw=yaw,viewPitch=pitch,drag=null,visible=true,phase=0,targetPhase=0,last=0,waveTime=0;const motion=matchMedia('(prefers-reduced-motion: reduce)'),toggle=document.querySelector('#rotate-art');
  function resize(){const w=host.clientWidth||640,h=host.clientHeight||420;renderer.setPixelRatio(Math.min(devicePixelRatio||1,mobile.matches||lowMemory?1:1.25,Math.sqrt(1200000/(w*h))));renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}
- function draw(t){frame=0;if(disposed||!visible||document.hidden)return;const interval=1000/(mobile.matches||lowMemory?24:30);if(last&&t-last<interval-1){wake();return}const dt=last?Math.min(100,t-last):0;last=t; const blend=motion.matches?1:1-Math.exp(-Math.max(1,dt)/85);viewYaw+=(yaw-viewYaw)*blend;viewPitch+=(pitch-viewPitch)*blend;phase=motion.matches?0:phase+(targetPhase-phase)*(1-Math.exp(-Math.max(1,dt)/120));if(Math.abs(targetPhase-phase)<.001)phase=targetPhase;candles.forEach(({body,wick},i)=>{body.scale.y=pulse(i,phase);wick.scale.y=body.scale.y+.5});const settling=Math.abs(targetPhase-phase)>.001;const a=-.42,b=.32;const distance=fitDistance(camera.aspect),elevation=Math.max(.08,Math.min(.75,b));camera.position.set(sphere.center.x+Math.sin(a)*Math.cos(elevation)*distance,sphere.center.y+Math.sin(elevation)*distance,sphere.center.z+Math.cos(a)*Math.cos(elevation)*distance);camera.lookAt(sphere.center);try{renderer.render(scene,camera);fallback.style.opacity='0';fallback.dataset.webgl='active'}catch(e){cleanup();console.warn('PCT: Canvas fallback active',e);return}if(!motion.matches&&settling)wake()}
+ function draw(t){frame=0;if(disposed||!visible||document.hidden)return;const interval=1000/(mobile.matches||lowMemory?24:30);if(last&&t-last<interval-1){wake();return}const dt=last?Math.min(100,t-last):0;last=t; const blend=motion.matches?1:1-Math.exp(-Math.max(1,dt)/85);viewYaw+=(yaw-viewYaw)*blend;viewPitch+=(pitch-viewPitch)*blend;phase=motion.matches?0:phase+(targetPhase-phase)*(1-Math.exp(-Math.max(1,dt)/200));if(Math.abs(targetPhase-phase)<.001)phase=targetPhase;candles.forEach(({body,wick},i)=>{body.scale.y=pulse(i,phase);wick.scale.y=body.scale.y+.5});const settling=Math.abs(targetPhase-phase)>.001;const a=-.42,b=.32;const distance=fitDistance(camera.aspect),elevation=Math.max(.08,Math.min(.75,b));camera.position.set(sphere.center.x+Math.sin(a)*Math.cos(elevation)*distance,sphere.center.y+Math.sin(elevation)*distance,sphere.center.z+Math.cos(a)*Math.cos(elevation)*distance);camera.lookAt(sphere.center);try{renderer.render(scene,camera);fallback.style.opacity='0';fallback.dataset.webgl='active'}catch(e){cleanup();console.warn('PCT: Canvas fallback active',e);return}if(!motion.matches&&settling)wake()}
  function wake(){if(!disposed&&!frame&&visible&&!document.hidden)frame=requestAnimationFrame(draw)}
  function scroll(){const root=document.scrollingElement||document.documentElement;targetPhase=motion.matches?0:Math.max(0,Math.min(1,root.scrollTop/Math.max(1,root.scrollHeight-root.clientHeight)));wake()}
  observer=new IntersectionObserver(([e])=>{visible=e.isIntersecting;last=0;if(!visible){cancelAnimationFrame(frame);frame=0}else wake()});observer.observe(host);window.addEventListener('resize',()=>{if(!disposed){resize();wake()}},{passive:true,signal:listeners.signal});window.addEventListener('scroll',scroll,{passive:true,signal:listeners.signal});document.addEventListener('visibilitychange',()=>{last=0;if(document.hidden){cancelAnimationFrame(frame);frame=0}else wake()},{signal:listeners.signal});motion.addEventListener('change',scroll,{signal:listeners.signal});
