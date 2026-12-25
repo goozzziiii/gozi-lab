@@ -73,3 +73,10 @@ Preview: https://goozzziiii.github.io/gozi-lab/?v=a900f23
 - Numerical damping simulation: 3/3 PASS at 30/60/120 FPS; browser/runtime/deployment and visual verification remain pending. Owner authorized continued limited polishing despite unavailable browser UAT.
 - Next: fallback scroll timing consistency and checkpoint review before reference reverse engineering.
 Preview: https://goozzziiii.github.io/gozi-lab/?v=11400c5
+
+## Iteration 13 — Fallback timing / mini-step checkpoint
+- Code: e6eadcccf8db8bcc23b401ae74f4bc068ad035ae; cache: 21d17c632df3767d0c6e73c163797c05ec6d78b6.
+- Canvas fallback now uses the same 120ms time-based scroll damping and final settling threshold as WebGL. No visual redesign.
+- Numerical damping simulation: 3/3 PASS at 30/60/120 FPS. Browser, actual FPS, deployment and visual UAT remain unverified.
+- Mini-step polishing checkpoint reached. Pause new visual feature development for reference reverse engineering; retain annotations, exploded layers and final optimization on roadmap. Runtime UAT remains required before production readiness.
+Preview: https://goozzziiii.github.io/gozi-lab/?v=21d17c6
