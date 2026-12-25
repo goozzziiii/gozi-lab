@@ -10,14 +10,18 @@
  canvas=renderer.domElement;canvas.setAttribute('aria-hidden','true');canvas.style.cssText='position:absolute;inset:0;width:100%;height:100%;pointer-events:none';
  scene=new T.Scene();camera=new T.PerspectiveCamera(38,640/420,.1,100);group=new T.Group();scene.add(group);
  scene.add(new T.HemisphereLight(0xffe4b7,0x303b50,2));const key=new T.DirectionalLight(0xffd39a,3);key.position.set(4,7,5);scene.add(key);
- const gold=new T.MeshStandardMaterial({color:0xc99a55,metalness:.65,roughness:.35}),slate=new T.MeshStandardMaterial({color:0x68788e,metalness:.45,roughness:.45});
+ // Satin champagne and graphite: opaque PBR, no environment textures or transmission pass.
+ const gold=new T.MeshStandardMaterial({color:0xe5b86d,metalness:.48,roughness:.32});
+ const slate=new T.MeshStandardMaterial({color:0x566171,metalness:.22,roughness:.48});
+ const goldWick=new T.MeshStandardMaterial({color:0xf3d39b,metalness:.24,roughness:.42});
+ const slateWick=new T.MeshStandardMaterial({color:0x9ba8ba,metalness:.12,roughness:.48});
  const values=[32,42,36,55,49,65,58,76,69,91,82,103,95,120];
  const bodyGeometry=new T.BoxGeometry(1,1,1),wickGeometry=new T.CylinderGeometry(1,1,1,8);
  values.forEach((v,i)=>{
   const o=(i?values[i-1]:22)/32,p=v/32,x=(i-6.5)*.46,m=p>=o?gold:slate;
   const low=Math.min(o,p)-(.12+(i%3)*.035),high=Math.max(o,p)+(.17+(i%4)*.035);
   const body=new T.Mesh(bodyGeometry,m);body.scale.set(.29,Math.max(.07,Math.abs(p-o)),.19);body.position.set(x,(p+o)/2,0);group.add(body);
-  const wick=new T.Mesh(wickGeometry,m);wick.scale.set(.019,high-low,.019);wick.position.set(x,(high+low)/2,0);group.add(wick);
+  const wick=new T.Mesh(wickGeometry,p>=o?goldWick:slateWick);wick.scale.set(.019,high-low,.019);wick.position.set(x,(high+low)/2,0);group.add(wick);
  });
  const bounds=new T.Box3().setFromObject(group),sphere=bounds.getBoundingSphere(new T.Sphere());
  function fitDistance(aspect){const halfV=T.MathUtils.degToRad(camera.fov/2),halfH=Math.atan(Math.tan(halfV)*aspect);return sphere.radius/Math.sin(Math.min(halfV,halfH))*1.12}
