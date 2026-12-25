@@ -142,3 +142,10 @@ Preview: https://goozzziiii.github.io/gozi-lab/?v=56be0cc
 - Syntax 2/2 PASS; simulated 60Hz scheduler frame caps PASS ([{"target":24,"rendered":20},{"target":30,"rendered":30}]). Actual device performance, browser layout, context-loss runtime, footer visibility and deployment unverified.
 - Next: final runtime visual UAT and corrective fixes before approval.
 Preview: https://goozzziiii.github.io/gozi-lab/?v=51d4c1f
+
+## Iteration 23 — Static stabilization and UAT gate
+- WebGL 65c954eb683d83e74a2d2b4a96c38f53b54fb329; Canvas 4ace060138e4f5a250253c3e4e5a0163173c2b23; HTML a05b1bb26938746d41c397b9b4ee8ef2c0f874be.
+- Source audit identified pause still allowing scroll phase motion, reduced-motion control mismatch, main-only stacking context and footer pose not necessarily reached at scroll end. Fixed phase gating, disabled toggle under reduced motion, moved isolation to body, clipped horizontal overflow, reserved footer control space and explicitly selected final pose at scroll end. Paused section transforms use neutral pose. No curriculum or other repo changes.
+- Syntax compilation of both renderers and all inline scripts PASS. Live browser unavailable; desktop/mobile visual UAT, contrast, footer stacking, FPS, GPU/RAM and deployment remain unverified. Do not mark production approved.
+- Next: owner visual review / live browser UAT before Academy editorial work.
+Preview: https://goozzziiii.github.io/gozi-lab/?v=a05b1bb
