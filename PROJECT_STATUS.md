@@ -204,3 +204,8 @@ Preview: https://goozzziiii.github.io/gozi-lab/?v=0caa511#academy
 - Inline syntax and static scope/integration PASS. Live browser layout, modal interaction and deployment not verified. Featured selection uses latest date rather than manual editorial pin.
 - Next: Journal reading and publication polish.
 Preview: https://goozzziiii.github.io/gozi-lab/?v=500e061#journal
+
+## Iteration 26A — Remove public student portal entry
+- HTML 8f9ece9f35be3a9b143a81f4c29164698f348841.
+- Removed Academy student portal text and link at owner request. Other content unchanged. Syntax PASS. This is link removal, not access control; paid portal repository untouched. Deployment unverified.
+- Next: Journal reading and publication polish.
