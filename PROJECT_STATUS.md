@@ -149,3 +149,10 @@ Preview: https://goozzziiii.github.io/gozi-lab/?v=51d4c1f
 - Syntax compilation of both renderers and all inline scripts PASS. Live browser unavailable; desktop/mobile visual UAT, contrast, footer stacking, FPS, GPU/RAM and deployment remain unverified. Do not mark production approved.
 - Next: owner visual review / live browser UAT before Academy editorial work.
 Preview: https://goozzziiii.github.io/gozi-lab/?v=a05b1bb
+
+## Iteration 23B — Oversized scroll-driven sculpture
+- WebGL 9e2031a9b2c8000a2afc7bc917a0444c32491a77; Canvas c42fa067689f8b28023f2853e91529403fcaeeec; HTML d052913843bb3e579d3daf3c99d6495854984153.
+- Eight oversized descending candles, static geometry; ambient wave removed. Scroll-only vertical CSS transform with 120ms damping, settles and stops; reduced motion static. Hidden legacy pause binding retained. Existing material and fallback preserved. Mobile opacity .34, desktop .48; sizing is provisional pending owner review.
+- Both renderer and inline script syntax PASS; ambient wave absence and choreography replacement static checks PASS. Browser visual sizing, actual GPU/FPS, deployment and footer visibility not verified.
+- Next: owner visual review and geometry polish if needed, then Academy.
+Preview: https://goozzziiii.github.io/gozi-lab/?v=d052913
