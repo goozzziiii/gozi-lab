@@ -191,3 +191,9 @@ Preview: https://goozzziiii.github.io/gozi-lab/?v=4724f5e
 - Scope equality PASS; inline JS syntax PASS. Actual desktop/mobile readability, contrast and deployment not browser verified. Visual parameters provisional.
 - Next: Academy visual review and Journal editorial experience.
 Preview: https://goozzziiii.github.io/gozi-lab/?v=0caa511#academy
+
+## Iteration 25A — Owner enrollment and pricing update
+- HTML be0aeafc55ca48c00b1bc2ce826a5e4b67088324.
+- Level 1 Batch 01 enrollment closed; replace its registration CTA with noninteractive closed label. Level 2 price Rp399.000. Level 1 price, Level 3, curriculum, student portal and sculpture unchanged.
+- Inline syntax and static integration PASS; live deployment unverified.
+- Next: Journal editorial publication.
