@@ -121,3 +121,10 @@ Preview: https://goozzziiii.github.io/gozi-lab/?v=8110dfc
 - Syntax compilation 2/2 PASS; damping numerical parity at 30/60/120 FPS PASS. Browser, actual FPS, footer visibility and deployment remain unverified.
 - Next: dynamic section positioning and contrast review.
 Preview: https://goozzziiii.github.io/gozi-lab/?v=0104249
+
+## Iteration 20 — Dynamic section positioning
+- HTML/CSS/JS: 93a383429f34ab062b5c15b8e49f1381b4b457d3.
+- Section-center interpolation with smoothstep controls fixed sculpture horizontal offset, scale and opacity. Mobile suppresses horizontal travel and caps opacity; reduced motion suppresses positional transforms. Existing renderer and wave preserved; scroll work coalesced with requestAnimationFrame. No new dependency.
+- Inline script syntax PASS; smoothstep bounds numerical check PASS; static integration PASS. Browser readability, stacking, footer visibility, deployment and FPS not verified.
+- Next: lighting and material refinement; runtime UAT outstanding.
+Preview: https://goozzziiii.github.io/gozi-lab/?v=93a3834
