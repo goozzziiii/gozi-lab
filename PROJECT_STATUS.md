@@ -223,3 +223,10 @@ Preview: https://goozzziiii.github.io/gozi-lab/?v=58fd6d8#journal
 - Scope equality and inline syntax PASS. Browser interaction and deployment unverified.
 - Next: candlestick recognition module.
 Preview: https://goozzziiii.github.io/gozi-lab/?v=da9d4f5#playground
+
+## Iteration 29 — Candlestick recognition engine
+- HTML 7418201875209920aa112182ba9ba1e869a9f70b.
+- Procedural OHLC, lightweight SVG, three difficulty modes, choices, explanations, session score and unlimited next questions. Advanced labels describe candle shape rather than predicting returns. Difficulty change resets score.
+- 3,000 generated OHLC/key checks PASS (1,000 per mode); inline syntax and scope equality PASS. Browser interaction/deployment unverified. No persistence or ranking yet.
+- Next: market structure simulator.
+Preview: https://goozzziiii.github.io/gozi-lab/?v=7418201#playground
