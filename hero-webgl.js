@@ -21,14 +21,14 @@
  const slate=new T.MeshStandardMaterial({color:0x566171,metalness:.18,roughness:.43});
  const goldWick=new T.MeshStandardMaterial({color:0xf3d39b,metalness:.24,roughness:.42});
  const slateWick=new T.MeshStandardMaterial({color:0x9ba8ba,metalness:.12,roughness:.48});
- const values=[32,42,36,55,49,65,58,76,69,91,82,103,95,120];
+ const values=[{o:4.1,p:7.5},{o:6.2,p:3.6},{o:3.1,p:5.9},{o:4.8,p:2.8},{o:1.7,p:4.1},{o:3.2,p:1.3},{o:.7,p:2.5},{o:1.8,p:.5}];
  const bodyGeometry=new T.BoxGeometry(1,1,1),wickGeometry=new T.CylinderGeometry(1,1,1,8);
  const candles=[];values.forEach((v,i)=>{
   const candle=new T.Group();group.add(candle);candles.push(candle);
-  const o=(i?values[i-1]:22)/32,p=v/32,x=(i-6.5)*.46,m=p>=o?gold:slate;
+  const o=v.o,p=v.p,x=(i-3.5)*.92,m=p>=o?gold:slate;
   const low=Math.min(o,p)-(.12+(i%3)*.035),high=Math.max(o,p)+(.17+(i%4)*.035);
-  const body=new T.Mesh(bodyGeometry,m);body.scale.set(.29,Math.max(.07,Math.abs(p-o)),.19);body.position.set(x,(p+o)/2,0);candle.add(body);
-  const wick=new T.Mesh(wickGeometry,p>=o?goldWick:slateWick);wick.scale.set(.019,high-low,.019);wick.position.set(x,(high+low)/2,0);candle.add(wick);
+  const body=new T.Mesh(bodyGeometry,m);body.scale.set(.68,Math.max(.07,Math.abs(p-o)),.42);body.position.set(x,(p+o)/2,0);candle.add(body);
+  const wick=new T.Mesh(wickGeometry,p>=o?goldWick:slateWick);wick.scale.set(.035,high-low,.035);wick.position.set(x,(high+low)/2,0);candle.add(wick);
  });
  const bounds=new T.Box3().setFromObject(group),sphere=bounds.getBoundingSphere(new T.Sphere());
  function fitDistance(aspect){const halfV=T.MathUtils.degToRad(camera.fov/2),halfH=Math.atan(Math.tan(halfV)*aspect);return sphere.radius/Math.sin(Math.min(halfV,halfH))*1.20}
@@ -36,9 +36,9 @@
  const host=document.createElement('div');host.style.cssText='position:relative;aspect-ratio:640/420;width:100%';fallback.before(host);host.append(fallback,canvas);
  let yaw=-.42,pitch=.32,viewYaw=yaw,viewPitch=pitch,drag=null,visible=true,phase=0,targetPhase=0,last=0,waveTime=0;const motion=matchMedia('(prefers-reduced-motion: reduce)'),toggle=document.querySelector('#rotate-art');
  function resize(){const w=host.clientWidth||640,h=host.clientHeight||420;renderer.setPixelRatio(Math.min(devicePixelRatio||1,mobile.matches||lowMemory?1:1.25,Math.sqrt(1200000/(w*h))));renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}
- function draw(t){frame=0;if(disposed||!visible||document.hidden)return;const interval=1000/(mobile.matches||lowMemory?24:30);if(last&&t-last<interval-1){wake();return}const dt=last?Math.min(100,t-last):0;last=t;if(!motion.matches&&toggle.getAttribute('aria-pressed')==='true')waveTime+=dt*.001; const blend=motion.matches?1:1-Math.exp(-Math.max(1,dt)/85);viewYaw+=(yaw-viewYaw)*blend;viewPitch+=(pitch-viewPitch)*blend;if(toggle.getAttribute('aria-pressed')==='true'||motion.matches)phase+=(targetPhase-phase)*(motion.matches?1:1-Math.exp(-Math.max(1,dt)/120));if(toggle.getAttribute('aria-pressed')==='true'&&Math.abs(targetPhase-phase)<.001)phase=targetPhase;candles.forEach((c,i)=>{c.position.y=motion.matches?0:.12*Math.sin(waveTime+phase*2*Math.PI-i*.65)});const settling=Math.abs(yaw-viewYaw)+Math.abs(pitch-viewPitch)+(toggle.getAttribute('aria-pressed')==='true'?Math.abs(targetPhase-phase):0)>.001;const a=viewYaw,b=viewPitch;const distance=fitDistance(camera.aspect),elevation=Math.max(.08,Math.min(.75,b));camera.position.set(sphere.center.x+Math.sin(a)*Math.cos(elevation)*distance,sphere.center.y+Math.sin(elevation)*distance,sphere.center.z+Math.cos(a)*Math.cos(elevation)*distance);camera.lookAt(sphere.center);try{renderer.render(scene,camera);fallback.style.opacity='0';fallback.dataset.webgl='active'}catch(e){cleanup();console.warn('PCT: Canvas fallback active',e);return}if(!motion.matches&&(settling||toggle.getAttribute('aria-pressed')==='true'))wake()}
+ function draw(t){frame=0;if(disposed||!visible||document.hidden)return;const interval=1000/(mobile.matches||lowMemory?24:30);if(last&&t-last<interval-1){wake();return}const dt=last?Math.min(100,t-last):0;last=t; const blend=motion.matches?1:1-Math.exp(-Math.max(1,dt)/85);viewYaw+=(yaw-viewYaw)*blend;viewPitch+=(pitch-viewPitch)*blend;if(toggle.getAttribute('aria-pressed')==='true'||motion.matches)phase+=(targetPhase-phase)*(motion.matches?1:1-Math.exp(-Math.max(1,dt)/120));if(toggle.getAttribute('aria-pressed')==='true'&&Math.abs(targetPhase-phase)<.001)phase=targetPhase;const settling=Math.abs(yaw-viewYaw)+Math.abs(pitch-viewPitch)+(toggle.getAttribute('aria-pressed')==='true'?Math.abs(targetPhase-phase):0)>.001;const a=viewYaw,b=viewPitch;const distance=fitDistance(camera.aspect),elevation=Math.max(.08,Math.min(.75,b));camera.position.set(sphere.center.x+Math.sin(a)*Math.cos(elevation)*distance,sphere.center.y+Math.sin(elevation)*distance,sphere.center.z+Math.cos(a)*Math.cos(elevation)*distance);camera.lookAt(sphere.center);try{renderer.render(scene,camera);fallback.style.opacity='0';fallback.dataset.webgl='active'}catch(e){cleanup();console.warn('PCT: Canvas fallback active',e);return}if(!motion.matches&&settling)wake()}
  function wake(){if(!disposed&&!frame&&visible&&!document.hidden)frame=requestAnimationFrame(draw)}
- function scroll(){const root=document.scrollingElement||document.documentElement;targetPhase=motion.matches?0:Math.max(0,Math.min(1,root.scrollTop/Math.max(1,root.scrollHeight-root.clientHeight)));if(motion.matches)phase=0;wake()}
+ function scroll(){wake()}
  function down(e){if(!e.isPrimary||e.button!==0||drag)return;drag={id:e.pointerId,x:e.clientX,y:e.clientY,touch:e.pointerType==='touch',axis:null};fallback.setPointerCapture(e.pointerId)}
  function move(e){if(!drag||drag.id!==e.pointerId)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(drag.touch&&!drag.axis){if(Math.max(Math.abs(dx),Math.abs(dy))<8)return;drag.axis=Math.abs(dx)>Math.abs(dy)*1.2?'horizontal':'vertical'}if(drag.axis==='vertical')return;yaw+=dx*.009;if(!drag.touch)pitch=Math.max(-.1,Math.min(.9,pitch+dy*.005));drag.x=e.clientX;drag.y=e.clientY;wake()}
  function up(e){if(!drag||drag.id!==e.pointerId)return;drag=null;wake()}
