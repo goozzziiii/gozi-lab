@@ -135,3 +135,10 @@ Preview: https://goozzziiii.github.io/gozi-lab/?v=93a3834
 - JavaScript syntax 2/2 PASS; unchanged light count PASS. Visual quality, GPU cost, browser, deployment and FPS not measured.
 - Next: mobile and performance optimization, followed by runtime UAT.
 Preview: https://goozzziiii.github.io/gozi-lab/?v=56be0cc
+
+## Iteration 22 — Mobile and performance optimization
+- WebGL 42bfc956fdac159f6d078772ed6f85d06033e917; Canvas 878f7917165561f1fd87a004574d42fd82476633; cache 51d4c1f8f8fed41967a20770c8265fe7cda50fcf.
+- Frame caps 24 mobile/low-memory and 30 desktop; DPR caps 1 and 1.25, WebGL pixel budget 1.2M; antialias disabled on mobile/low-memory at initialization. Hidden/offscreen frame cancellation, resume timing reset and inactive Canvas wake guard. Existing context-loss fallback retained; automatic WebGL reinitialization not implemented. No new dependencies.
+- Syntax 2/2 PASS; simulated 60Hz scheduler frame caps PASS ([{"target":24,"rendered":20},{"target":30,"rendered":30}]). Actual device performance, browser layout, context-loss runtime, footer visibility and deployment unverified.
+- Next: final runtime visual UAT and corrective fixes before approval.
+Preview: https://goozzziiii.github.io/gozi-lab/?v=51d4c1f
