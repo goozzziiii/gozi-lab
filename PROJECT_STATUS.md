@@ -243,3 +243,10 @@ Preview: https://goozzziiii.github.io/gozi-lab/?v=343bbb6#playground
 - Desktop-only hero typography enlarged, Academy intro side text removed, six distinct inline SVG module icons added. Mobile hero rules, scripts, curriculum, pricing and sculpture unchanged.
 - Inline syntax and six-icon count PASS. Actual desktop fit and deployment unverified; typography sizes provisional pending owner review.
 - Next: position sizing calculator.
+
+## Iteration 31 — Position sizing calculator
+- HTML de40839f36ec05c6b9dbb5586e6d04811b6fc56a.
+- Long-only IDX 100-share lots, editable buy/sell fees, risk and cash caps, breakdown and stale-result invalidation. Assumes exact stop execution; no tick validation, slippage or gaps. Default fees illustrative.
+- 2,000 randomized risk/cash/maximality checks plus four fixed fixtures PASS; syntax and scope equality PASS. Browser/deployment unverified.
+- Next: probability lab.
+Preview: https://goozzziiii.github.io/gozi-lab/?v=de40839#playground
