@@ -340,3 +340,6 @@ Preview: https://goozzziiii.github.io/gozi-lab/?v=c74be41
 
 ## Hero decorative accents
 - HTML db9719076fd0da776712b8312136dc78c89c23a8: candle opacity 5% desktop/mobile; 12 static decorative stars, squares, diamonds and marks, responsive and aria-hidden. Existing floating animation, scripts and content preserved. Reversible scope PASS; browser/deployment unverified.
+
+## Community smooth navigation
+- HTML fd4ae9f29de50400961b4183713c17a800ef5258: community anchors use cancellable cubic eased scrolling (650–1800ms), 100px header offset, reduced-motion instant fallback. Syntax and reversible scope PASS; browser/deployment unverified.
