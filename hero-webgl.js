@@ -2,6 +2,8 @@
 (async()=>{
  const fallback=document.querySelector('#market-art');if(!fallback)return;
  let renderer,scene,camera,group,frame=0,observer,canvas,disposed=false;
+ const listeners=new AbortController();
+ function cleanup(){if(disposed)return;disposed=true;listeners.abort();cancelAnimationFrame(frame);observer?.disconnect();canvas?.remove();fallback.style.opacity='';delete fallback.dataset.webgl;scene?.traverse(o=>{o.geometry?.dispose();if(o.material){for(const m of [].concat(o.material))m.dispose()}});renderer?.dispose();fallback.dispatchEvent(new Event('pct-renderer-change'));}
  try{
  const T=await import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js');
  renderer=new T.WebGLRenderer({alpha:true,antialias:true,powerPreference:'low-power'});
@@ -12,17 +14,17 @@
  const values=[32,42,36,55,49,65,58,76,69,91,82,103,95,120];
  values.forEach((v,i)=>{const o=(i?values[i-1]:22)/32,p=v/32,x=(i-6.5)*.46,m=p>=o?gold:slate;const body=new T.Mesh(new T.BoxGeometry(.27,Math.max(.07,Math.abs(p-o)),.27),m);body.position.set(x,(p+o)/2,0);group.add(body);const wick=new T.Mesh(new T.CylinderGeometry(.018,.018,Math.abs(p-o)+.42,8),m);wick.position.copy(body.position);group.add(wick)});
  const grid=new T.GridHelper(8,20,0x51432f,0x252a33);scene.add(grid);
- const host=document.createElement('div');host.style.cssText='position:relative;aspect-ratio:640/420;width:100%';fallback.before(host);host.append(fallback,canvas);fallback.style.opacity='0';fallback.dataset.webgl='active';
+ const host=document.createElement('div');host.style.cssText='position:relative;aspect-ratio:640/420;width:100%';fallback.before(host);host.append(fallback,canvas);
  let yaw=-.42,pitch=.32,drag=null,visible=true,phase=0,last=0;const motion=matchMedia('(prefers-reduced-motion: reduce)'),toggle=document.querySelector('#rotate-art');
  function resize(){const w=host.clientWidth||640,h=host.clientHeight||420;renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.5));renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}
- function draw(t){frame=0;if(disposed||!visible||document.hidden)return;const dt=Math.min(50,t-last||0);last=t;if(!motion.matches&&!drag&&toggle.getAttribute('aria-pressed')==='true')yaw+=dt*.00016;const a=yaw+phase*.65,b=pitch+phase*.18;camera.position.set(Math.sin(a)*10,2.2+Math.sin(b)*5,Math.cos(a)*10);camera.lookAt(0,1.5+phase*.3,0);renderer.render(scene,camera);if(!motion.matches&&toggle.getAttribute('aria-pressed')==='true')wake()}
+ function draw(t){frame=0;if(disposed||!visible||document.hidden)return;const dt=Math.min(50,t-last||0);last=t;if(!motion.matches&&!drag&&toggle.getAttribute('aria-pressed')==='true')yaw+=dt*.00016;const a=yaw+phase*.65,b=pitch+phase*.18;camera.position.set(Math.sin(a)*10,2.2+Math.sin(b)*5,Math.cos(a)*10);camera.lookAt(0,1.5+phase*.3,0);try{renderer.render(scene,camera);fallback.style.opacity='0';fallback.dataset.webgl='active'}catch(e){cleanup();console.warn('PCT: Canvas fallback active',e);return}if(!motion.matches&&toggle.getAttribute('aria-pressed')==='true')wake()}
  function wake(){if(!disposed&&!frame&&visible&&!document.hidden)frame=requestAnimationFrame(draw)}
  function scroll(){phase=motion.matches?0:Math.max(0,Math.min(1,-host.closest('.hero').getBoundingClientRect().top/host.closest('.hero').offsetHeight));wake()}
  function down(e){drag={x:e.clientX,y:e.clientY}}function move(e){if(!drag)return;yaw+=(e.clientX-drag.x)*.009;pitch=Math.max(-.1,Math.min(.9,pitch+(e.clientY-drag.y)*.005));drag={x:e.clientX,y:e.clientY};wake()}function up(){drag=null;wake()}
- fallback.addEventListener('pointerdown',down);fallback.addEventListener('pointermove',move);for(const e of ['pointerup','pointercancel','lostpointercapture'])fallback.addEventListener(e,up);
- toggle.addEventListener('click',wake);document.querySelector('#reset-art').addEventListener('click',()=>{yaw=-.42;pitch=.32;wake()});
- observer=new IntersectionObserver(([e])=>{visible=e.isIntersecting;wake()});observer.observe(host);window.addEventListener('resize',()=>{if(!disposed){resize();wake()}},{passive:true});window.addEventListener('scroll',scroll,{passive:true});document.addEventListener('visibilitychange',wake);motion.addEventListener('change',scroll);
- canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();disposed=true;cancelAnimationFrame(frame);observer.disconnect();canvas.remove();fallback.style.opacity='';delete fallback.dataset.webgl;fallback.dispatchEvent(new Event('pct-renderer-change'));});
+ fallback.addEventListener('pointerdown',down,{signal:listeners.signal});fallback.addEventListener('pointermove',move,{signal:listeners.signal});for(const e of ['pointerup','pointercancel','lostpointercapture'])fallback.addEventListener(e,up,{signal:listeners.signal});
+ toggle.addEventListener('click',wake,{signal:listeners.signal});document.querySelector('#reset-art').addEventListener('click',()=>{yaw=-.42;pitch=.32;wake()},{signal:listeners.signal});
+ observer=new IntersectionObserver(([e])=>{visible=e.isIntersecting;wake()});observer.observe(host);window.addEventListener('resize',()=>{if(!disposed){resize();wake()}},{passive:true,signal:listeners.signal});window.addEventListener('scroll',scroll,{passive:true,signal:listeners.signal});document.addEventListener('visibilitychange',wake,{signal:listeners.signal});motion.addEventListener('change',scroll,{signal:listeners.signal});
+ canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();cleanup()},{signal:listeners.signal});
  resize();scroll();wake();
- }catch(e){disposed=true;if(frame)cancelAnimationFrame(frame);observer?.disconnect();canvas?.remove();fallback.style.opacity='';delete fallback.dataset.webgl;fallback.dispatchEvent(new Event('pct-renderer-change'));renderer?.dispose();console.warn('PCT: Canvas fallback active',e)}
+ }catch(e){cleanup();console.warn('PCT: Canvas fallback active',e)}
 })();
