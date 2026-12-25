@@ -271,3 +271,10 @@ Preview: https://goozzziiii.github.io/gozi-lab/?v=30c73bf#playground
 - 3013 state/rank checks PASS; inline syntax and three integration hook count PASS. Other sections unchanged.
 - Next: responsive Playground usability and integration audit.
 Preview: https://goozzziiii.github.io/gozi-lab/?v=24dcae0#playground
+
+## Iteration 35 — Playground experience polish
+- HTML 74331c3ccb18bad8f461e8eb3cc6b33339bc6acb.
+- Expanded full-width active module, desktop two-column chart workspace, responsive choices, one open module at a time, rank shield with tier colors, XP feedback and per-module stats in separate localStorage key. Existing aggregate key and math engines unchanged. Historical aggregate XP cannot be attributed to modules; module stats start at this release.
+- Reversible scope check and inline syntax PASS. Browser layout, interaction, persistence and deployment not verified. Concurrent tabs may conflict.
+- Next: responsive and integration audit.
+Preview: https://goozzziiii.github.io/gozi-lab/?v=74331c3#playground
