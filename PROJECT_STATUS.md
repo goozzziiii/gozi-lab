@@ -278,3 +278,11 @@ Preview: https://goozzziiii.github.io/gozi-lab/?v=24dcae0#playground
 - Reversible scope check and inline syntax PASS. Browser layout, interaction, persistence and deployment not verified. Concurrent tabs may conflict.
 - Next: responsive and integration audit.
 Preview: https://goozzziiii.github.io/gozi-lab/?v=74331c3#playground
+
+## Iteration 36 — Static responsive and integration audit
+- HTML 4aa1c5b3597a3bf638fe5c6c9c39bd30c7d130ec.
+- Added keyboard skip link, focus outlines, anchor offsets, responsive containment for cards/forms/dialog, desktop headline wrap safeguard (max 160px), mobile filter sizing and rank color specificity. Mobile hero and sculpture unchanged.
+- Fixed module-stat storage fallback so failed writes do not reload stale values, added storage-event refresh, cleared stale XP feedback on next question or mode change. Existing keys retained; concurrent-tab writes remain non-atomic.
+- 10 inline scripts parse PASS; 24 static IDs unique and fragment targets present; 9 existing scripts byte-identical (including curriculum, journal, navigation and mathematical engines); sizing fixture 18 lots PASS. External CTA destinations, actual viewport overflow, keyboard behavior, runtime scoring/storage, renderer performance and deployment not verified. Static audit only; no release sign-off.
+- Next: final release validation with real browser UAT where available.
+Preview: https://goozzziiii.github.io/gozi-lab/?v=4aa1c5b
