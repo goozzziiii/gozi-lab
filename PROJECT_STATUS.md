@@ -184,3 +184,10 @@ Preview: https://goozzziiii.github.io/gozi-lab/?v=decd81e
 - Renderer syntax 2/2 PASS; numerical damping parity 30/60/120Hz PASS. Visual softness, mask coverage, compositor cost and deployment not verified in browser.
 - Next: Iteration 25 Academy curriculum and course card polish.
 Preview: https://goozzziiii.github.io/gozi-lab/?v=4724f5e
+
+## Iteration 25 — Academy curriculum and course card polish
+- HTML/CSS 0caa511ec078dbb5f65974800f2dd6ad3da6e452.
+- Scoped CSS-only changes: price panel, curriculum disclosure, weekly editorial rail, readable topic spacing, gold markers and CTA hierarchy; narrow mobile spacing. All original markup, data, scripts, links, prices, schedules and sculpture preserved byte-for-byte outside added CSS.
+- Scope equality PASS; inline JS syntax PASS. Actual desktop/mobile readability, contrast and deployment not browser verified. Visual parameters provisional.
+- Next: Academy visual review and Journal editorial experience.
+Preview: https://goozzziiii.github.io/gozi-lab/?v=0caa511#academy
