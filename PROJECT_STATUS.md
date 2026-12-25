@@ -1,0 +1,20 @@
+# PCT — current handoff / 2026-12-25
+## Start here
+Read AGENTS.md and inspect index.html, hero-scene.js, hero-webgl.js. Owner is on mobile. Continue one focused improvement at a time, report exact commit and preview link.
+## Approved design
+Graphite #0b0d11, champagne gold #e5b86d, compact institutional editorial design. Iterations 01 tokens, 02 typography, 03 navbar, 04 hero composition complete by owner review/design approval (not all browser tested). Headline READ PRICE. uppercase, Think in structure. with oversized Georgia italic structure at 155%, slight overlap, NO rotation. Preserve typography except real responsive bugs. Academy cards have structured curriculum. Public Playground detached from paid arcade, currently placeholder. Journal uses articles.json and editor.html manual export; future CMS not implemented. No Market Overview/Rotation on landing.
+## Current 3D phase: The Architecture of Price
+Foundation pushed: efec9d0286a65e18223577241101cb7724db1981 activates hero-webgl.js, Three.js 0.170.0 pinned CDN dynamic import, real box/cylinder geometry, standard materials, lights, camera, drag/scroll, Canvas fallback. Supporting commits 5b27629, 5ec37d7, 5845d06. Browser, CDN, mobile performance and Pages deployment NOT verified. Existing Canvas fallback animation suspended while WebGL active. Review renderer lifecycle, resize, context loss, reduced motion and controls before further visual expansion. External CDN dependency is a deliberate initial choice; consider self-hosted pinned module later. No GSAP yet. Synthetic data only.
+## Next 10-step 3D roadmap
+1. Rendering foundation — implemented, verification pending.
+2. Geometry refinement — NEXT after smoke test; candle proportions, wicks, depth and framing.
+3. Materials — metallic gold, graphite, restrained glass.
+4. Lighting — cinematic but lightweight.
+5. Camera — smooth orbit and transitions.
+6. Pointer/touch interaction.
+7. Scroll choreography.
+8. Market structure annotations HH/HL/LH/LL.
+9. Exploded layers: liquidity, structure, execution; educational synthetic examples.
+10. Optimization and mobile/desktop UAT.
+After 3D phase continue buttons/micro-interactions, Academy, Journal reader, editorial CMS, independent public Playground, community, footer, mobile and performance. No paid arcade linking. Owner prefers 5–10 upcoming pushes focused on 3D, not a single massive rewrite.
+Preview: https://goozzziiii.github.io/gozi-lab/?v=efec9d0
