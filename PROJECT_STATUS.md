@@ -10,7 +10,7 @@ Foundation pushed: efec9d0286a65e18223577241101cb7724db1981 activates hero-webgl
 2. Geometry refinement — geometry and adaptive framing implemented; browser review pending.
 3. Materials — opaque satin champagne/graphite first pass implemented; glass deferred pending visual UAT.
 4. Lighting — studio lighting first pass implemented; visual UAT pending.
-5. Camera — smooth orbit and transitions.
+5. Camera — exponential orbit damping and shortest-path reset implemented; runtime UAT pending.
 6. Pointer/touch interaction.
 7. Scroll choreography.
 8. Market structure annotations HH/HL/LH/LL.
@@ -52,3 +52,10 @@ Preview: https://goozzziiii.github.io/gozi-lab/?v=65d63a6
 - Remote source checks: 4/4 PASS (tone mapping, three directional lights, one hemisphere light, no enabled shadow map). Browser/runtime/visual/deployment/FPS verification pending.
 - Next: camera movement refinement; browser smoke test outstanding.
 Preview: https://goozzziiii.github.io/gozi-lab/?v=e54ac0c
+
+## Iteration 10 — Camera movement
+- Code: 70174254ebe711db064018be69a52230049fea76; cache: 891cf5abba556281707cccb540cccf8fd0dbf964.
+- Separate target/view angles; exponential damping (85ms time constant), shortest-path yaw reset, settle-on-demand RAF and reduced-motion immediate response. Existing delta cap retained for long frame gaps.
+- Numerical damping check: 3/3 PASS at simulated 30/60/120 FPS over one second (not measured FPS). Browser/runtime/deployment and visual verification pending.
+- Next: pointer/touch interaction; browser smoke test outstanding.
+Preview: https://goozzziiii.github.io/gozi-lab/?v=891cf5a
