@@ -107,3 +107,10 @@ Preview: https://goozzziiii.github.io/gozi-lab/?v=dd907e5
 - Static markup check: exactly one pause control and external placement PASS. Browser layout, contrast, deployment and FPS unverified.
 - Next: persistent full-page canvas, after visual review.
 Preview: https://goozzziiii.github.io/gozi-lab/?v=efd091e
+
+## Iteration 18 — Persistent viewport sculpture
+- HTML/CSS: 8110dfc42d880cbe4e7f9291777a4dccda214aeb.
+- Single existing scene fixed to viewport behind main content; transparent section bands; fixed pause control; lower mobile opacity. No new renderer or dependency. Footer visibility and stacking require browser review.
+- Static fixed-position rule check PASS; browser rendering, deployment, contrast and FPS not verified.
+- Next: scroll-reactive wave phase, then section positioning.
+Preview: https://goozzziiii.github.io/gozi-lab/?v=8110dfc
