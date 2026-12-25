@@ -296,3 +296,8 @@ Preview: https://goozzziiii.github.io/gozi-lab/?v=4aa1c5b
 - No code changes required by executed checks. Source-validated candidate; browser UAT, live CTA, runtime persistence, WebGL performance and deployment remain pending. No production sign-off.
 - Next: owner/browser UAT and release sign-off.
 Preview: https://goozzziiii.github.io/gozi-lab/?v=fe06525
+
+## Iteration 37A — Owner arcade readability
+- HTML 9e7ab82af8bc57782c6757f905eb17495a95bac1. Monochrome hollow/filled recognition and structure candles, varied swing amplitude and irregular candle progression, subtle grid, Monte Carlo metric cards, readable controls and feedback across six modules. OHLC remains visible for direction identification; hollow/filled convention still encodes direction. No scoring, XP, storage or Monte Carlo math changes.
+- 3000 structure answer/OHLC checks and inline syntax PASS. Browser layout/deployment unverified; owner UAT pending.
+Preview: https://goozzziiii.github.io/gozi-lab/?v=9e7ab82#playground
