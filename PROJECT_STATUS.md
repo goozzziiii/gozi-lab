@@ -66,3 +66,10 @@ Preview: https://goozzziiii.github.io/gozi-lab/?v=891cf5a
 - Gesture classifier simulation: 5/5 PASS; pan-y CSS present. Real touch, pointer capture, browser runtime, deployment and FPS not verified.
 - Next: scroll choreography; browser smoke test outstanding.
 Preview: https://goozzziiii.github.io/gozi-lab/?v=a900f23
+
+## Iteration 12 — Scroll choreography
+- Code: 7dd011916b8aab2c4a0824ab6af9c723770dd5c7; cache: 11400c56b6613ae2d286b3a81a46d11f095b8fee.
+- WebGL scroll target uses 120ms exponential damping, bounded progress and immediate reduced-motion reset. Existing camera framing and design preserved.
+- Numerical damping simulation: 3/3 PASS at 30/60/120 FPS; browser/runtime/deployment and visual verification remain pending. Owner authorized continued limited polishing despite unavailable browser UAT.
+- Next: fallback scroll timing consistency and checkpoint review before reference reverse engineering.
+Preview: https://goozzziiii.github.io/gozi-lab/?v=11400c5
