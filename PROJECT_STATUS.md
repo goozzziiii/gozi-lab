@@ -100,3 +100,10 @@ Preview: https://goozzziiii.github.io/gozi-lab/?v=76e6083
 - JavaScript syntax compilation: 2/2 PASS; wave expression present in both renderers. Browser, deployment and FPS not verified.
 - Next: oversized background framing and persistent scroll choreography after owner review.
 Preview: https://goozzziiii.github.io/gozi-lab/?v=dd907e5
+
+## Iteration 17 — Oversized cinematic hero backdrop
+- HTML/CSS: efd091ea57e1fb3fa0dea9930da097652a56653a.
+- Floating scene now absolute behind hero text, 88% desktop width and 145% mobile width with opacity and gradient masking. Manual drag disabled by pointer-events; pause control moved outside decorative scene; hidden reset retained for existing renderer bindings. No runtime dependency changes.
+- Static markup check: exactly one pause control and external placement PASS. Browser layout, contrast, deployment and FPS unverified.
+- Next: persistent full-page canvas, after visual review.
+Preview: https://goozzziiii.github.io/gozi-lab/?v=efd091e
