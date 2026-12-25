@@ -9,7 +9,7 @@ Foundation pushed: efec9d0286a65e18223577241101cb7724db1981 activates hero-webgl
 1. Rendering foundation — implemented, verification pending.
 2. Geometry refinement — geometry and adaptive framing implemented; browser review pending.
 3. Materials — opaque satin champagne/graphite first pass implemented; glass deferred pending visual UAT.
-4. Lighting — cinematic but lightweight.
+4. Lighting — studio lighting first pass implemented; visual UAT pending.
 5. Camera — smooth orbit and transitions.
 6. Pointer/touch interaction.
 7. Scroll choreography.
@@ -45,3 +45,10 @@ Preview: https://goozzziiii.github.io/gozi-lab/?v=d4fdec9
 - Remote source check: four material parameter pairs within [0,1], wick assignment present (PASS). No browser, visual, runtime, deployment or FPS verification.
 - Next: lightweight lighting refinement, browser smoke test outstanding.
 Preview: https://goozzziiii.github.io/gozi-lab/?v=65d63a6
+
+## Iteration 09 — Studio lighting
+- Code: e7dcd971d5f67c4e940a9d0d99970b2c6d9c6908; cache: e54ac0c0b7f419ef304efdd72fb9ef98f8c2f90a.
+- Warm key, neutral/cool fill, cool rim, reduced hemisphere intensity and ACES filmic tone mapping. No shadows, textures or post-processing passes. Two additional directional lights increase shader work; mobile cost not measured.
+- Remote source checks: 4/4 PASS (tone mapping, three directional lights, one hemisphere light, no enabled shadow map). Browser/runtime/visual/deployment/FPS verification pending.
+- Next: camera movement refinement; browser smoke test outstanding.
+Preview: https://goozzziiii.github.io/gozi-lab/?v=e54ac0c
