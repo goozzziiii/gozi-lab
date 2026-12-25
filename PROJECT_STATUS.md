@@ -197,3 +197,10 @@ Preview: https://goozzziiii.github.io/gozi-lab/?v=0caa511#academy
 - Level 1 Batch 01 enrollment closed; replace its registration CTA with noninteractive closed label. Level 2 price Rp399.000. Level 1 price, Level 3, curriculum, student portal and sculpture unchanged.
 - Inline syntax and static integration PASS; live deployment unverified.
 - Next: Journal editorial publication.
+
+## Iteration 26 — Journal financial editorial publication
+- HTML/CSS 500e0612dfed12a5d0b055eb0e3ba8baa822f849.
+- Latest real publication featured only in unfiltered default view; editorial typography, responsive search/category toolbar, article cards and reader dialog refinement. Existing filtering, search, PDF URL validation, modal and fetch retained. articles.json, editor, Academy and sculpture files unchanged.
+- Inline syntax and static scope/integration PASS. Live browser layout, modal interaction and deployment not verified. Featured selection uses latest date rather than manual editorial pin.
+- Next: Journal reading and publication polish.
+Preview: https://goozzziiii.github.io/gozi-lab/?v=500e061#journal
