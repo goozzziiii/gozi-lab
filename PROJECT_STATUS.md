@@ -209,3 +209,10 @@ Preview: https://goozzziiii.github.io/gozi-lab/?v=500e061#journal
 - HTML 8f9ece9f35be3a9b143a81f4c29164698f348841.
 - Removed Academy student portal text and link at owner request. Other content unchanged. Syntax PASS. This is link removal, not access control; paid portal repository untouched. Deployment unverified.
 - Next: Journal reading and publication polish.
+
+## Iteration 27 — Journal reading and publication system
+- HTML 58fd6d85784eff8e2848740c0613fe5d626a20c0; editor 8475e5eb88cdb1a9f2c7ebe0ebc26cf55ee209cd.
+- Optional author and estimated reading time (200 wpm), PDF links on cards, preserved article whitespace, reader label, distinct empty and no-match states. Editor author field, trimmed required-field and PDF protocol validation, explicit local-save/export/commit workflow. No article data added; Academy and sculpture unchanged.
+- Inline syntax and static integration PASS. Browser interaction and deployment unverified. Editor remains manual JSON export, not authenticated CMS; reading time approximate.
+- Next: Playground interactive laboratory foundation.
+Preview: https://goozzziiii.github.io/gozi-lab/?v=58fd6d8#journal
