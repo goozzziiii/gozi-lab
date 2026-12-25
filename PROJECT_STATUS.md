@@ -230,3 +230,10 @@ Preview: https://goozzziiii.github.io/gozi-lab/?v=da9d4f5#playground
 - 3,000 generated OHLC/key checks PASS (1,000 per mode); inline syntax and scope equality PASS. Browser interaction/deployment unverified. No persistence or ranking yet.
 - Next: market structure simulator.
 Preview: https://goozzziiii.github.io/gozi-lab/?v=7418201#playground
+
+## Iteration 30 — Market structure simulator
+- HTML 343bbb66958f3f1ea88586c2b9404ecd2369254d.
+- 21 OHLC bars per generated scenario, annotated confirmed swing pairs, trend/high/low classification, session scoring and feedback. Equal swing scenarios represent simplified sideways; no predictive questions. Piecewise linear synthetic closes with fixed wick padding, not realistic market simulation.
+- 3,000 generated scenario checks PASS (OHLC, pivot confirmation, answer key); inline syntax and scope equality PASS. Browser interaction/deployment unverified. No persistence.
+- Next: position sizing calculator.
+Preview: https://goozzziiii.github.io/gozi-lab/?v=343bbb6#playground
