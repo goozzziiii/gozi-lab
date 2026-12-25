@@ -93,3 +93,10 @@ Preview (unchanged UI): https://goozzziiii.github.io/gozi-lab/?v=368a473
 - Added Ronald Capital as primary editorial reference, plus Apple, Stripe and Bruno Simon as secondary references. Indexed Ronald Capital content supports thesis-first information hierarchy; live visual and technical inspection pending.
 - Documentation only; no runtime changes or tests. Next: isolated surface and typography specimen. Existing UI unchanged.
 Preview: https://goozzziiii.github.io/gozi-lab/?v=76e6083
+
+## Iteration 16 — Floating Candlestick Wave initial slice
+- WebGL f9ac62c8f69b1bab1fb0baf539c960fbe85b16cf; Canvas 21904442d2b25bd8838fba8107f6fe3dee2450ef; HTML dd907e59e4e1c38bfa68e4e3fe3cddd5970b2c15.
+- Independent vertical sinusoidal candle motion, no automatic orbit, no floor grid or synthetic-series labels. Existing manual drag and pause/reset controls retained for accessibility and incremental review. No new dependencies. Existing hero layout retained; persistent background not implemented yet.
+- JavaScript syntax compilation: 2/2 PASS; wave expression present in both renderers. Browser, deployment and FPS not verified.
+- Next: oversized background framing and persistent scroll choreography after owner review.
+Preview: https://goozzziiii.github.io/gozi-lab/?v=dd907e5
