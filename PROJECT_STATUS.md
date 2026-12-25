@@ -250,3 +250,10 @@ Preview: https://goozzziiii.github.io/gozi-lab/?v=343bbb6#playground
 - 2,000 randomized risk/cash/maximality checks plus four fixed fixtures PASS; syntax and scope equality PASS. Browser/deployment unverified.
 - Next: probability lab.
 Preview: https://goozzziiii.github.io/gozi-lab/?v=de40839#playground
+
+## Iteration 32 — Probability and Monte Carlo lab
+- HTML fd92c87685fcb8eba51d5a799ebd9d8d8561ba41.
+- 500 seeded IID fixed-fractional paths, 24 displayed SVG paths, expectancy net of costs in R, terminal return P5/P50/P95, max drawdown P50/P95, loss frequency. Max 500 trades, no external dependencies. Simplified binary outcomes, no market regime or execution model.
+- 105 mathematical checks PASS; inline syntax and scope equality PASS. Browser and deployment unverified.
+- Next: chart challenges.
+Preview: https://goozzziiii.github.io/gozi-lab/?v=fd92c87#playground
