@@ -177,3 +177,10 @@ Preview: https://goozzziiii.github.io/gozi-lab/?v=ff23691#academy
 - CSS-only scope equality PASS. Actual visual coverage, clipping, compositor cost and deployment unverified; scale and opacity provisional.
 - Next: owner preview review, then Iteration 25 Academy polish.
 Preview: https://goozzziiii.github.io/gozi-lab/?v=decd81e
+
+## Iteration 24B — Final cinematic sculpture polish
+- WebGL ed8d28fdc9c3d0935726f8cff054315d8a5a4744; Canvas 973cd14f778dcee309e385b7029767cb06e8a4f3; HTML 4724f5edece0f5c7f87b4493b50607adeef69ddf.
+- Damping 200ms in both renderers; softer key/rim, higher satin roughness, lower Canvas outline contrast and static radial feather mask. Existing scale, position, opacity, pulse formula, geometry and frame budgets unchanged. No bevel geometry, blur, bloom or dependencies added.
+- Renderer syntax 2/2 PASS; numerical damping parity 30/60/120Hz PASS. Visual softness, mask coverage, compositor cost and deployment not verified in browser.
+- Next: Iteration 25 Academy curriculum and course card polish.
+Preview: https://goozzziiii.github.io/gozi-lab/?v=4724f5e
