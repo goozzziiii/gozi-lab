@@ -24,3 +24,16 @@ No new feature or redesign. No production sign-off until manual/browser UAT comp
 - Keyboard navigation, focus, dialog dismissal and reduced motion.
 - WebGL success, blocked CDN/context loss Canvas fallback, hidden tab and scroll performance.
 - Confirm deployed revision on GitHub Pages.
+
+## v1.0 — Owner-approved design checkpoint (2026-12-25)
+
+Owner explicitly approved the latest Playground design after Iteration 37B. This is design acceptance and feature freeze, not confirmation of all browser UAT gates or production sign-off.
+
+- Approved implementation commit: c109d743ae722cb940639fcef444f4ada857f57d.
+- HTML blob: 936b99ee716a60d0aae03d7c3063e4a113e9a570.
+- Current 10 inline scripts parse successfully. Earlier regression results apply to their documented revisions; Iteration 37A separately passed 3,000 structure checks and 37B preserved all inline scripts.
+- No application code, design, features, scoring, prices or storage changes in this checkpoint.
+- Outstanding gates above remain open: browser/device UAT, external CTA, runtime persistence, accessibility interaction, WebGL fallback/performance and deployed revision verification.
+- Maintenance policy: feature freeze; only verified defects and separately approved changes. No Git tag or GitHub Release created by this documentation checkpoint.
+
+Preview: https://goozzziiii.github.io/gozi-lab/?v=c109d74
