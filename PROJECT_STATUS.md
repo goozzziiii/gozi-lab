@@ -318,3 +318,7 @@ Preview: https://goozzziiii.github.io/gozi-lab/?v=c109d74
 - HTML 0d398c1ae4cb298431d447b6a4695b69135247c8. Removed public editorial workspace link; editor.html remains accessible by direct URL and exports JSON locally, not an authenticated admin area. Expanded footer education, capital risk, data/model limitations and user responsibility disclosure. Not legal compliance certification.
 - Reversible scope and inline syntax PASS. No other application changes. Browser/deployment unverified.
 Preview: https://goozzziiii.github.io/gozi-lab/?v=0d398c1
+
+## v1.0.2 — Owner hero CTA polish
+- HTML d0dcd339d5a43755f8114fa79ca25d9a49eeb736. Centered hero description and CTA row only; headline unchanged. Added Join Komunitas anchor to existing WhatsApp community section, smooth scroll with reduced-motion fallback and narrow mobile stacking. Scope, anchor target and inline syntax PASS; browser/deployment unverified.
+Preview: https://goozzziiii.github.io/gozi-lab/?v=d0dcd33
