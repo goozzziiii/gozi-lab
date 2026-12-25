@@ -9,7 +9,12 @@
  renderer=new T.WebGLRenderer({alpha:true,antialias:true,powerPreference:'low-power'});
  canvas=renderer.domElement;canvas.setAttribute('aria-hidden','true');canvas.style.cssText='position:absolute;inset:0;width:100%;height:100%;pointer-events:none';
  scene=new T.Scene();camera=new T.PerspectiveCamera(38,640/420,.1,100);group=new T.Group();scene.add(group);
- scene.add(new T.HemisphereLight(0xffe4b7,0x303b50,2));const key=new T.DirectionalLight(0xffd39a,3);key.position.set(4,7,5);scene.add(key);
+ // Studio lighting: warm key, neutral fill and cool rim; no shadows or post-processing.
+ renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
+ scene.add(new T.HemisphereLight(0xe7eaf2,0x303b50,1.15));
+ const key=new T.DirectionalLight(0xffe0b5,2.6);key.position.set(4,7,5);scene.add(key);
+ const fill=new T.DirectionalLight(0xe0e9ff,.85);fill.position.set(-5,2,4);scene.add(fill);
+ const rim=new T.DirectionalLight(0xc0d4ff,1.25);rim.position.set(2,5,-6);scene.add(rim);
  // Satin champagne and graphite: opaque PBR, no environment textures or transmission pass.
  const gold=new T.MeshStandardMaterial({color:0xe5b86d,metalness:.48,roughness:.32});
  const slate=new T.MeshStandardMaterial({color:0x566171,metalness:.22,roughness:.48});
