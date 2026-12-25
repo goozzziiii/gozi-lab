@@ -306,3 +306,10 @@ Preview: https://goozzziiii.github.io/gozi-lab/?v=9e7ab82#playground
 - HTML c109d743ae722cb940639fcef444f4ada857f57d. Shortened module descriptions, structured assumptions without removing limitations, consistent labels, two-column calculator forms with narrow-screen stacking, chart frames and readable controls. All 10 inline scripts byte-identical; syntax and reversible scope checks PASS. No engine/scoring/storage changes. Browser rendering and deployment unverified.
 - Next: owner UAT and release sign-off.
 Preview: https://goozzziiii.github.io/gozi-lab/?v=c109d74#playground
+
+## v1.0 — Final design checkpoint (2026-12-25)
+- Owner approved Playground design after 37B. Feature freeze; source-validated candidate, browser UAT and production sign-off pending.
+- Approved implementation c109d743ae722cb940639fcef444f4ada857f57d; HTML blob 936b99ee716a60d0aae03d7c3063e4a113e9a570; release documentation commit 26a2172c8d7fa55e42bd8837dcd705b7a38f61e0.
+- 10 inline script syntax checks PASS. Documentation-only checkpoint; no application changes or release tag.
+- Next: maintenance and outstanding browser/deployment UAT gates in RELEASE_VALIDATION.md. No new features without owner approval.
+Preview: https://goozzziiii.github.io/gozi-lab/?v=c109d74
