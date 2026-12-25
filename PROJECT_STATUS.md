@@ -163,3 +163,10 @@ Preview: https://goozzziiii.github.io/gozi-lab/?v=d052913
 - Renderer and inline syntax PASS; 8 pulse peak checks and numerical settling (25 frames at 30Hz) PASS; translation driver removed. Browser appearance, fallback projection clipping, actual performance and deployment not verified. Height and width parameters provisional pending owner review.
 - Next: owner visual review, then Academy if approved.
 Preview: https://goozzziiii.github.io/gozi-lab/?v=4b9cb67
+
+## Iteration 24 — Academy editorial experience
+- HTML/CSS ff2369104c79703b478bb78e0dd0a9de55981bc9.
+- Scoped Academy editorial heading, responsive introduction, numbered course cards, price hierarchy, accessible native curriculum disclosure, and separate student portal row. Existing curriculum, prices, schedule, CTA URLs and pulse renderer unchanged.
+- Config byte equality PASS; inline JS syntax PASS; static integration PASS. Browser desktop/mobile layout and deployment not verified. Styling parameters provisional pending visual review.
+- Next: Academy curriculum readability and course card polish.
+Preview: https://goozzziiii.github.io/gozi-lab/?v=ff23691#academy
