@@ -216,3 +216,10 @@ Preview: https://goozzziiii.github.io/gozi-lab/?v=500e061#journal
 - Inline syntax and static integration PASS. Browser interaction and deployment unverified. Editor remains manual JSON export, not authenticated CMS; reading time approximate.
 - Next: Playground interactive laboratory foundation.
 Preview: https://goozzziiii.github.io/gozi-lab/?v=58fd6d8#journal
+
+## Iteration 28 — Playground laboratory foundation
+- HTML da9d4f5ee0e5f7764c6f6ba7db179393838e2bb1.
+- Six module cards, category filtering, responsive grid and native disclosures; working gross risk/reward calculator with long/short validation. Other five modules explicitly planned. No premium Arcade link or data. All other HTML unchanged outside scoped CSS and appended script.
+- Scope equality and inline syntax PASS. Browser interaction and deployment unverified.
+- Next: candlestick recognition module.
+Preview: https://goozzziiii.github.io/gozi-lab/?v=da9d4f5#playground
