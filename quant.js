@@ -74,6 +74,12 @@ else{
  }
  function show(name){
    active=name
+   form.querySelector("#meaning").textContent=({
+     "Rights Issue":"Harga ex memperhitungkan dana baru dari penebusan hak.",
+     "Cash Dividend":"Dividen neto adalah jumlah yang diterima setelah pajak.",
+     "Warrant":"Harga impas mencakup harga beli waran, biaya, dan harga tebus.",
+     "Average Down/Up":"Rata-rata baru memperhitungkan jumlah saham dan biaya pembelian."
+   })[name] || "Jumlah saham berubah, tetapi nilai total teoretis tetap sama sebelum pembulatan."
    for(const button of list.children)button.setAttribute('aria-pressed',String(button.textContent===name))
    form.hidden=false
    form.querySelector('h4').textContent=name
@@ -90,6 +96,7 @@ else{
    }
  }
 
+ show(Object.keys(tools)[0])
  form.oninput=()=>out.textContent=''
  form.onsubmit=e=>{
    e.preventDefault()
