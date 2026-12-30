@@ -443,3 +443,6 @@ Base bbc21c6 · commit subject matches heading. DOM source inventory caught two 
 
 ### P5 Describe verified homepage and surface course objectives
 Base 06fd936 · commit subject matches heading. Homepage returned matching title. Empty articles.json prevents real article URLs. Indexing unverified. Next staging.
+
+### P6 Isolate synthetic invoices and manual enrollment on loopback
+Base 84af08c · commit subject matches heading. Python compiled. Serial in-memory ledger, single demo batch, nonpayable QRIS and transfer. Production blocked by merchant, architecture and legal decisions. Next offer review.

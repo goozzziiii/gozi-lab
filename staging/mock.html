@@ -1,0 +1,16 @@
+<!doctype html><html lang="id"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Simulasi Academy</title><link rel="stylesheet" href="mock.css">
+<main><small>GOZI / STAGING · TANPA PEMBAYARAN</small>
+<h1>Academy <em>Demo</em></h1>
+<p>Batch simulasi · Rp299.000 · 20 kursi · Reservasi 15 menit. Tidak ada transfer, kode bayar, atau akses kelas sungguhan. Gunakan data sintetis saja.</p>
+<label>Metode simulasi <select id="method"><option>QRIS</option><option>Transfer</option></select></label>
+<button id="create">Buat invoice</button><button id="read">Perbarui status</button>
+<output role="status"></output>
+<details><summary>Rekonsiliasi admin</summary>
+<label>Token sesi <input id="token" type="password" autocomplete="off"></label>
+<button id="list">Lihat daftar dan peserta</button>
+<label>Invoice <input id="invoice"></label>
+<label>Nominal tercatat <input id="amount" type="number"></label>
+<label>Referensi unik simulasi <input id="reference" placeholder="TEST-001"></label>
+<button id="confirm">Cocokkan dan daftarkan</button><button id="cancel">Batalkan reservasi</button>
+</details></main><script src="mock.js"></script></html>
