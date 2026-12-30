@@ -371,3 +371,9 @@ Preview: https://goozzziiii.github.io/gozi-lab/?v=c74be41
 - Report commit 8369520ed7c83209449967168f3a28f79a127545. Static functional review: two medium, two low findings; two low findings overlap ARCH-03/SEC-04. Academy status/closed mismatch and stale risk/reward result identified in source. Owner confirmation needed for CTA semantics.
 - Owner confirmed terminal.gozii.my.id as intended canonical destination (INF-04); verify live endpoint before implementation.
 - No browser execution or new regression tests; documentation only, no application changes, merge or intentional deployment. Next: A07 Quantitative Accuracy.
+
+
+## Owner requirement — Native Academy checkout (2026-12-30)
+- Owner wants registration CTA to open payment options within GOZI rather than Lynk.id. Replace external Lynk checkout in future approved implementation; preserve curriculum/prices and enforce enrollment status.
+- Proposed MVP (not yet approved in detail): registration, unique invoice/order ID, GOZI merchant QRIS and/or bank transfer, manual admin verification, enrollment confirmation. Merchant details, payment methods, backend and access control require owner confirmation. Never trust uploaded receipt alone or client-side payment status. Avoid exposing participant data in public repository or localStorage; use appropriate private backend and admin authorization. No paid services without approval.
+- Link to FUNC-01 and future A11 conversion audit; classify as feature requirement, not confirmed defect. No implementation during audit; separate acceptance tests and production approval required. Next audit remains A07.
