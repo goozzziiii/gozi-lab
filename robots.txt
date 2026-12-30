@@ -1,2 +1,3 @@
 User-agent: *
 Allow: /
+Sitemap: https://gozii.my.id/sitemap.xml

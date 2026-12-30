@@ -440,3 +440,6 @@ Base b106ccd · commit subject matches heading. Node syntax passed. Full exercis
 
 ### P4 Move all three existing tools together
 Base bbc21c6 · commit subject matches heading. DOM source inventory caught two tools still in Playground after multiline card edits. Verified single IDs. Next SEO.
+
+### P5 Describe verified homepage and surface course objectives
+Base 06fd936 · commit subject matches heading. Homepage returned matching title. Empty articles.json prevents real article URLs. Indexing unverified. Next staging.
