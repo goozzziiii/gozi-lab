@@ -428,3 +428,6 @@ Base f0d9f1e · commit subject matches heading. Four widths passed without page 
 
 ### P1 Consolidate progress writes and stabilize public entry points
 Base 67cb427 · commit subject matches heading. Source checked against FUNC 01–04. Corrupt storage stays untouched, Web Locks serialize supporting clients. Report-only CSP expects inline warnings. Browser checks pending P8. Next motion.
+
+### P2 Defer Three and pause offscreen decoration
+Base 3e9f659 · commit subject matches heading. Node syntax passed. Focus indicator and scroll padding added. Hardware measurements pending. Next games.

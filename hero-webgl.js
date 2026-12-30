@@ -5,6 +5,8 @@
  const listeners=new AbortController();
  function cleanup(){if(disposed)return;disposed=true;listeners.abort();cancelAnimationFrame(frame);observer?.disconnect();canvas?.remove();fallback.style.opacity='';delete fallback.dataset.webgl;const geometries=new Set(),materials=new Set();scene?.traverse(o=>{if(o.geometry)geometries.add(o.geometry);if(o.material)for(const m of [].concat(o.material))materials.add(m)});geometries.forEach(g=>g.dispose());materials.forEach(m=>m.dispose());renderer?.dispose();fallback.dispatchEvent(new Event('pct-renderer-change'));}
  try{
+ if(matchMedia("(prefers-reduced-motion: reduce)").matches || navigator.connection?.saveData || (navigator.deviceMemory||8)<=2)return;
+ await new Promise(resolve=>{const watcher=new IntersectionObserver(([entry])=>{if(entry.isIntersecting){watcher.disconnect();resolve()}});watcher.observe(fallback)});
  const T=await import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js');
  const mobile=matchMedia('(max-width:850px)'),lowMemory=(navigator.deviceMemory||8)<=4;
  renderer=new T.WebGLRenderer({alpha:true,antialias:!mobile.matches&&!lowMemory,powerPreference:'low-power'});
