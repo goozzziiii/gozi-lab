@@ -461,3 +461,6 @@ Base 27f8380 · commit subject matches heading. Local Lavishly Yours subset with
 
 ### Expose eight direct calculator choices across the full lab width
 Base a66bfb4 · commit subject matches heading. Calculation functions unchanged. Existing numerical cases passed. Next knowledge quiz.
+
+### Replace third exercise with tiered Trading Knowledge Challenge
+Base f5b0397 · commit subject matches heading. 18 Indonesian questions, six topics per difficulty. Answer keys, shuffles, chart cases and numerical fixtures passed. Existing challenge storage retained. Next release checks.

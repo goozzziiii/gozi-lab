@@ -15,7 +15,7 @@ Object.keys(tools).forEach((name,i)=>{
  assert.throws(()=>calculate(name,{...input,q:0}))
 })
 for(const level of ['basic','intermediate','advanced']){
- for(const id of ['candle','structure','challenge']){
+ for(const id of ['candle','structure']){
   const outcomes=new Set()
   for(let seed=0;seed<3000;seed++){
    const q=scenario(id,level,seed)
@@ -35,11 +35,6 @@ for(const level of ['basic','intermediate','advanced']){
      if(direction*(e-(direction>0?d:c))<0)expected=3
      else if(level==='advanced'&&direction*(e-(direction>0?c:d))>0)expected=4
     }
-   }else{
-    const [s,e,t]=q.points
-    const fee=+q.rule.match(/pergi Rp(\d+)/)[1]
-    const cap=+(q.rule.match(/≤ Rp(\d+)/)?.[1]||Infinity)
-    expected=q.rule.includes('(turun)')?1:100*(e+fee-s)>cap?2:(t-e-fee)/(e-s+fee)<2?3:0
    }
    assert.equal(q.answer,expected,id+' '+seed)
    outcomes.add(expected)
@@ -61,4 +56,21 @@ for(const p of [0,1]){
  const s=simulate(p,2,0,10,.01,5)
  assert.equal(s.lossProbability,1-p)
  assert(Math.abs(s.terminal[1]-(p?1.02:.99)**10)<1e-9)
+}
+const keys={
+ basic:['10','Uptrend','Rp100.000','45%','Buy limit 1.000','FOMO'],
+ intermediate:['Rp21.000','Belum terkonfirmasi','30 lot','+0,2R','Terjual di bawah harga stop','Jeda dan periksa batas rugi'],
+ advanced:['25%','Struktur harian belum batal','2,5%','6,4%','Order jual belum terisi','Tetapkan kriteria pembatalan sebelum masuk']
+}
+for(const [level,key] of Object.entries(keys)){
+ const prompts=new Set()
+ for(let seed=0;seed<3000;seed++){
+  const q=scenario('challenge',level,seed)
+  prompts.add(q.rule)
+  assert.equal(q.options[q.answer],key[seed%6])
+  assert.equal(new Set(q.options).size,3)
+  assert(q.reason.length>40 && !q.points && !q.rows)
+ }
+ assert.equal(prompts.size,6)
+ console.log('knowledge',level,prompts.size)
 }

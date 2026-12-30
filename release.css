@@ -68,3 +68,8 @@
 #actions>div label{display:flex;flex-direction:column;justify-content:space-between;gap:8px}
 #actions h4{font-size:1.3rem;color:var(--pct-accent)}
 #actions button{max-width:240px}
+#playground #challenge-lab {grid-template-columns:1fr;max-width:820px;margin:auto}
+#playground #challenge-lab>*:not(svg) {grid-column:1}
+#challenge-lab [data-role=question]{font-size:1.2rem;line-height:1.5}
+#playground #challenge-lab [data-role=choices]{grid-template-columns:1fr}
+#challenge-lab [data-role=choices] button{text-align:left;padding:12px 16px}
