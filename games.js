@@ -84,8 +84,9 @@ else for(const id of ['candle','structure','challenge']){
       const key=level.value
       if(!decks[key]?.length)decks[key]=knowledge[key].map((_,i)=>i)
       const deck=decks[key]
-      const index=deck.splice(Math.floor(Math.random()*deck.length),1)[0]
-      ask(quiz(key,index,n=>Math.floor(Math.random()*n)),'')
+      const slot=Math.floor(Math.random()*deck.length)
+      const index=deck[slot]
+      ask(quiz(key,index,n=>Math.floor(Math.random()*n)),'',()=>deck.splice(slot,1))
       return
     }
     const seed=crypto.getRandomValues(new Uint32Array(1))[0]
@@ -103,7 +104,7 @@ else for(const id of ['candle','structure','challenge']){
     get('question').textContent=q.rule+' '+label
     ask(q,' #'+seed)
   }
-  function ask(q,suffix){
+  function ask(q,suffix,onAnswer){
     if(id==='challenge')get('question').textContent=q.rule
     get('feedback').textContent=''
     get('next').disabled=true
@@ -116,6 +117,7 @@ else for(const id of ['candle','structure','challenge']){
       button.onclick=()=>{
         if(done)return
         done=true
+        onAnswer?.()
         const ok=i===q.answer
         hits+=Number(ok)
         get('score').textContent=hits+' / '+ ++total

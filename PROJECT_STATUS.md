@@ -464,3 +464,6 @@ Base a66bfb4 · commit subject matches heading. Calculation functions unchanged.
 
 ### Replace third exercise with tiered Trading Knowledge Challenge
 Base f5b0397 · commit subject matches heading. 18 Indonesian questions, six topics per difficulty. Answer keys, shuffles, chart cases and numerical fixtures passed. Existing challenge storage retained. Next release checks.
+
+### Keep unanswered quiz items available and verify final release
+Base 73b2de6 · commit subject matches heading. Initial level reselection exhausted a question early. Fixed on-answer removal and repeated the full suite. tests/math.js passed 18000 chart cases, 9000 quiz permutations across 18 items and eight numerical fixtures. tests/release.py passed 320/360/390/768/851/1024/1440 geometry, selection, snap, direct access, all levels and prior history. tests/browser.py final, edge.py, mock_browser.py and checkout.py passed. Academy config and calculator core match 27f8380. Font license included. Owner authorized production release, synthetic payments only. Prior RC reports describe the earlier checkpoint. Next verify remote and freeze.
