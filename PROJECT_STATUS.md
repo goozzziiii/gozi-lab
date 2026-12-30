@@ -343,3 +343,10 @@ Preview: https://goozzziiii.github.io/gozi-lab/?v=c74be41
 
 ## Community smooth navigation
 - HTML fd4ae9f29de50400961b4183713c17a800ef5258: community anchors use cancellable cubic eased scrolling (650–1800ms), 100px header offset, reduced-motion instant fallback. Syntax and reversible scope PASS; browser/deployment unverified.
+
+
+## Comprehensive Intelligence Audit — A01/A02 (2026-12-30)
+- Separate audit branch `polish/unslop-selective`; A01 report commit 83df227fed8bceb77fb0ddcc88fa860b0cd7a3e7; A02 report commit ade4634be5f84031755c053eb72271b1afa18827.
+- A01 preliminary visual proposals; actual desktop/mobile rendering pending. A02 static architecture review: two medium and two low findings, no critical defect established. Preserve vanilla architecture and feature freeze.
+- Tests: source inspection only, no new runtime or regression tests executed. No application code changed, no merge or intentional deployment. Automatic branch preview not verified.
+- Next: A03 security/privacy, then performance, infrastructure, functional, quantitative, academic, accessibility, SEO, conversion, legal and consolidated readiness. One audit objective per report commit.
