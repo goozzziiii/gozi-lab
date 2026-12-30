@@ -437,3 +437,6 @@ Base 6256677 · commit subject matches heading. Syntax passed. Seeded OHLC, pivo
 
 ### P4 Separate Quantitative Lab and add eight calculations
 Base b106ccd · commit subject matches heading. Node syntax passed. Full exercise model, fractional entitlements and fee assumptions explicit. Numerical checks due P8. Next metadata.
+
+### P4 Move all three existing tools together
+Base bbc21c6 · commit subject matches heading. DOM source inventory caught two tools still in Playground after multiline card edits. Verified single IDs. Next SEO.
