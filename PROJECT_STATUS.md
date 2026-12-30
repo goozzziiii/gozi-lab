@@ -391,3 +391,9 @@ Preview: https://goozzziiii.github.io/gozi-lab/?v=c74be41
 ## Owner confirmation — Corporate Action and lab separation
 - Owner approves all eight previously proposed calculators: stock split, reverse split, rights issue, cash dividend, stock dividend, bonus shares, warrant, average down/up.
 - Owner requests consideration of separating gamified Playground from analytical/backtesting tools. Proposed architecture: Trading Playground retains candle/structure/challenge XP, rank, streak and accuracy; Quantitative Lab contains RR, sizing, Monte Carlo and corporate action/portfolio calculators without XP; historical strategy backtesting remains GOZI Terminal. Exact navigation/layout pending owner review; preserve existing progression data and avoid duplicate engines. No implementation during audit.
+
+
+## Owner requirement — Playground pedagogical upgrade
+- Deepen question reasoning and improve game quality; owner authorizes removal of low-value games in future implementation after evidence-based academic review. No removal during audit.
+- A08 must assess each game for learning objective, least-demanding valid solution, ambiguity, distractor quality, scenario diversity, feedback, difficulty progression and chart validity. Recommend retain/upgrade/replace/retire with evidence. Avoid equating longer calculations or random numbers with deeper reasoning; avoid claiming candle patterns predict returns.
+- Proposed direction: contextual multi-candle reasoning, swing structure and rule-based trade decisions including insufficient evidence; preserve existing XP/rank history and module compatibility or explicitly migrate/archive retired modules. Separate analytical calculators into Quantitative Lab. No production change or deployment; next A08 academic review.
