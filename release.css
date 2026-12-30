@@ -1,0 +1,51 @@
+@font-face {
+  font-family:"Lavishly Yours";
+  src:url("fonts/lavishly-yours.woff") format("woff");
+  font-display:swap;
+}
+.hero .headline-think em {
+  font-family:"Lavishly Yours","Brush Script MT",cursive;
+  font-size:min(2.15em,14vw);
+  line-height:1;
+  white-space:nowrap;
+  vertical-align:baseline;
+}
+#academy #courses {
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  align-items:stretch;
+  padding-block:16px;
+}
+#courses .course-title button {
+  background:none; border:0; padding:0; font:inherit; letter-spacing:inherit;
+  color:inherit; text-align:left; cursor:pointer;
+}
+#academy #courses .course-card {
+  display:grid;
+  grid-row:span 6;
+  grid-template-rows:subgrid;
+  min-width:0;
+  transition:translate .26s ease,border-color .26s ease;
+}
+#courses .course-details { align-self:start }
+#courses .course-details[open] {max-height: min(55vh,480px);overflow:auto}
+#courses .course-closed {display:grid;place-items:center}
+#academy #courses.has-choice .course-card {translate:0 5px}
+#academy #courses.has-choice .course-card.selected {translate:0 -7px;border-color:var(--pct-accent)}
+@media(max-width:850px){
+  #academy #courses {
+    display:grid;
+    grid-template-columns:none;
+    grid-auto-flow:column;
+    grid-auto-columns:min(88%,420px);
+    grid-template-rows:repeat(6,auto);
+    overflow-x:auto;
+    scroll-snap-type:x mandatory;
+    overscroll-behavior-x:contain;
+    scrollbar-width:thin;
+    scrollbar-color:#9a7949 transparent;
+  }
+  #academy #courses .course-card {scroll-snap-align:center}
+}
+@media(prefers-reduced-motion:reduce){
+  #academy #courses .course-card {transition:none}
+}

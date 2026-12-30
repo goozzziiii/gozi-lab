@@ -455,3 +455,6 @@ Base fafe944 · commit subject matches heading. 27,000 seeded cases and ledger l
 
 ### P8 Record passing Chromium matrix and owner release gates
 Base 6c24535 · commit subject matches heading. All five suites passed locally, including loopback mock checkout denial and enrollment. See docs/RC.md for timeout history, archive rehearsal and limitations. Next owner review. No deployment.
+
+### Release signature and aligned Academy selection
+Base 27f8380 · commit subject matches heading. Local Lavishly Yours subset with OFL. Academy uses shared rows and snap scrolling. Node syntax passed. Responsive checks pending.
