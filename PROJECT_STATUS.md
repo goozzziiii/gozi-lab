@@ -446,3 +446,6 @@ Base 06fd936 · commit subject matches heading. Homepage returned matching title
 
 ### P6 Isolate synthetic invoices and manual enrollment on loopback
 Base 84af08c · commit subject matches heading. Python compiled. Serial in-memory ledger, single demo batch, nonpayable QRIS and transfer. Production blocked by merchant, architecture and legal decisions. Next offer review.
+
+### P7 Display configured quotas and document launch decisions
+Base 57f1dbd · commit subject matches heading. Checked configured schedules and three quota fields. Legal text unchanged, licenses unverified. Next regression.
