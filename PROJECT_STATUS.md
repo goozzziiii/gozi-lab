@@ -449,3 +449,6 @@ Base 84af08c · commit subject matches heading. Python compiled. Serial in-memor
 
 ### P7 Display configured quotas and document launch decisions
 Base 57f1dbd · commit subject matches heading. Checked configured schedules and three quota fields. Legal text unchanged, licenses unverified. Next regression.
+
+### P8 Verify scenario logic and close keyboard and PDF gaps
+Base fafe944 · commit subject matches heading. 27,000 seeded cases and ledger lifecycle passed. Reload timed out at 3.5s, rerun pending. HTTPS-only PDF, pause control, answer focus and simulation alternatives added. Next browser evidence.

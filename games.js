@@ -80,6 +80,7 @@ else for(const id of ['candle','structure','challenge']){
         get('feedback').textContent=(ok?'Benar. ':'Pilihan '+option+' kurang tepat. Jawaban: '+q.options[q.answer]+'. ')+q.reason+' #'+seed
         for(const b of box.children)b.disabled=true
         get('next').disabled=false
+        get('next').focus({preventScroll:true})
         window.pctProgressAward(id,ok,level.value)
       }
       box.append(button)
