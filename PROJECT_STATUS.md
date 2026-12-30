@@ -425,3 +425,6 @@ Preview: https://goozzziiii.github.io/gozi-lab/?v=c74be41
 
 ### P0 Preserve audit and Chromium baselines
 Base f0d9f1e · commit subject matches heading. Four widths passed without page errors or overflow, reduced motion and external requests blocked. Both Terminal hosts returned 200 IDX Workspace. Deployment mapping pending. Next stabilization.
+
+### P1 Consolidate progress writes and stabilize public entry points
+Base 67cb427 · commit subject matches heading. Source checked against FUNC 01–04. Corrupt storage stays untouched, Web Locks serialize supporting clients. Report-only CSP expects inline warnings. Browser checks pending P8. Next motion.
