@@ -24,8 +24,8 @@ with sync_playwright() as pw:
    p.locator("details:has(#"+lab+"-lab) summary").click(timeout=2500)
    p.locator("#"+lab+"-lab [data-role=choices] button").first.click(timeout=2500)
   p.wait_for_function("JSON.parse(localStorage.getItem('pct.playground.progress.v1')).total===28",timeout=3000)
-  p.locator("details:has(#actions) summary").click(timeout=2500)
-  assert p.locator("#actions option").count()==8
+  p.get_by_role("button",name="Stock Split",exact=True).click(timeout=3500)
+  assert p.locator("#calculator-list button").count()==8
   p.set_default_timeout(3500)
   for name,val in [('q','105'),('p','1200'),('a','2'),('b','3')]:
    p.locator('#actions input[name='+name+']').fill(val)

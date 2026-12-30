@@ -49,3 +49,22 @@
 @media(prefers-reduced-motion:reduce){
   #academy #courses .course-card {transition:none}
 }
+#quantitative .corporate {grid-column:1/-1}
+#calculator-list,#actions>div {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));
+  gap:10px;
+  margin-block:16px;
+}
+#calculator-list button {
+  font:inherit; text-align:left; border-radius:8px;
+  background:#101319; color:var(--pct-text); padding:16px;
+  border:1px solid var(--pct-border-strong); cursor:pointer;
+}
+#calculator-list button:hover,#calculator-list [aria-pressed=true] {
+  color:var(--pct-accent); border-color:var(--pct-accent);
+}
+#actions[hidden]{display:none}
+#actions>div label{display:flex;flex-direction:column;justify-content:space-between;gap:8px}
+#actions h4{font-size:1.3rem;color:var(--pct-accent)}
+#actions button{max-width:240px}

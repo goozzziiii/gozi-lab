@@ -57,14 +57,30 @@ function calculate(name,values){
 }
 if(typeof module!=='undefined')module.exports={tools,calculate}
 else{
- const form=document.querySelector('#actions'),select=form.querySelector('select')
- for(const name of Object.keys(tools))select.add(new Option(name,name))
+ const form=document.querySelector('#actions')
+ const list=document.querySelector('#calculator-list')
  const out=form.querySelector('output')
- select.onchange=()=>{
+ let active
+ for(const name of Object.keys(tools)){
+   const button=document.createElement('button')
+   button.textContent=name
+   button.setAttribute('aria-controls','actions')
+   button.setAttribute('aria-pressed','false')
+   button.onclick=()=>{
+     if(active!==name)show(name)
+     form.querySelector('h4').focus()
+   }
+   list.append(button)
+ }
+ function show(name){
+   active=name
+   for(const button of list.children)button.setAttribute('aria-pressed',String(button.textContent===name))
+   form.hidden=false
+   form.querySelector('h4').textContent=name
    out.textContent=''
    const fields=form.querySelector('div')
    fields.replaceChildren()
-   for(const field of tools[select.value].split(' ')){
+   for(const field of tools[active].split(' ')){
      const label=document.createElement('label'),input=document.createElement('input')
      label.textContent=labels[field]
      Object.assign(input,{type:'number',required:true,min:0,step:'any',name:field})
@@ -73,12 +89,12 @@ else{
      fields.append(label)
    }
  }
- select.onchange()
+
  form.oninput=()=>out.textContent=''
  form.onsubmit=e=>{
    e.preventDefault()
    try{
-     const result=calculate(select.value,Object.fromEntries([...new FormData(form)].map(([k,v])=>[k,Number(v)])))
+     const result=calculate(active,Object.fromEntries([...new FormData(form)].map(([k,v])=>[k,Number(v)])))
      out.textContent=Object.entries(result).map(([k,v])=>k+' · '+v.toLocaleString('id-ID',{maximumFractionDigits:8})).join('\n')
    }catch(error){out.textContent=error.message}
  }

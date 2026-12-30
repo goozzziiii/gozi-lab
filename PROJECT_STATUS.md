@@ -458,3 +458,6 @@ Base 6c24535 · commit subject matches heading. All five suites passed locally, 
 
 ### Release signature and aligned Academy selection
 Base 27f8380 · commit subject matches heading. Local Lavishly Yours subset with OFL. Academy uses shared rows and snap scrolling. Node syntax passed. Responsive checks pending.
+
+### Expose eight direct calculator choices across the full lab width
+Base a66bfb4 · commit subject matches heading. Calculation functions unchanged. Existing numerical cases passed. Next knowledge quiz.
