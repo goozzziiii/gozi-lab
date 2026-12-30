@@ -386,3 +386,8 @@ Preview: https://goozzziiii.github.io/gozi-lab/?v=c74be41
 ## Owner feature request — Corporate Action Lab (2026-12-30)
 - Add stock split and related calculators to GOZI Lab Playground after audit. Proposed scope: stock split/reverse split, rights issue TERP/dilution/subscription cash, cash dividend gross/net/yield, stock dividend/bonus shares, warrant exercise/break-even; average down/up as adjacent portfolio calculator. Scope beyond stock split is proposed, not individually approved.
 - Educational deterministic calculations, no live data dependency or investment recommendation. Distinguish theoretical from actual market price, ratio conventions, fractional shares/odd lots, tax/fees and issuer-specific terms. Validate IDX rules before implementation; independent numerical fixtures and edge cases required. Preserve existing UI, no paid dependencies, no Terminal duplication. Link A07/A08; feature backlog not defect. No implementation or deployment during audit. Next A08.
+
+
+## Owner confirmation — Corporate Action and lab separation
+- Owner approves all eight previously proposed calculators: stock split, reverse split, rights issue, cash dividend, stock dividend, bonus shares, warrant, average down/up.
+- Owner requests consideration of separating gamified Playground from analytical/backtesting tools. Proposed architecture: Trading Playground retains candle/structure/challenge XP, rank, streak and accuracy; Quantitative Lab contains RR, sizing, Monte Carlo and corporate action/portfolio calculators without XP; historical strategy backtesting remains GOZI Terminal. Exact navigation/layout pending owner review; preserve existing progression data and avoid duplicate engines. No implementation during audit.
