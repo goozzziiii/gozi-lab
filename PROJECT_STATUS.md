@@ -365,3 +365,9 @@ Preview: https://goozzziiii.github.io/gozi-lab/?v=c74be41
 ## Comprehensive Intelligence Audit — A05
 - Report commit 83d2a2bd2ed865669bf4e517541d9763ddb027dd. Repository metadata/static configuration review: two medium and two low findings. Pages enabled; main protected=false reported; PWA files present but landing does not link manifest/register worker. Cloudflare settings, live deployment, rulesets and rollback pending; connector rejected workflow/deployment collection endpoints.
 - Documentation only; no application, DNS, branch settings or hosting changes, merge or intentional deployment. Next: A06 Functional Quality.
+
+
+## Comprehensive Intelligence Audit — A06
+- Report commit 8369520ed7c83209449967168f3a28f79a127545. Static functional review: two medium, two low findings; two low findings overlap ARCH-03/SEC-04. Academy status/closed mismatch and stale risk/reward result identified in source. Owner confirmation needed for CTA semantics.
+- Owner confirmed terminal.gozii.my.id as intended canonical destination (INF-04); verify live endpoint before implementation.
+- No browser execution or new regression tests; documentation only, no application changes, merge or intentional deployment. Next: A07 Quantitative Accuracy.
