@@ -397,3 +397,7 @@ Preview: https://goozzziiii.github.io/gozi-lab/?v=c74be41
 - Deepen question reasoning and improve game quality; owner authorizes removal of low-value games in future implementation after evidence-based academic review. No removal during audit.
 - A08 must assess each game for learning objective, least-demanding valid solution, ambiguity, distractor quality, scenario diversity, feedback, difficulty progression and chart validity. Recommend retain/upgrade/replace/retire with evidence. Avoid equating longer calculations or random numbers with deeper reasoning; avoid claiming candle patterns predict returns.
 - Proposed direction: contextual multi-candle reasoning, swing structure and rule-based trade decisions including insufficient evidence; preserve existing XP/rank history and module compatibility or explicitly migrate/archive retired modules. Separate analytical calculators into Quantitative Lab. No production change or deployment; next A08 academic review.
+
+
+## Comprehensive Intelligence Audit — A08
+- Report commit 192adfcadd800ed53824a506c8884e10d442e1ed. Four medium, one low findings. Provisional game scores Candle 63 rebuild, Structure 73 upgrade, Challenge 79 upgrade. Proposed Price Action Lab replacement, retain basic tutorial; no outright deletion without replacement recommended. Public syllabus review only, no learner tests or runtime regression. No application changes; next A09 Accessibility.
