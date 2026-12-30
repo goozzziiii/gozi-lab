@@ -381,3 +381,8 @@ Preview: https://goozzziiii.github.io/gozi-lab/?v=c74be41
 
 ## Comprehensive Intelligence Audit — A07
 - Report commit 9698bd7b0ad9174dfc127f955867fde0f0b5e7a2. Independent arithmetic/source review: core RR, sizing, expectancy, compounding, drawdown and challenge cost formulas consistent with stated assumptions. Two medium and two low model-scope/interpretation risks, not confirmed numerical bugs. No JS regression execution or backtest. Documentation only; next A08 Academic Quality.
+
+
+## Owner feature request — Corporate Action Lab (2026-12-30)
+- Add stock split and related calculators to GOZI Lab Playground after audit. Proposed scope: stock split/reverse split, rights issue TERP/dilution/subscription cash, cash dividend gross/net/yield, stock dividend/bonus shares, warrant exercise/break-even; average down/up as adjacent portfolio calculator. Scope beyond stock split is proposed, not individually approved.
+- Educational deterministic calculations, no live data dependency or investment recommendation. Distinguish theoretical from actual market price, ratio conventions, fractional shares/odd lots, tax/fees and issuer-specific terms. Validate IDX rules before implementation; independent numerical fixtures and edge cases required. Preserve existing UI, no paid dependencies, no Terminal duplication. Link A07/A08; feature backlog not defect. No implementation or deployment during audit. Next A08.
