@@ -431,3 +431,6 @@ Base 67cb427 · commit subject matches heading. Source checked against FUNC 01�
 
 ### P2 Defer Three and pause offscreen decoration
 Base 3e9f659 · commit subject matches heading. Node syntax passed. Focus indicator and scroll padding added. Hardware measurements pending. Next games.
+
+### P3 Replace drills with three contextual decision labs
+Base 6256677 · commit subject matches heading. Syntax passed. Seeded OHLC, pivot and long cases use explicit thresholds. Independent sweep due P8. Next quantitative tools.
