@@ -360,3 +360,8 @@ Preview: https://goozzziiii.github.io/gozi-lab/?v=c74be41
 ## Comprehensive Intelligence Audit — A04
 - Report commit 1ea0e95a2fd0692af95191f8effaf9bad896a596. Static performance review: two medium, two low findings. Existing renderer suspension and reduced motion confirmed in source; CSS floating animation is separate. A01 control visibility correction: wave control hidden by CSS, reset tabindex=-1.
 - No browser benchmark, Lighthouse, GPU/RAM or network measurement. Documentation only; no application changes, merge or intentional deployment. Next: A05 Infrastructure.
+
+
+## Comprehensive Intelligence Audit — A05
+- Report commit 83d2a2bd2ed865669bf4e517541d9763ddb027dd. Repository metadata/static configuration review: two medium and two low findings. Pages enabled; main protected=false reported; PWA files present but landing does not link manifest/register worker. Cloudflare settings, live deployment, rulesets and rollback pending; connector rejected workflow/deployment collection endpoints.
+- Documentation only; no application, DNS, branch settings or hosting changes, merge or intentional deployment. Next: A06 Functional Quality.
