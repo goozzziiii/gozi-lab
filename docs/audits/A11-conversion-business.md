@@ -1,0 +1,10 @@
+# A11 — Conversion & Business
+2026-12-30. Static source review index.html blob 3b461b9c0c77aa02fb81a1e1a72a9fabb42a8817. No customer analytics or transaction data.
+Pricing config: L1 Rp299000 x20; L2 Rp399000 x25; L3 Rp599000 x20. Full batch per level aggregate Rp27935000; two batches each Rp55870000 gross theoretical capacity, not forecast. Preserve owner prices and capacities.
+BIZ-01 Medium feature gap: native checkout absent; Lynk URL remains in config but renderer does not use it. Owner-approved native checkout direction: private backend order IDs, authoritative price/batch capacity, QRIS/transfer, manual reconciliation, idempotent verification and enrollment, no trust in screenshots/client status. Merchant onboarding and backend architecture pending; no paid services without approval.
+BIZ-02 Medium: status CLOSED/COMING_SOON and closed boolean drive inconsistent CTA; overlap FUNC-01. Explicit open/waitlist/closed state machine.
+BIZ-03 Medium: no common analytics instrumentation found in landing source; hosting analytics unknown. Define privacy-conscious funnel events, no personal data in analytics; measure visits, tool usage, academy views, checkout starts, verified payments, enrollment. No tracking added.
+BIZ-04 Low: no dedicated program waitlist; WhatsApp info batch shared. Consider consent-based program-specific waitlist, no payment for closed batches.
+BIZ-05 Low: config quotaInfo/highlights/originalPrice/priceNote not rendered. Show accurate benefits, schedule and availability; avoid unsupported discounts/scarcity.
+Funnel: organic calculators -> optional Playground/Journal -> community -> Academy; direct checkout also available for eligible open batches. Do not gate free tools or force funnel. Terminal separate.
+Acceptance: authoritative order state, capacity reservation expiry, duplicate prevention, manual reconciliation, admin authorization/audit, privacy and refund terms, mobile checkout, failure/retry cases, event measurement. No production changes, merchant verification, live analytics, customer research or deployment. Next A12 Legal & Licensing.
