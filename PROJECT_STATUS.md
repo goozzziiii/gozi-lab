@@ -434,3 +434,6 @@ Base 3e9f659 · commit subject matches heading. Node syntax passed. Focus indica
 
 ### P3 Replace drills with three contextual decision labs
 Base 6256677 · commit subject matches heading. Syntax passed. Seeded OHLC, pivot and long cases use explicit thresholds. Independent sweep due P8. Next quantitative tools.
+
+### P4 Separate Quantitative Lab and add eight calculations
+Base b106ccd · commit subject matches heading. Node syntax passed. Full exercise model, fractional entitlements and fee assumptions explicit. Numerical checks due P8. Next metadata.
