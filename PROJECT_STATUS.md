@@ -413,3 +413,7 @@ Preview: https://goozzziiii.github.io/gozi-lab/?v=c74be41
 
 ## Comprehensive Intelligence Audit — A11
 - Report commit d07c161d1577b4da80521315bb404b51ccc88f07. Three medium, two low entries including feature gap and FUNC-01 overlap. Gross theoretical annual capacity Rp55,870,000 at two full batches per level, not forecast. Native checkout state/reconciliation, waitlist, privacy-conscious analytics and offer clarity proposed; preserve prices. No customer analytics, merchant verification or application changes. Next A12 Legal & Licensing.
+
+
+## Comprehensive Intelligence Audit — A12
+- Report commit 722dcfc2132330491716d5bf2a0e1002bb8e76b5. Four medium, one low findings: operator identity, checkout terms, privacy notice, third-party provenance, source license policy. Existing legal v1.2 has 19 clauses. Documentary review only; no current law/permit/merchant verification or infringement finding. No application, license, visibility or deployment changes. Next A13 consolidated readiness.
