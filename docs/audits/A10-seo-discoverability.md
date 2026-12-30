@@ -1,0 +1,10 @@
+# A10 — SEO & Discoverability
+2026-12-30. Static review index.html, robots.txt, articles.json, legal.html and repository inventory. No live crawl/indexing or keyword volume verification.
+Strengths: one H1, title, lang=id, viewport, static hero and section headings, robots allow.
+SEO-01 Medium: head has title/theme/viewport but no description, canonical, OG/Twitter metadata. Add accurate brand-specific metadata and verified canonical domain.
+SEO-02 Medium: articles.json empty (intentional pre-publication); Journal renders articles in dialog, no dedicated crawlable article URLs. For future real publications use stable static article URLs, unique metadata and internal links; no fabricated articles.
+SEO-03 Medium: Academy container initially empty, JS builds curriculum. Search engines may render JS but static/pre-rendered content improves resilience. Preserve visual UI and single data source.
+SEO-04 Low: no sitemap.xml in tree or JSON-LD in index. Generate sitemap for canonical public pages only, use truthful Organization/WebSite/Article schema where applicable; no fake reviews or rich-result promises.
+SEO-05 Low: robots Allow / includes editor and legacy pages. Verify intended public inventory; noindex/retire legacy pages as appropriate; robots is not access control. Cross-reference INF-03/SEC-05.
+Proposed organic entry pages for Corporate Action and Quantitative Lab: stock split, rights issue, average price, dividend, sizing, Monte Carlo; Playground market structure. Shared engines, unique useful content, no doorway pages. Paths and metadata proposed only; validate keyword demand before prioritization. Preserve approved homepage design and performance.
+Acceptance: live canonical/status/robots/sitemap checks, Search Console ownership and indexing review, rendered HTML, structured data validation, social preview, no private pages in sitemap. No Search Console access, live crawl, rankings or traffic measurement. No application changes or deployment. Next A11 Conversion & Business.

@@ -343,3 +343,85 @@ Preview: https://goozzziiii.github.io/gozi-lab/?v=c74be41
 
 ## Community smooth navigation
 - HTML fd4ae9f29de50400961b4183713c17a800ef5258: community anchors use cancellable cubic eased scrolling (650–1800ms), 100px header offset, reduced-motion instant fallback. Syntax and reversible scope PASS; browser/deployment unverified.
+
+
+## Comprehensive Intelligence Audit — A01/A02 (2026-12-30)
+- Separate audit branch `polish/unslop-selective`; A01 report commit 83df227fed8bceb77fb0ddcc88fa860b0cd7a3e7; A02 report commit ade4634be5f84031755c053eb72271b1afa18827.
+- A01 preliminary visual proposals; actual desktop/mobile rendering pending. A02 static architecture review: two medium and two low findings, no critical defect established. Preserve vanilla architecture and feature freeze.
+- Tests: source inspection only, no new runtime or regression tests executed. No application code changed, no merge or intentional deployment. Automatic branch preview not verified.
+- Next: A03 security/privacy, then performance, infrastructure, functional, quantitative, academic, accessibility, SEO, conversion, legal and consolidated readiness. One audit objective per report commit.
+
+
+## Comprehensive Intelligence Audit — A03
+- Report commit 6e9dc73aa94e220049c6eedfb0ea08a6147317fa. Static security/privacy review: two medium, three low findings; no critical exploit established. Live headers, service worker scope, runtime tests and secret-history scan pending.
+- Documentation only; no application changes or intentional deployment. Next: A04 Performance.
+
+
+## Comprehensive Intelligence Audit — A04
+- Report commit 1ea0e95a2fd0692af95191f8effaf9bad896a596. Static performance review: two medium, two low findings. Existing renderer suspension and reduced motion confirmed in source; CSS floating animation is separate. A01 control visibility correction: wave control hidden by CSS, reset tabindex=-1.
+- No browser benchmark, Lighthouse, GPU/RAM or network measurement. Documentation only; no application changes, merge or intentional deployment. Next: A05 Infrastructure.
+
+
+## Comprehensive Intelligence Audit — A05
+- Report commit 83d2a2bd2ed865669bf4e517541d9763ddb027dd. Repository metadata/static configuration review: two medium and two low findings. Pages enabled; main protected=false reported; PWA files present but landing does not link manifest/register worker. Cloudflare settings, live deployment, rulesets and rollback pending; connector rejected workflow/deployment collection endpoints.
+- Documentation only; no application, DNS, branch settings or hosting changes, merge or intentional deployment. Next: A06 Functional Quality.
+
+
+## Comprehensive Intelligence Audit — A06
+- Report commit 8369520ed7c83209449967168f3a28f79a127545. Static functional review: two medium, two low findings; two low findings overlap ARCH-03/SEC-04. Academy status/closed mismatch and stale risk/reward result identified in source. Owner confirmation needed for CTA semantics.
+- Owner confirmed terminal.gozii.my.id as intended canonical destination (INF-04); verify live endpoint before implementation.
+- No browser execution or new regression tests; documentation only, no application changes, merge or intentional deployment. Next: A07 Quantitative Accuracy.
+
+
+## Owner requirement — Native Academy checkout (2026-12-30)
+- Owner wants registration CTA to open payment options within GOZI rather than Lynk.id. Replace external Lynk checkout in future approved implementation; preserve curriculum/prices and enforce enrollment status.
+- Proposed MVP (not yet approved in detail): registration, unique invoice/order ID, GOZI merchant QRIS and/or bank transfer, manual admin verification, enrollment confirmation. Merchant details, payment methods, backend and access control require owner confirmation. Never trust uploaded receipt alone or client-side payment status. Avoid exposing participant data in public repository or localStorage; use appropriate private backend and admin authorization. No paid services without approval.
+- Link to FUNC-01 and future A11 conversion audit; classify as feature requirement, not confirmed defect. No implementation during audit; separate acceptance tests and production approval required. Next audit remains A07.
+
+
+## Comprehensive Intelligence Audit — A07
+- Report commit 9698bd7b0ad9174dfc127f955867fde0f0b5e7a2. Independent arithmetic/source review: core RR, sizing, expectancy, compounding, drawdown and challenge cost formulas consistent with stated assumptions. Two medium and two low model-scope/interpretation risks, not confirmed numerical bugs. No JS regression execution or backtest. Documentation only; next A08 Academic Quality.
+
+
+## Owner feature request — Corporate Action Lab (2026-12-30)
+- Add stock split and related calculators to GOZI Lab Playground after audit. Proposed scope: stock split/reverse split, rights issue TERP/dilution/subscription cash, cash dividend gross/net/yield, stock dividend/bonus shares, warrant exercise/break-even; average down/up as adjacent portfolio calculator. Scope beyond stock split is proposed, not individually approved.
+- Educational deterministic calculations, no live data dependency or investment recommendation. Distinguish theoretical from actual market price, ratio conventions, fractional shares/odd lots, tax/fees and issuer-specific terms. Validate IDX rules before implementation; independent numerical fixtures and edge cases required. Preserve existing UI, no paid dependencies, no Terminal duplication. Link A07/A08; feature backlog not defect. No implementation or deployment during audit. Next A08.
+
+
+## Owner confirmation — Corporate Action and lab separation
+- Owner approves all eight previously proposed calculators: stock split, reverse split, rights issue, cash dividend, stock dividend, bonus shares, warrant, average down/up.
+- Owner requests consideration of separating gamified Playground from analytical/backtesting tools. Proposed architecture: Trading Playground retains candle/structure/challenge XP, rank, streak and accuracy; Quantitative Lab contains RR, sizing, Monte Carlo and corporate action/portfolio calculators without XP; historical strategy backtesting remains GOZI Terminal. Exact navigation/layout pending owner review; preserve existing progression data and avoid duplicate engines. No implementation during audit.
+
+
+## Owner requirement — Playground pedagogical upgrade
+- Deepen question reasoning and improve game quality; owner authorizes removal of low-value games in future implementation after evidence-based academic review. No removal during audit.
+- A08 must assess each game for learning objective, least-demanding valid solution, ambiguity, distractor quality, scenario diversity, feedback, difficulty progression and chart validity. Recommend retain/upgrade/replace/retire with evidence. Avoid equating longer calculations or random numbers with deeper reasoning; avoid claiming candle patterns predict returns.
+- Proposed direction: contextual multi-candle reasoning, swing structure and rule-based trade decisions including insufficient evidence; preserve existing XP/rank history and module compatibility or explicitly migrate/archive retired modules. Separate analytical calculators into Quantitative Lab. No production change or deployment; next A08 academic review.
+
+
+## Comprehensive Intelligence Audit — A08
+- Report commit 192adfcadd800ed53824a506c8884e10d442e1ed. Four medium, one low findings. Provisional game scores Candle 63 rebuild, Structure 73 upgrade, Challenge 79 upgrade. Proposed Price Action Lab replacement, retain basic tutorial; no outright deletion without replacement recommended. Public syllabus review only, no learner tests or runtime regression. No application changes; next A09 Accessibility.
+
+
+## Comprehensive Intelligence Audit — A09
+- Report commit bde6e01df744f49819dcd5e2c7275d51e34a5423. Three medium, two low findings; motion overlaps PERF-02. Static accessibility review only, no WCAG conformance claim, measured contrast or assistive technology tests. New games and checkout inherit accessibility gates. No application changes. Next A10 SEO.
+
+
+## Comprehensive Intelligence Audit — A10
+- Report commit 3112332da2254f08859fcfc101b0efe29509bdb7. Three medium, two low findings: metadata/canonical, article URLs, JS-rendered Academy, sitemap/schema, indexable legacy/editor paths. Proposed organic tool entry pages with shared engines; keyword demand not validated. No live crawl, Search Console or indexing verification. Documentation only; next A11 Conversion & Business.
+
+
+## Comprehensive Intelligence Audit — A11
+- Report commit d07c161d1577b4da80521315bb404b51ccc88f07. Three medium, two low entries including feature gap and FUNC-01 overlap. Gross theoretical annual capacity Rp55,870,000 at two full batches per level, not forecast. Native checkout state/reconciliation, waitlist, privacy-conscious analytics and offer clarity proposed; preserve prices. No customer analytics, merchant verification or application changes. Next A12 Legal & Licensing.
+
+
+## Comprehensive Intelligence Audit — A12
+- Report commit 722dcfc2132330491716d5bf2a0e1002bb8e76b5. Four medium, one low findings: operator identity, checkout terms, privacy notice, third-party provenance, source license policy. Existing legal v1.2 has 19 clauses. Documentary review only; no current law/permit/merchant verification or infringement finding. No application, license, visibility or deployment changes. Next A13 consolidated readiness.
+
+
+## Comprehensive Intelligence Audit — A13 final checkpoint
+- Report commit 7f074cda60e4bd74b1cada96ff8b1afaaccac932. All 13 documentation increments delivered; A01 remains preliminary and A02–A12 static/documentary only. 50 entries (29 medium,21 low) before deduplication, zero confirmed high/critical. Not production certification.
+- P0–P8 roadmap and release gates in docs/audits/A13-consolidated-readiness.md. Owner-approved eight calculators and three deep games direction retained; checkout activation and architecture require separate approval. No application changes, main merge or intentional deployment; automatic preview unverified. Next: owner-approved staged Codex implementation, RC only before production approval.
+
+### P0 Preserve audit and Chromium baselines
+Base f0d9f1e · commit subject matches heading. Four widths passed without page errors or overflow, reduced motion and external requests blocked. Both Terminal hosts returned 200 IDX Workspace. Deployment mapping pending. Next stabilization.
