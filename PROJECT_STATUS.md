@@ -377,3 +377,7 @@ Preview: https://goozzziiii.github.io/gozi-lab/?v=c74be41
 - Owner wants registration CTA to open payment options within GOZI rather than Lynk.id. Replace external Lynk checkout in future approved implementation; preserve curriculum/prices and enforce enrollment status.
 - Proposed MVP (not yet approved in detail): registration, unique invoice/order ID, GOZI merchant QRIS and/or bank transfer, manual admin verification, enrollment confirmation. Merchant details, payment methods, backend and access control require owner confirmation. Never trust uploaded receipt alone or client-side payment status. Avoid exposing participant data in public repository or localStorage; use appropriate private backend and admin authorization. No paid services without approval.
 - Link to FUNC-01 and future A11 conversion audit; classify as feature requirement, not confirmed defect. No implementation during audit; separate acceptance tests and production approval required. Next audit remains A07.
+
+
+## Comprehensive Intelligence Audit — A07
+- Report commit 9698bd7b0ad9174dfc127f955867fde0f0b5e7a2. Independent arithmetic/source review: core RR, sizing, expectancy, compounding, drawdown and challenge cost formulas consistent with stated assumptions. Two medium and two low model-scope/interpretation risks, not confirmed numerical bugs. No JS regression execution or backtest. Documentation only; next A08 Academic Quality.
