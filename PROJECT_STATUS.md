@@ -355,3 +355,8 @@ Preview: https://goozzziiii.github.io/gozi-lab/?v=c74be41
 ## Comprehensive Intelligence Audit — A03
 - Report commit 6e9dc73aa94e220049c6eedfb0ea08a6147317fa. Static security/privacy review: two medium, three low findings; no critical exploit established. Live headers, service worker scope, runtime tests and secret-history scan pending.
 - Documentation only; no application changes or intentional deployment. Next: A04 Performance.
+
+
+## Comprehensive Intelligence Audit — A04
+- Report commit 1ea0e95a2fd0692af95191f8effaf9bad896a596. Static performance review: two medium, two low findings. Existing renderer suspension and reduced motion confirmed in source; CSS floating animation is separate. A01 control visibility correction: wave control hidden by CSS, reset tabindex=-1.
+- No browser benchmark, Lighthouse, GPU/RAM or network measurement. Documentation only; no application changes, merge or intentional deployment. Next: A05 Infrastructure.
