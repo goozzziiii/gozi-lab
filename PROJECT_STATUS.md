@@ -452,3 +452,6 @@ Base 57f1dbd · commit subject matches heading. Checked configured schedules and
 
 ### P8 Verify scenario logic and close keyboard and PDF gaps
 Base fafe944 · commit subject matches heading. 27,000 seeded cases and ledger lifecycle passed. Reload timed out at 3.5s, rerun pending. HTTPS-only PDF, pause control, answer focus and simulation alternatives added. Next browser evidence.
+
+### P8 Record passing Chromium matrix and owner release gates
+Base 6c24535 · commit subject matches heading. All five suites passed locally, including loopback mock checkout denial and enrollment. See docs/RC.md for timeout history, archive rehearsal and limitations. Next owner review. No deployment.
